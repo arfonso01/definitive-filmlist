@@ -10,6 +10,22 @@ la búsqueda COHERENTE CON EL AÑO del ranking (±1 por estrenos por país); si
 ninguno cuadra, asigna el primero con aviso tmdb_aviso; sin resultados,
 tmdb_estado="sin_resultado" y se lista en tmdb_revisar.csv.
 
+Paso 0 (2026-12-09, ver CATEGORIAS_113.md):
+- buscar() amplía la consulta en cascada: título completo → título sin el
+  paréntesis final (títulos como 'X (Y)' a veces figuran en TMDb solo como
+  'X'); en cada variante prueba año → sin año y con/con sin idioma. Con
+  resultados SIN filtro de año SOLO se asigna si el nombre coincide
+  exactamente con el del ranking y la fecha de estreno TMDb dista ≤2 años
+  (evita asignar la serie madre a temporadas/arcos, p.ej. Spartacus, AHS).
+- Las filas que siguen sin tmdb_id y cuyo título base (sin marcador de
+  temporada ni paréntesis final) coincide con otra serie YA enriquecida del
+  ranking (año a ±20) se eliminan como temporadas duplicadas, PERO solo tras
+  verificar en TMDb que la fila NO tiene una entrada independiente (nombre
+  exacto + año de la fila con id ≠ de la madre): si la tiene, es una serie
+  distinta (p.ej. 'En terapia (En tratamiento)' 2008 = In Treatment de HBO,
+  no la argentina 'En terapia' 2012) y se conserva. Si la verificación falla,
+  se conserva. Registro de lo eliminado en temporadas_descartadas.csv.
+
 Credencial: token de lectura de la API (read access token, JWT), se lee de
 top1000_series/.env o del .env de la raíz del proyecto:
     TMDB_READ_TOKEN=eyJ...(jwt)
@@ -58,21 +74,154 @@ def normalizar(t: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", t).strip()
 
 
-def buscar(client: httpx.Client, titulo: str, anio: str) -> list[dict]:
-    """Busca series en TMDb; si no hay resultados con el título en español,
-    reintenta sin filtro de idioma (el título local puede no estar traducido)."""
-    params = {"query": titulo, "first_air_date_year": anio, "language": "es-ES",
-              "include_adult": "false", "page": 1}
+def variantes_query(titulo: str) -> list[str]:
+    """Variantes de consulta, de más fiel a más amplia: el título completo y,
+    si lleva paréntesis final, el título sin él ('En terapia (En tratamiento)'
+    → 'En terapia'; 'Mussolini: … (Mussolini: Il figlio del secolo)' no se ve
+    afectado: el paréntesis no es el único sustantivo)."""
+    variantes = [titulo]
+    sin_par = re.sub(r"\s*\([^)]*\)\s*$", "", titulo).strip()
+    if sin_par and sin_par != titulo:
+        variantes.append(sin_par)
+    return variantes
+
+
+def buscar(client: httpx.Client, titulo: str, anio: str) -> tuple[list[dict], bool]:
+    """Busca series en TMDb ampliando la consulta en cascada: por cada variante
+    de título (completa, sin paréntesis final) prueba año+es-ES → año sin
+    idioma → sin año+es-ES → sin año sin idioma. Devuelve (resultados,
+    con_filtro_de_anio)."""
+    for query in variantes_query(titulo):
+        for con_anio in (True, False):
+            for idioma in ("es-ES", None):
+                params = {"query": query, "include_adult": "false", "page": 1}
+                if con_anio:
+                    params["first_air_date_year"] = anio
+                if idioma:
+                    params["language"] = idioma
+                r = client.get(f"{API}/search/tv", params=params)
+                r.raise_for_status()
+                resultados = r.json().get("results", [])
+                if resultados:
+                    return resultados, con_anio
+                time.sleep(PAUSA)
+    return [], False
+
+
+def rescate_sin_anio(serie: dict, resultados: list[dict]) -> dict | None:
+    """Con resultados SIN filtro de año, solo asigna si hay una entrada cuyo
+    nombre coincide EXACTAMENTE con el del ranking y cuya fecha de estreno
+    dista ≤2 años. Así se rescata p.ej. 'Fanny y Alexander' (1983 en FA,
+    1984 en TMDb) sin asignar la serie madre a temporadas/arcos heterogéneos
+    (Spartacus, American Horror Story, Kimetsu no Yaiba, …)."""
+    anio_serie = int(serie["anio"]) if str(serie["anio"]).isdigit() else None
+    for r in resultados:
+        ty = (r.get("first_air_date") or "")[:4]
+        if (normalizar(r.get("name", "")) == normalizar(serie["titulo"])
+                and ty.isdigit() and anio_serie is not None
+                and abs(int(ty) - anio_serie) <= 2):
+            return r
+    return None
+
+
+# Marcador de temporada/entrega al final del título: 'Fargo II', 'Stranger Things 4',
+# 'Mob Psycho 100 III' (100 no entra: 3 dígitos), 'Euphoria T1'.
+RE_MARCADOR_TEMPORADA = re.compile(r"(?:\s+(?:[IVXivx]{1,4}|T\d{1,2}|\d{1,2}))$")
+
+
+def titulo_base(titulo: str) -> str:
+    """Título sin paréntesis final ni marcador de temporada:
+    'Fargo II'→'Fargo'; 'En terapia (En tratamiento)'→'En terapia';
+    'Jujutsu Kaisen 3: The Culling Game Part 1'→'Jujutsu Kaisen'.
+    NO recorta 'Twin Peaks: The Return' (el prefijo no lleva marcador)."""
+    t = re.sub(r"\s*\([^)]*\)\s*$", "", titulo).strip()
+    prev = None
+    while prev != t:
+        prev = t
+        t = RE_MARCADOR_TEMPORADA.sub("", t).strip()
+    prefijo, _, _ = t.partition(":")
+    if RE_MARCADOR_TEMPORADA.search(prefijo):
+        t = RE_MARCADOR_TEMPORADA.sub("", prefijo).strip()
+    return t
+
+
+def entrada_independiente(client: httpx.Client, base: str, anio: int,
+                          tmdb_id_madre: int) -> dict | None:
+    """¿Existe en TMDb una serie con el nombre exacto de 'base' estrenada en
+    'anio' que NO sea la serie madre? Si existe, la fila es una serie propia
+    (no una temporada duplicada). Devuelve esa entrada o None; ante error de
+    red lanza la excepción para que el llamante CONSERVE la fila."""
+    params = {"query": base, "first_air_date_year": str(anio),
+              "language": "es-ES", "include_adult": "false", "page": 1}
     r = client.get(f"{API}/search/tv", params=params)
     r.raise_for_status()
-    resultados = r.json().get("results", [])
-    if not resultados:
-        params.pop("language")
-        time.sleep(PAUSA)
-        r = client.get(f"{API}/search/tv", params=params)
-        r.raise_for_status()
-        resultados = r.json().get("results", [])
-    return resultados
+    time.sleep(PAUSA)
+    for res in r.json().get("results", []):
+        ty = (res.get("first_air_date") or "")[:4]
+        if (normalizar(res.get("name", "")) == normalizar(base)
+                and ty.isdigit() and abs(int(ty) - anio) <= 2
+                and res["id"] != tmdb_id_madre):
+            return res
+    return None
+
+
+def descartar_temporadas(peliculas: list[dict], token: str) -> tuple[list[dict], list[dict]]:
+    """Elimina filas SIN tmdb_id que son temporadas/entregas de otra serie del
+    ranking que sí tiene tmdb_id (ver CATEGORIAS_113.md, C1/C2). Se exige que
+    el nombre TMDb de la madre coincida con el título base, que el año diste
+    ≤20 años (acota temporadas tardías pero excluye reinicios/remakes que el
+    propio ranking lista aparte: Futurama (Hulu) 2023 vs 1999, Montecristo
+    2024 vs 1998) y —lo principal— que la verificación en TMDb confirme que la
+    fila NO tiene entrada independiente (si la tiene, se conserva: dos series
+    distintas pueden colisionar en el título traducido, p.ej. 'En terapia').
+    Devuelve (filas_conservadas, filas_descartadas)."""
+    con_id: dict[str, dict] = {}
+    for p in peliculas:
+        if p.get("tmdb_id"):
+            con_id.setdefault(normalizar(p["titulo"]), p)
+
+    candidatos = []
+    for p in peliculas:
+        if p.get("tmdb_id"):
+            continue
+        base = titulo_base(p["titulo"])
+        madre = con_id.get(normalizar(base))
+        anio = int(p["anio"]) if str(p["anio"]).isdigit() else None
+        anio_madre = None
+        if madre:
+            ty = str(madre.get("tmdb_year") or madre.get("anio") or "")
+            anio_madre = int(ty) if ty.isdigit() else None
+        if (madre and madre["fa_id"] != p["fa_id"] and anio and anio_madre
+                and abs(anio - anio_madre) <= 20
+                and normalizar(madre.get("tmdb_name") or madre["titulo"]) == normalizar(base)):
+            candidatos.append((p, base, madre))
+
+    ids_candidatos = {id(c[0]) for c in candidatos}
+    conservadas, descartadas = [], []
+    for p in peliculas:
+        if id(p) not in ids_candidatos:
+            conservadas.append(p)
+    # los candidatos se resuelven con verificación TMDb
+    with httpx.Client(headers={"Accept": "application/json",
+                               "Authorization": f"Bearer {token}"}, timeout=20) as c:
+        for p, base, madre in candidatos:
+            anio = int(p["anio"])
+            try:
+                indep = entrada_independiente(c, base, anio, madre["tmdb_id"])
+            except (httpx.HTTPError, ValueError) as e:
+                print(f"  pos {p['posicion']}: verificación TMDb falló ({e}); CONSERVO la fila")
+                p["_verificacion"] = f"verificación falló: {e}"
+                conservadas.append(p)
+                continue
+            if indep:
+                p["_verificacion"] = (f"serie independiente en TMDb: {indep['name']} "
+                                      f"({(indep.get('first_air_date') or '')[:4]}) id {indep['id']}")
+                conservadas.append(p)
+            else:
+                p["_descartada"] = {"base": base, "madre": madre,
+                                    "verificacion": "sin entrada independiente en TMDb"}
+                descartadas.append(p)
+    return conservadas, descartadas
 
 
 def mejor_coincidencia(serie: dict, resultados: list[dict]) -> tuple[dict | None, str | None]:
@@ -124,9 +273,7 @@ def main() -> int:
         return 0
 
     revisados = 0
-    con_rev = open(BASE / "tmdb_revisar.csv", "w", encoding="utf-8", newline="")
-    fil = csv.writer(con_rev)
-    fil.writerow(["posicion", "titulo_ranking", "anio", "fa_id", "n_resultados", "candidatos"])
+    rev_candidatos = {}  # fa_id -> resultados de la última búsqueda (se escriben al final)
 
     try:
         with httpx.Client(headers={"Accept": "application/json",
@@ -135,7 +282,7 @@ def main() -> int:
                 ok = False
                 for intento in range(REINTENTOS):
                     try:
-                        resultados = buscar(c, p["titulo"], p["anio"])
+                        resultados, con_anio = buscar(c, p["titulo"], p["anio"])
                         ok = True
                         break
                     except httpx.HTTPStatusError as e:
@@ -147,11 +294,17 @@ def main() -> int:
                             continue
                         raise
                 if not ok:
+                    con_anio = True
                     p["tmdb_estado"] = "error"
                     print(f"  [{n}/{len(pendientes)}] pos {p['posicion']}: ERROR de red, sigo")
                     continue
 
-                match, aviso = mejor_coincidencia(p, resultados)
+                if not con_anio:
+                    # Paso 0: rescate conservador sin filtro de año
+                    match = rescate_sin_anio(p, resultados)
+                    aviso = None
+                else:
+                    match, aviso = mejor_coincidencia(p, resultados)
                 if match:
                     p["tmdb_id"] = match["id"]
                     p["tmdb_name"] = match.get("name", "")
@@ -164,7 +317,7 @@ def main() -> int:
                     p["tmdb_id"] = None
                     p["tmdb_estado"] = "sin_resultado"
                     revisados += 1
-                    marcar_revisar(fil, p, resultados)
+                    rev_candidatos[p["fa_id"]] = resultados
 
                 if n % 25 == 0 or n == len(pendientes):
                     escribir_salida(peliculas, BASE)
@@ -176,13 +329,45 @@ def main() -> int:
         print("\nInterrumpido; progreso guardado. Relanza para continuar.")
     finally:
         escribir_salida(peliculas, BASE)
+
+    # Paso 0 (C1/C2): fuera las temporadas duplicadas ya verificadas en TMDb
+    peliculas, descartadas = descartar_temporadas(peliculas, token)
+    if descartadas or any("_verificacion" in p for p in peliculas):
+        con_aud = open(BASE / "temporadas_descartadas.csv", "w", encoding="utf-8", newline="")
+        fil_aud = csv.writer(con_aud)
+        fil_aud.writerow(["posicion", "titulo", "anio", "fa_id", "base",
+                          "posicion_madre", "titulo_madre", "tmdb_id_madre", "decision"])
+        for p in peliculas:
+            if "_verificacion" in p:
+                fil_aud.writerow([p["posicion"], p["titulo"], p["anio"], p["fa_id"],
+                                  titulo_base(p["titulo"]), "", "", "", p.pop("_verificacion")])
+        for p in descartadas:
+            info = p.pop("_descartada")
+            madre = info["madre"]
+            fil_aud.writerow([p["posicion"], p["titulo"], p["anio"], p["fa_id"],
+                              info["base"], madre["posicion"], madre["titulo"],
+                              madre["tmdb_id"], "DESCARTADA: " + info["verificacion"]])
+        con_aud.close()
+        escribir_salida(peliculas, BASE)
+
+    # tmdb_revisar.csv se genera SIEMPRE del dataset final (tras el dedupe),
+    # para que no aparezcan filas que ya no existen en el ranking.
+    filas_revisar = [p for p in peliculas if not p.get("tmdb_id") or p.get("tmdb_aviso")]
+    if filas_revisar:
+        con_rev = open(BASE / "tmdb_revisar.csv", "w", encoding="utf-8", newline="")
+        fil = csv.writer(con_rev)
+        fil.writerow(["posicion", "titulo_ranking", "anio", "fa_id", "n_resultados", "candidatos"])
+        for p in filas_revisar:
+            marcar_revisar(fil, p, rev_candidatos.get(p["fa_id"], []))
         con_rev.close()
 
     exactos = sum(1 for p in peliculas if p.get("tmdb_id"))
     sin_id = len(peliculas) - exactos
     avisos = sum(1 for p in peliculas if p.get("tmdb_aviso"))
-    print(f"\nFIN: {exactos} series con ID asignado; {sin_id} sin resultado en TMDb; "
-          f"{avisos} con aviso de año."
+    print(f"\nFIN: {len(peliculas)} series en el dataset ({exactos} con ID, {sin_id} sin resultado, "
+          f"{avisos} con aviso de año)."
+          + (f" Descartadas {len(descartadas)} temporadas duplicadas "
+             f"(ver {BASE / 'temporadas_descartadas.csv'})." if descartadas else "")
           + (f" Ver {BASE / 'tmdb_revisar.csv'}" if revisados else ""))
     return 0
 

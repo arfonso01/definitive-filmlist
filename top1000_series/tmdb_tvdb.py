@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Segunda pasada: obtiene tvdb_id vía /tv/{tmdb_id}/external.
+"""Segunda pasada: obtiene tvdb_id vía /tv/{tmdb_id}/external_ids.
+(TMDb jubiló /tv/{id}/external, ahora da 404; /external_ids es el sucesor.)
 
 La búsqueda de TMDb no incluye tvdb_id, así que se pide serie a serie.
 Reanudable: salta las que ya tienen tvdb_id. Lee TMDB_READ_TOKEN de .env.
@@ -52,7 +53,7 @@ def main():
         for n, p in enumerate(pendientes, 1):
             for intento in range(REINTENTOS):
                 try:
-                    r = c.get(f"{API}/tv/{p['tmdb_id']}/external")
+                    r = c.get(f"{API}/tv/{p['tmdb_id']}/external_ids")
                     if r.status_code == 429 and intento < REINTENTOS - 1:
                         time.sleep(2 ** (intento + 2))
                         continue

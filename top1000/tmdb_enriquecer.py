@@ -15,6 +15,7 @@ Uso:
 
 Comportamiento:
 - 1 búsqueda GET /search/movie por película (título en español + año), ~1 req/s.
+  Si da 0 resultados, reintentos progresivos: sin idioma y luego sin año.
 - Emparejamiento: se toma el primer resultado de la búsqueda COHERENTE CON EL
   AÑO del ranking (±1); si el primero no cuadra de año se baja por la lista de
   relevancia (caso "El retorno del Jedi" → Star Wars 1977). El título puede
@@ -74,15 +75,23 @@ def semejanza(a: str, b: str) -> float:
 
 
 def buscar(client: httpx.Client, titulo: str, anio: str) -> list[dict]:
-    """Busca en TMDb; si no hay resultados con el título en español, reintenta
-    sin filtro de idioma (el título local puede no estar traducido)."""
+    """Busca en TMDb con el año del ranking (filtro exacto de la API). Si hay 0
+    resultados (TMDb puede fechar el estreno distinto, p. ej. miniseries),
+    reintentos progresivos: primero sin idioma, luego sin año; el margen ±1
+    se aplica siempre en mejor_coincidencia() en local."""
     params = {"query": titulo, "year": anio, "language": "es-ES",
               "include_adult": "false", "page": 1}
     r = client.get(f"{API}/search/movie", params=params)
     r.raise_for_status()
     resultados = r.json().get("results", [])
-    if not resultados:
+    if not resultados:  # rescate 1: quitar el idioma (título local sin traducir)
         params.pop("language")
+        time.sleep(PAUSA)
+        r = client.get(f"{API}/search/movie", params=params)
+        r.raise_for_status()
+        resultados = r.json().get("results", [])
+    if not resultados:  # rescate 2: quitar el año (fecha de estreno distinta en TMDb)
+        params.pop("year")
         time.sleep(PAUSA)
         r = client.get(f"{API}/search/movie", params=params)
         r.raise_for_status()

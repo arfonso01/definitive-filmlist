@@ -77,8 +77,10 @@ al instante sin peticiones.
   `Authorization: Bearer …`), se lee de `top1000/.env` o del `.env` de la raíz
   (ver `.env.example`).
 - Por cada película **sin `tmdb_id`**: 1 `GET /search/movie` con `query` = título
-  español de FA + `year` + `language=es-ES`; si no hay resultados, reintenta **sin
-  filtro de idioma**. **~1 req/s** (`PAUSA = 1.0`), reintentos con backoff ante 429.
+  español de FA + `year` + `language=es-ES`; si da 0 resultados, reintentos
+  progresivos: **sin idioma** y luego **sin año** (TMDb puede fechar el estreno
+  distinto; el margen ±1 se aplica en local). **~1 req/s** (`PAUSA = 1.0`),
+  reintentos con backoff ante 429.
 - Criterio de emparejamiento (`mejor_coincidencia`, validado manualmente sobre 53
   casos dudosos + arreglos posteriores):
   1. Se recorren los resultados **en orden de relevancia de TMDb** y se toma el

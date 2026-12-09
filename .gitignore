@@ -8,3 +8,6 @@
 .venv/
 __pycache__/
 *.pyc
+
+# Logs de ejecución
+*.log
