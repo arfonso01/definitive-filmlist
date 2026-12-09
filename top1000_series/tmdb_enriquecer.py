@@ -19,12 +19,14 @@ Paso 0 (2026-12-09, ver CATEGORIAS_113.md):
   (evita asignar la serie madre a temporadas/arcos, p.ej. Spartacus, AHS).
 - Las filas que siguen sin tmdb_id y cuyo título base (sin marcador de
   temporada ni paréntesis final) coincide con otra serie YA enriquecida del
-  ranking (año a ±20) se eliminan como temporadas duplicadas, PERO solo tras
-  verificar en TMDb que la fila NO tiene una entrada independiente (nombre
-  exacto + año de la fila con id ≠ de la madre): si la tiene, es una serie
-  distinta (p.ej. 'En terapia (En tratamiento)' 2008 = In Treatment de HBO,
-  no la argentina 'En terapia' 2012) y se conserva. Si la verificación falla,
-  se conserva. Registro de lo eliminado en temporadas_descartadas.csv.
+  ranking (año a ±20) se MARCAN como temporadas duplicadas
+  (descartada=true en el JSON), PERO solo tras verificar en TMDb que la fila
+  NO tiene una entrada independiente (nombre exacto + año de la fila con
+  id ≠ de la madre): si la tiene, es una serie distinta (p.ej. 'En terapia
+  (En tratamiento)' 2008 = In Treatment de HBO, no la argentina 'En terapia'
+  2012) y se conserva. Si la verificación falla, se conserva. La marca persiste
+  en ranking_series.json: re-ejecutar el pipeline NO las re-procesa; el CSV del
+  dataset las excluye. Registro en temporadas_descartadas.csv.
 
 Credencial: token de lectura de la API (read access token, JWT), se lee de
 top1000_series/.env o del .env de la raíz del proyecto:
@@ -166,15 +168,17 @@ def entrada_independiente(client: httpx.Client, base: str, anio: int,
 
 
 def descartar_temporadas(peliculas: list[dict], token: str) -> tuple[list[dict], list[dict]]:
-    """Elimina filas SIN tmdb_id que son temporadas/entregas de otra serie del
-    ranking que sí tiene tmdb_id (ver CATEGORIAS_113.md, C1/C2). Se exige que
-    el nombre TMDb de la madre coincida con el título base, que el año diste
-    ≤20 años (acota temporadas tardías pero excluye reinicios/remakes que el
-    propio ranking lista aparte: Futurama (Hulu) 2023 vs 1999, Montecristo
-    2024 vs 1998) y —lo principal— que la verificación en TMDb confirme que la
-    fila NO tiene entrada independiente (si la tiene, se conserva: dos series
-    distintas pueden colisionar en el título traducido, p.ej. 'En terapia').
-    Devuelve (filas_conservadas, filas_descartadas)."""
+    """Marca con descartada=true las filas SIN tmdb_id que son temporadas/
+    entregas de otra serie del ranking que sí tiene tmdb_id (ver
+    CATEGORIAS_113.md, C1/C2). La marca persiste en ranking_series.json para
+    no re-procesarlas en ejecuciones futuras; escribir_salida las excluye del
+    CSV. Se exige que el nombre TMDb de la madre coincida con el título base,
+    que el año diste ≤20 años (acota temporadas tardías pero excluye
+    reinicios/remakes que el propio ranking lista aparte: Futurama (Hulu) 2023
+    vs 1999, Montecristo 2024 vs 1998) y —lo principal— que la verificación en
+    TMDb confirme que la fila NO tiene entrada independiente (si la tiene, se
+    conserva: dos series distintas pueden colisionar en el título traducido,
+    p.ej. 'En terapia'). Devuelve (todas_las_filas, filas_descartadas)."""
     con_id: dict[str, dict] = {}
     for p in peliculas:
         if p.get("tmdb_id"):
@@ -182,7 +186,7 @@ def descartar_temporadas(peliculas: list[dict], token: str) -> tuple[list[dict],
 
     candidatos = []
     for p in peliculas:
-        if p.get("tmdb_id"):
+        if p.get("tmdb_id") or p.get("descartada"):
             continue
         base = titulo_base(p["titulo"])
         madre = con_id.get(normalizar(base))
@@ -196,12 +200,8 @@ def descartar_temporadas(peliculas: list[dict], token: str) -> tuple[list[dict],
                 and normalizar(madre.get("tmdb_name") or madre["titulo"]) == normalizar(base)):
             candidatos.append((p, base, madre))
 
-    ids_candidatos = {id(c[0]) for c in candidatos}
-    conservadas, descartadas = [], []
-    for p in peliculas:
-        if id(p) not in ids_candidatos:
-            conservadas.append(p)
     # los candidatos se resuelven con verificación TMDb
+    descartadas = []
     with httpx.Client(headers={"Accept": "application/json",
                                "Authorization": f"Bearer {token}"}, timeout=20) as c:
         for p, base, madre in candidatos:
@@ -211,17 +211,16 @@ def descartar_temporadas(peliculas: list[dict], token: str) -> tuple[list[dict],
             except (httpx.HTTPError, ValueError) as e:
                 print(f"  pos {p['posicion']}: verificación TMDb falló ({e}); CONSERVO la fila")
                 p["_verificacion"] = f"verificación falló: {e}"
-                conservadas.append(p)
                 continue
             if indep:
                 p["_verificacion"] = (f"serie independiente en TMDb: {indep['name']} "
                                       f"({(indep.get('first_air_date') or '')[:4]}) id {indep['id']}")
-                conservadas.append(p)
             else:
-                p["_descartada"] = {"base": base, "madre": madre,
-                                    "verificacion": "sin entrada independiente en TMDb"}
+                p["descartada"] = True
+                p["descartada_motivo"] = "sin entrada independiente en TMDb"
+                p["_descartada"] = {"base": base, "madre": madre}
                 descartadas.append(p)
-    return conservadas, descartadas
+    return peliculas, descartadas
 
 
 def mejor_coincidencia(serie: dict, resultados: list[dict]) -> tuple[dict | None, str | None]:
@@ -266,7 +265,9 @@ def main() -> int:
     token = cargar_token()
     peliculas = json.loads(ruta_datos.read_text(encoding="utf-8"))
 
-    pendientes = [p for p in peliculas if args.repasar or not p.get("tmdb_id")]
+    pendientes = [p for p in peliculas
+                  if not p.get("descartada")
+                  and (args.repasar or not p.get("tmdb_id"))]
     print(f"{len(peliculas)} series; {len(pendientes)} por enriquecer "
           f"(~{len(pendientes) * PAUSA / 60:.0f} min a {PAUSA} req/s).")
     if not pendientes:
@@ -330,7 +331,7 @@ def main() -> int:
     finally:
         escribir_salida(peliculas, BASE)
 
-    # Paso 0 (C1/C2): fuera las temporadas duplicadas ya verificadas en TMDb
+    # Paso 0 (C1/C2): marca las temporadas duplicadas ya verificadas en TMDb
     peliculas, descartadas = descartar_temporadas(peliculas, token)
     if descartadas or any("_verificacion" in p for p in peliculas):
         con_aud = open(BASE / "temporadas_descartadas.csv", "w", encoding="utf-8", newline="")
@@ -346,13 +347,14 @@ def main() -> int:
             madre = info["madre"]
             fil_aud.writerow([p["posicion"], p["titulo"], p["anio"], p["fa_id"],
                               info["base"], madre["posicion"], madre["titulo"],
-                              madre["tmdb_id"], "DESCARTADA: " + info["verificacion"]])
+                              madre["tmdb_id"], "DESCARTADA: " + p["descartada_motivo"]])
         con_aud.close()
-        escribir_salida(peliculas, BASE)
+    escribir_salida(peliculas, BASE)
 
     # tmdb_revisar.csv se genera SIEMPRE del dataset final (tras el dedupe),
     # para que no aparezcan filas que ya no existen en el ranking.
-    filas_revisar = [p for p in peliculas if not p.get("tmdb_id") or p.get("tmdb_aviso")]
+    activas = [p for p in peliculas if not p.get("descartada")]
+    filas_revisar = [p for p in activas if not p.get("tmdb_id") or p.get("tmdb_aviso")]
     if filas_revisar:
         con_rev = open(BASE / "tmdb_revisar.csv", "w", encoding="utf-8", newline="")
         fil = csv.writer(con_rev)
@@ -361,10 +363,10 @@ def main() -> int:
             marcar_revisar(fil, p, rev_candidatos.get(p["fa_id"], []))
         con_rev.close()
 
-    exactos = sum(1 for p in peliculas if p.get("tmdb_id"))
-    sin_id = len(peliculas) - exactos
-    avisos = sum(1 for p in peliculas if p.get("tmdb_aviso"))
-    print(f"\nFIN: {len(peliculas)} series en el dataset ({exactos} con ID, {sin_id} sin resultado, "
+    exactos = sum(1 for p in activas if p.get("tmdb_id"))
+    sin_id = len(activas) - exactos
+    avisos = sum(1 for p in activas if p.get("tmdb_aviso"))
+    print(f"\nFIN: {len(activas)} series en el dataset ({exactos} con ID, {sin_id} sin resultado, "
           f"{avisos} con aviso de año)."
           + (f" Descartadas {len(descartadas)} temporadas duplicadas "
              f"(ver {BASE / 'temporadas_descartadas.csv'})." if descartadas else "")

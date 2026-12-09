@@ -41,7 +41,9 @@ def main():
         sys.exit("No existe ranking_series.json: ejecuta antes descargar_todo.py.")
     token = cargar_token()
     peliculas = json.loads(ruta_datos.read_text(encoding="utf-8"))
-    pendientes = [p for p in peliculas if p.get("tmdb_id") and p.get("tvdb_id") is None]
+    pendientes = [p for p in peliculas
+                  if not p.get("descartada")
+                  and p.get("tmdb_id") and p.get("tvdb_id") is None]
     print(f"{len(pendientes)} series con tmdb_id sin tvdb_id "
           f"(~{len(pendientes) * PAUSA / 60:.0f} min).")
     if not pendientes:

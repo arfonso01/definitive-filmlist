@@ -14,8 +14,9 @@ Uso:
 Comportamiento:
 - Fusión por fa_id (clave estable; la posición puede cambiar): las series que
   ya existían CONSERVAN su enriquecimiento TMDb (tmdb_id, tvdb_id, tmdb_name,
-  tmdb_year, tmdb_estado, tmdb_aviso); las nuevas entran con
-  tmdb_estado="pendiente". En descargas completas, las que salen del top 1000
+  tmdb_year, tmdb_estado, tmdb_aviso) y la marca descartada (temporadas
+  duplicadas ya verificadas, que tmdb_enriquecer.py no re-procesa); las nuevas
+  entran con tmdb_estado="pendiente". En descargas completas, las que salen del top 1000
   se eliminan (el dataset es un snapshot del ranking actual).
 - Pausa de 6 s entre peticiones; reintentos con backoff (15/30/60 s) ante error.
 - Guarda progreso tras cada página en ranking_series.json/csv (interrumpible).
@@ -163,8 +164,10 @@ def main() -> int:
                 vieja = previas.get(p["fa_id"])
                 if vieja:
                     # refrescar solo campos de FA; conservar el enriquecimiento
+                    # y la marca de descartada (temporada duplicada verificada)
                     for campo in ("tmdb_id", "tvdb_id", "tmdb_name", "tmdb_year",
-                                  "tmdb_estado", "tmdb_aviso"):
+                                  "tmdb_estado", "tmdb_aviso",
+                                  "descartada", "descartada_motivo"):
                         if campo in vieja:
                             p[campo] = vieja[campo]
                 else:
