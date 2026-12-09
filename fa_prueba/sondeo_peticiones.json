@@ -1,0 +1,18 @@
+[
+ {
+  "metodo": "GET",
+  "url": "https://www.filmaffinity.com/es/ranking.php",
+  "status": 404
+ },
+ {
+  "metodo": "POST",
+  "url": "https://www.filmaffinity.com/es/ranking.php",
+  "status": 200,
+  "body": {
+   "from": "0",
+   "count": "30",
+   "rankingId": "ranking_fa_movies",
+   "chv": "1"
+  }
+ }
+]

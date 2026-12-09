@@ -36,8 +36,8 @@ con atributo `data-movie-id`.
 | País (ISO) | `.fa-card img.nflag` atributo `src` → `/imgs/countries2/US.png` | `US` |
 | Dirección | `.fa-card .mc-director .credits a` (texto; 1..n directores, con `name-id` en el href) | `Francis Ford Coppola` |
 | Reparto | `.fa-card .mc-cast .credits a` (solo los 3 primeros, texto + `name-id`) | `Marlon Brando`, `Al Pacino`, `James Caan` |
-| Nota media | **no aparece en esta página** | — |
-| Nº de votos | **no aparece en esta página** | — |
+| Nota media | `li .fa-avg-rat-box .avg` (texto, coma decimal; **fuera** de `.movie-card`) | `9,0` |
+| Nº de votos | `li .fa-avg-rat-box .count` (texto, punto de miles + icono `<i>`) | `179.203` |
 | Enlace a la ficha | `.fa-card .mc-title a` atributo `href` | `https://www.filmaffinity.com/es/film809297.html` |
 | Id numérico FilmAffinity | atributo `data-movie-id` de `.movie-card`, o regex `/film(\d+)\.html` sobre el href | `809297` |
 | Póster | `img.lazyload` atributo `data-srcset` (1ª URL del listado) | `https://pics.filmaffinity.com/the_godfather-488102675-msmall.jpg` |

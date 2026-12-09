@@ -3,7 +3,7 @@
 tmdb_enriquecer.py y tmdb_imdb.py escriban SIEMPRE el mismo formato.
 
 - ranking_completo.json: lista de películas con indent=1, ensure_ascii=False.
-- ranking_completo.csv: 15 columnas fijas (COLUMNAS); campos ausentes o None
+- ranking_completo.csv: 17 columnas fijas (COLUMNAS); campos ausentes o None
   se escriben como celda vacía.
 """
 import csv
@@ -11,8 +11,8 @@ import json
 from pathlib import Path
 
 COLUMNAS = ["posicion", "titulo", "anio", "pais", "pais_iso", "director",
-            "reparto", "fa_id", "tmdb_id", "imdb_id", "tmdb_name",
-            "tmdb_year", "tmdb_estado", "enlace", "poster_url"]
+            "reparto", "nota_media", "num_votos", "fa_id", "tmdb_id", "imdb_id",
+            "tmdb_name", "tmdb_year", "tmdb_estado", "enlace", "poster_url"]
 
 
 def fila(p: dict) -> list:
@@ -20,6 +20,8 @@ def fila(p: dict) -> list:
         p["posicion"], p["titulo"], p["anio"], p["pais"], p["pais_iso"],
         "; ".join(d["nombre"] for d in p.get("directores", [])),
         "; ".join(a["nombre"] for a in p.get("reparto", [])),
+        p.get("nota_media") if p.get("nota_media") is not None else "",
+        p.get("num_votos") if p.get("num_votos") is not None else "",
         p.get("fa_id", ""),
         p.get("tmdb_id") if p.get("tmdb_id") is not None else "",
         p.get("imdb_id", "") or "",

@@ -15,7 +15,7 @@ El informe de la fase de exploración está en [`informe.md`](informe.md).
 | Fichero | Qué es |
 |---|---|
 | `extraer.py` | Parser del HTML de la lista (HTML local → `muestra.json`/`muestra.csv`). **Validado, no se modifica.** |
-| `comunes.py` | Escritor compartido `escribir_salida()`: los tres scripts de pipeline escriben SIEMPRE el mismo JSON y el mismo CSV de 15 columnas. |
+| `comunes.py` | Escritor compartido `escribir_salida()`: los tres scripts de pipeline escriben SIEMPRE el mismo JSON y el mismo CSV de 17 columnas. |
 | `descargar_todo.py` | Descarga las 1000 películas de FA (1 GET + 33 POST) y **funde por `fa_id`** con `ranking_completo.json/csv`, conservando el enriquecimiento TMDb |
 | `tmdb_enriquecer.py` | Enriquece con `tmdb_id`, `imdb_id` (cuando la búsqueda lo trae), nombre/año TMDb y estado. Solo las que faltan; reanudable. |
 | `tmdb_imdb.py` | Segunda pasada: `imdb_id` vía `/movie/{id}/external_ids` para las que no lo trajeron. Solo las que faltan; reanudable. |
@@ -119,7 +119,7 @@ descargar_todo.py"), sin traceback.
 | `posicion` | FA | 1–1000, consecutivos y únicos |
 | `titulo`, `anio`, `pais`, `pais_iso` | FA | título localizado al español; `pais_iso` desde el `src` de la bandera |
 | `directores`, `reparto` | FA | listas `[{nombre, name_id}]`; reparto = solo los 3 primeros (FA no da más en el listado); 31 películas sin reparto |
-| `nota_media`, `num_votos` | — | **siempre `null`**: no están en la página de listado (decisión: omitir) |
+| `nota_media`, `num_votos` | FA | nota (coma decimal → float) y nº de votos desde `div.fa-avg-rat-box .avg` / `.count` del `li`; rellenos en las 1000 (recarga del 09-12) |
 | `enlace`, `fa_id` | FA | `fa_id` = `data-movie-id` (coincide con la URL en el 100%) |
 | `poster_url` | FA | primer URL de `data-srcset` (lazy-load); no se descargan imágenes |
 | `tmdb_id` | TMDb | numérico y **único** en las 1000 |
@@ -128,7 +128,7 @@ descargar_todo.py"), sin traceback.
 | `tmdb_estado` | script | `exacto` (948) \| `aproximado` (52) \| `sin_resultado` \| `pendiente` |
 | `tmdb_aviso` | manual/script | presente solo en 5 películas (ver abajo) |
 
-CSV: mismas 15 columnas, escritas **siempre por el mismo código**
+CSV: mismas 17 columnas, escritas **siempre por el mismo código**
 (`comunes.escribir_salida`, columnas en el orden de arriba; directores/reparto
 unidos con `; `). Antes, `descargar_todo.py` escribía un CSV de 10 columnas que
 pisaba al de 15; ya no.
@@ -207,8 +207,10 @@ EOF
 
 ## Limitaciones conocidas y mejoras pendientes
 
-1. `nota_media` y `num_votos` no están en el listado (habría que pedir ficha por
-   ficha en FA; no se hizo por cortesía y límite de peticiones).
+1. ~~`nota_media` y `num_votos` no están en el listado~~ **Resuelto (09-12)**:
+   sí venían en cada tarjeta de `chv=0` (`div.fa-avg-rat-box .avg` y `.count`);
+   `extraer.parsear()` ahora los captura y la recarga completa los rellenó en las
+   1000 películas sin peticiones extra (ver `PLAN_notas_votos.md`).
 2. Las excepciones manuales de arriba no están automatizadas: si se quiere que una
    ejecución futura sobre esta lista dé 1000/1000 sin tocar nada, hace falta un
    `excepciones_conocidas.json` (mapeo título-FA → tmdb_id) que aplique el script

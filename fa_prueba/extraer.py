@@ -76,6 +76,21 @@ def parsear(html: str) -> list[dict]:
         # data-movie-id del propio elemento
         data_movie_id = card.get("data-movie-id")
 
+        # Nota media y nº de votos: caja .fa-avg-rat-box dentro del li,
+        # fuera de .movie-card (verificado en las 30 tarjetas de chv=0)
+        nota_el = li.select_one(".fa-avg-rat-box .avg")
+        nota_media = None
+        if nota_el:
+            t = nota_el.get_text(strip=True).replace(",", ".")
+            if re.match(r"^\d+(\.\d+)?$", t):
+                nota_media = float(t)
+        votos_el = li.select_one(".fa-avg-rat-box .count")
+        num_votos = None
+        if votos_el:
+            digitos = re.sub(r"[^0-9]", "", votos_el.get_text())
+            if digitos:
+                num_votos = int(digitos)
+
         peliculas.append({
             "posicion": posicion,
             "titulo": titulo,
@@ -84,8 +99,8 @@ def parsear(html: str) -> list[dict]:
             "pais_iso": iso,
             "directores": directores,
             "reparto": reparto,
-            "nota_media": None,   # no aparece en esta primera carga
-            "num_votos": None,    # no aparece en esta primera carga
+            "nota_media": nota_media,
+            "num_votos": num_votos,
             "enlace": href,
             "fa_id": fa_id,
             "poster_url": poster,
