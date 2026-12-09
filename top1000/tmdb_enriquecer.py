@@ -4,7 +4,7 @@
 Script aparte: no modifica extraer.py ni descargar_todo.py.
 
 Credencial: token de lectura de la API (read access token, JWT), se lee de
-fa_prueba/.env o del .env de la raíz del proyecto:
+top1000/.env o del .env de la raíz del proyecto:
     TMDB_READ_TOKEN=eyJ...(jwt)
 (obtener en https://www.themoviedb.org/settings/api → "API Read Access Token";
  requiere tener cuenta y aceptar las condiciones de uso de la API)
@@ -54,7 +54,7 @@ def cargar_token() -> str:
             token = os.environ.get("TMDB_READ_TOKEN", "").strip()
             if token:
                 return token
-    sys.exit("No encontré TMDB_READ_TOKEN en fa_prueba/.env ni en el .env de la raíz. "
+    sys.exit("No encontré TMDB_READ_TOKEN en top1000/.env ni en el .env de la raíz. "
              "Crea el fichero con: TMDB_READ_TOKEN=tu_token_de_lectura")
 
 

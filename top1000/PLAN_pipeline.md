@@ -27,7 +27,7 @@ pisa al de 15 columnas de los scripts TMDb. Ese es el problema a arreglar.
 **Por qué**: los tres scripts tienen cada uno su propia `escribir()` con
 columnas distintas (10 en descargar_todo, 15 en los TMDb) → se pisan entre sí.
 
-**Qué**: nuevo fichero `fa_prueba/comunes.py` con:
+**Qué**: nuevo fichero `top1000/comunes.py` con:
 
 ```python
 COLUMNAS = ["posicion", "titulo", "anio", "pais", "pais_iso", "director",

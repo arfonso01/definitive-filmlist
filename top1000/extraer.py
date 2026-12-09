@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Extrae las películas del ranking de FilmAffinity desde fa_prueba/ranking.html.
+"""Extrae las películas del ranking de FilmAffinity desde top1000/ranking.html.
 
 No hace ninguna petición de red: lee el HTML guardado localmente.
-Genera fa_prueba/muestra.json y fa_prueba/muestra.csv.
+Genera top1000/muestra.json y top1000/muestra.csv.
 """
 import csv
 import json

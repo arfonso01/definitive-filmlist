@@ -74,7 +74,7 @@ al instante sin peticiones.
 ### 2. `tmdb_enriquecer.py` — búsqueda en TMDb (solo las que faltan)
 
 - Credencial: `TMDB_READ_TOKEN` (read access token JWT, cabecera
-  `Authorization: Bearer …`), se lee de `fa_prueba/.env` o del `.env` de la raíz
+  `Authorization: Bearer …`), se lee de `top1000/.env` o del `.env` de la raíz
   (ver `.env.example`).
 - Por cada película **sin `tmdb_id`**: 1 `GET /search/movie` con `query` = título
   español de FA + `year` + `language=es-ES`; si no hay resultados, reintenta **sin
