@@ -1,0 +1,996 @@
+[
+  {
+    "posicion": 1,
+    "titulo": "El padrino",
+    "anio": "1972",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Francis Ford Coppola",
+        "name_id": "845159519"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Marlon Brando",
+        "name_id": "847880194"
+      },
+      {
+        "nombre": "Al Pacino",
+        "name_id": "951364861"
+      },
+      {
+        "nombre": "James Caan",
+        "name_id": "528190012"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film809297.html",
+    "fa_id": 809297,
+    "poster_url": "https://pics.filmaffinity.com/the_godfather-488102675-msmall.jpg",
+    "data_movie_id": "809297"
+  },
+  {
+    "posicion": 2,
+    "titulo": "El padrino. Parte II",
+    "anio": "1974",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Francis Ford Coppola",
+        "name_id": "845159519"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Al Pacino",
+        "name_id": "951364861"
+      },
+      {
+        "nombre": "Robert De Niro",
+        "name_id": "627577077"
+      },
+      {
+        "nombre": "Diane Keaton",
+        "name_id": "568095076"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film730528.html",
+    "fa_id": 730528,
+    "poster_url": "https://pics.filmaffinity.com/the_godfather_part_ii-617901053-msmall.jpg",
+    "data_movie_id": "730528"
+  },
+  {
+    "posicion": 3,
+    "titulo": "Doce hombres sin piedad",
+    "anio": "1957",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Sidney Lumet",
+        "name_id": "435435282"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Henry Fonda",
+        "name_id": "467312909"
+      },
+      {
+        "nombre": "Lee J. Cobb",
+        "name_id": "684564393"
+      },
+      {
+        "nombre": "Jack Warden",
+        "name_id": "324872468"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film695552.html",
+    "fa_id": 695552,
+    "poster_url": "https://pics.filmaffinity.com/12_angry_men-122099105-msmall.jpg",
+    "data_movie_id": "695552"
+  },
+  {
+    "posicion": 4,
+    "titulo": "La lista de Schindler",
+    "anio": "1993",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Steven Spielberg",
+        "name_id": "452047124"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Liam Neeson",
+        "name_id": "250177862"
+      },
+      {
+        "nombre": "Ben Kingsley",
+        "name_id": "868507788"
+      },
+      {
+        "nombre": "Ralph Fiennes",
+        "name_id": "157702971"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film656153.html",
+    "fa_id": 656153,
+    "poster_url": "https://pics.filmaffinity.com/schindler_s_list-473662617-msmall.jpg",
+    "data_movie_id": "656153"
+  },
+  {
+    "posicion": 5,
+    "titulo": "Testigo de cargo",
+    "anio": "1957",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Billy Wilder",
+        "name_id": "174706692"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Tyrone Power",
+        "name_id": "532842662"
+      },
+      {
+        "nombre": "Marlene Dietrich",
+        "name_id": "198232156"
+      },
+      {
+        "nombre": "Charles Laughton",
+        "name_id": "480054885"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film667376.html",
+    "fa_id": 667376,
+    "poster_url": "https://pics.filmaffinity.com/witness_for_the_prosecution-236651370-msmall.jpg",
+    "data_movie_id": "667376"
+  },
+  {
+    "posicion": 6,
+    "titulo": "Cadena perpetua",
+    "anio": "1994",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Frank Darabont",
+        "name_id": "844745018"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Tim Robbins",
+        "name_id": "630001013"
+      },
+      {
+        "nombre": "Morgan Freeman",
+        "name_id": "251682278"
+      },
+      {
+        "nombre": "Bob Gunton",
+        "name_id": "246059344"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film161026.html",
+    "fa_id": 161026,
+    "poster_url": "https://pics.filmaffinity.com/the_shawshank_redemption-576140557-msmall.jpg",
+    "data_movie_id": "161026"
+  },
+  {
+    "posicion": 7,
+    "titulo": "Luces de la ciudad",
+    "anio": "1931",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Charles Chaplin",
+        "name_id": "892209579"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Charles Chaplin",
+        "name_id": "892209579"
+      },
+      {
+        "nombre": "Virginia Cherrill",
+        "name_id": "625845530"
+      },
+      {
+        "nombre": "Florence Lee",
+        "name_id": "276833662"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film750301.html",
+    "fa_id": 750301,
+    "poster_url": "https://pics.filmaffinity.com/city_lights-825971402-msmall.jpg",
+    "data_movie_id": "750301"
+  },
+  {
+    "posicion": 8,
+    "titulo": "El gran dictador",
+    "anio": "1940",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Charles Chaplin",
+        "name_id": "892209579"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Charles Chaplin",
+        "name_id": "892209579"
+      },
+      {
+        "nombre": "Paulette Goddard",
+        "name_id": "455047317"
+      },
+      {
+        "nombre": "Jack Oakie",
+        "name_id": "870643559"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film155010.html",
+    "fa_id": 155010,
+    "poster_url": "https://pics.filmaffinity.com/the_great_dictator-416205081-msmall.jpg",
+    "data_movie_id": "155010"
+  },
+  {
+    "posicion": 9,
+    "titulo": "Pulp Fiction",
+    "anio": "1994",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Quentin Tarantino",
+        "name_id": "157018593"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "John Travolta",
+        "name_id": "429066937"
+      },
+      {
+        "nombre": "Samuel L. Jackson",
+        "name_id": "702628431"
+      },
+      {
+        "nombre": "Uma Thurman",
+        "name_id": "341669269"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film160882.html",
+    "fa_id": 160882,
+    "poster_url": "https://pics.filmaffinity.com/pulp_fiction-210382116-msmall.jpg",
+    "data_movie_id": "160882"
+  },
+  {
+    "posicion": 10,
+    "titulo": "Tiempos modernos",
+    "anio": "1936",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Charles Chaplin",
+        "name_id": "892209579"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Charles Chaplin",
+        "name_id": "892209579"
+      },
+      {
+        "nombre": "Paulette Goddard",
+        "name_id": "455047317"
+      },
+      {
+        "nombre": "Henry Bergman",
+        "name_id": "722302517"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film726746.html",
+    "fa_id": 726746,
+    "poster_url": "https://pics.filmaffinity.com/modern_times-287431985-msmall.jpg",
+    "data_movie_id": "726746"
+  },
+  {
+    "posicion": 11,
+    "titulo": "El golpe",
+    "anio": "1973",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "George Roy Hill",
+        "name_id": "418494619"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Robert Redford",
+        "name_id": "434277349"
+      },
+      {
+        "nombre": "Paul Newman",
+        "name_id": "115240931"
+      },
+      {
+        "nombre": "Robert Shaw",
+        "name_id": "749370546"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film385464.html",
+    "fa_id": 385464,
+    "poster_url": "https://pics.filmaffinity.com/the_sting-433653100-msmall.jpg",
+    "data_movie_id": "385464"
+  },
+  {
+    "posicion": 12,
+    "titulo": "Ser o no ser",
+    "anio": "1942",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Ernst Lubitsch",
+        "name_id": "804987680"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Carole Lombard",
+        "name_id": "879606078"
+      },
+      {
+        "nombre": "Jack Benny",
+        "name_id": "597542430"
+      },
+      {
+        "nombre": "Robert Stack",
+        "name_id": "707109860"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film684718.html",
+    "fa_id": 684718,
+    "poster_url": "https://pics.filmaffinity.com/to_be_or_not_to_be-104389643-msmall.jpg",
+    "data_movie_id": "684718"
+  },
+  {
+    "posicion": 13,
+    "titulo": "Harakiri",
+    "anio": "1962",
+    "pais": "Japón",
+    "pais_iso": "JP",
+    "directores": [
+      {
+        "nombre": "Masaki Kobayashi",
+        "name_id": "267661574"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Tatsuya Nakadai",
+        "name_id": "199879107"
+      },
+      {
+        "nombre": "Rentarô Mikuni",
+        "name_id": "468815513"
+      },
+      {
+        "nombre": "Akira Ishihama",
+        "name_id": "754122296"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film209631.html",
+    "fa_id": 209631,
+    "poster_url": "https://pics.filmaffinity.com/seppuku_harakiri-539847961-msmall.jpg",
+    "data_movie_id": "209631"
+  },
+  {
+    "posicion": 14,
+    "titulo": "El crepúsculo de los dioses",
+    "anio": "1950",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Billy Wilder",
+        "name_id": "174706692"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "William Holden",
+        "name_id": "888079398"
+      },
+      {
+        "nombre": "Gloria Swanson",
+        "name_id": "187216649"
+      },
+      {
+        "nombre": "Erich von Stroheim",
+        "name_id": "483497209"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film536488.html",
+    "fa_id": 536488,
+    "poster_url": "https://pics.filmaffinity.com/sunset_blvd_sunset_boulevard-317106274-msmall.jpg",
+    "data_movie_id": "536488"
+  },
+  {
+    "posicion": 15,
+    "titulo": "La vida es bella",
+    "anio": "1997",
+    "pais": "Italia",
+    "pais_iso": "IT",
+    "directores": [
+      {
+        "nombre": "Roberto Benigni",
+        "name_id": "568767002"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Roberto Benigni",
+        "name_id": "568767002"
+      },
+      {
+        "nombre": "Nicoletta Braschi",
+        "name_id": "407647316"
+      },
+      {
+        "nombre": "Giorgio Cantarini",
+        "name_id": "716066985"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film594480.html",
+    "fa_id": 594480,
+    "poster_url": "https://pics.filmaffinity.com/la_vita_e_bella-646167341-msmall.jpg",
+    "data_movie_id": "594480"
+  },
+  {
+    "posicion": 16,
+    "titulo": "Kill Bill: The Whole Bloody Affair",
+    "anio": "2004",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Quentin Tarantino",
+        "name_id": "157018593"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Uma Thurman",
+        "name_id": "341669269"
+      },
+      {
+        "nombre": "Lucy Liu",
+        "name_id": "578989385"
+      },
+      {
+        "nombre": "Vivica A. Fox",
+        "name_id": "854733728"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film191501.html",
+    "fa_id": 191501,
+    "poster_url": "https://pics.filmaffinity.com/kill_bill_the_whole_bloody_affair-455135213-msmall.jpg",
+    "data_movie_id": "191501"
+  },
+  {
+    "posicion": 17,
+    "titulo": "Senderos de gloria",
+    "anio": "1957",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Stanley Kubrick",
+        "name_id": "962087230"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Kirk Douglas",
+        "name_id": "203373079"
+      },
+      {
+        "nombre": "George Macready",
+        "name_id": "613779947"
+      },
+      {
+        "nombre": "Adolphe Menjou",
+        "name_id": "972322570"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film448956.html",
+    "fa_id": 448956,
+    "poster_url": "https://pics.filmaffinity.com/paths_of_glory-125248529-msmall.jpg",
+    "data_movie_id": "448956"
+  },
+  {
+    "posicion": 18,
+    "titulo": "Eva al desnudo",
+    "anio": "1950",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Joseph L. Mankiewicz",
+        "name_id": "571769623"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Bette Davis",
+        "name_id": "741110325"
+      },
+      {
+        "nombre": "Anne Baxter",
+        "name_id": "761271332"
+      },
+      {
+        "nombre": "George Sanders",
+        "name_id": "391938026"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film412657.html",
+    "fa_id": 412657,
+    "poster_url": "https://pics.filmaffinity.com/all_about_eve-696056724-msmall.jpg",
+    "data_movie_id": "412657"
+  },
+  {
+    "posicion": 19,
+    "titulo": "Los siete samuráis",
+    "anio": "1954",
+    "pais": "Japón",
+    "pais_iso": "JP",
+    "directores": [
+      {
+        "nombre": "Akira Kurosawa",
+        "name_id": "843683909"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Toshirô Mifune",
+        "name_id": "597333797"
+      },
+      {
+        "nombre": "Takashi Shimura",
+        "name_id": "792224137"
+      },
+      {
+        "nombre": "Yoshio Inaba",
+        "name_id": "104431469"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film168398.html",
+    "fa_id": 168398,
+    "poster_url": "https://pics.filmaffinity.com/shichinin_no_samurai_seven_samurai-336753395-msmall.jpg",
+    "data_movie_id": "168398"
+  },
+  {
+    "posicion": 20,
+    "titulo": "El infierno del odio",
+    "anio": "1963",
+    "pais": "Japón",
+    "pais_iso": "JP",
+    "directores": [
+      {
+        "nombre": "Akira Kurosawa",
+        "name_id": "843683909"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Toshirô Mifune",
+        "name_id": "597333797"
+      },
+      {
+        "nombre": "Kyôko Kagawa",
+        "name_id": "200871450"
+      },
+      {
+        "nombre": "Yutaka Sada",
+        "name_id": "234864341"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film914275.html",
+    "fa_id": 914275,
+    "poster_url": "https://pics.filmaffinity.com/tengoku_to_jigoku-303287920-msmall.jpg",
+    "data_movie_id": "914275"
+  },
+  {
+    "posicion": 21,
+    "titulo": "Perdición",
+    "anio": "1944",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Billy Wilder",
+        "name_id": "174706692"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Fred MacMurray",
+        "name_id": "760728395"
+      },
+      {
+        "nombre": "Barbara Stanwyck",
+        "name_id": "310018563"
+      },
+      {
+        "nombre": "Edward G. Robinson",
+        "name_id": "131161761"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film207165.html",
+    "fa_id": 207165,
+    "poster_url": "https://pics.filmaffinity.com/double_indemnity-575631064-msmall.jpg",
+    "data_movie_id": "207165"
+  },
+  {
+    "posicion": 22,
+    "titulo": "El apartamento",
+    "anio": "1960",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Billy Wilder",
+        "name_id": "174706692"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Jack Lemmon",
+        "name_id": "363889162"
+      },
+      {
+        "nombre": "Shirley MacLaine",
+        "name_id": "266614403"
+      },
+      {
+        "nombre": "Fred MacMurray",
+        "name_id": "760728395"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film795770.html",
+    "fa_id": 795770,
+    "poster_url": "https://pics.filmaffinity.com/the_apartment-815113911-msmall.jpg",
+    "data_movie_id": "795770"
+  },
+  {
+    "posicion": 23,
+    "titulo": "Ciudad de Dios",
+    "anio": "2002",
+    "pais": "Brasil",
+    "pais_iso": "BR",
+    "directores": [
+      {
+        "nombre": "Fernando Meirelles",
+        "name_id": "649802293"
+      },
+      {
+        "nombre": "Kátia Lund",
+        "name_id": "571877668"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Alexandre Rodrigues",
+        "name_id": "180149996"
+      },
+      {
+        "nombre": "Leandro Firmino",
+        "name_id": "705717166"
+      },
+      {
+        "nombre": "Phellipe Haagensen",
+        "name_id": "787611344"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film412004.html",
+    "fa_id": 412004,
+    "poster_url": "https://pics.filmaffinity.com/cidade_de_deus-954148413-msmall.jpg",
+    "data_movie_id": "412004"
+  },
+  {
+    "posicion": 24,
+    "titulo": "Amanecer",
+    "anio": "1927",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "F.W. Murnau",
+        "name_id": "978621103"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "George O'Brien",
+        "name_id": "989797810"
+      },
+      {
+        "nombre": "Janet Gaynor",
+        "name_id": "379491241"
+      },
+      {
+        "nombre": "Margaret Livingston",
+        "name_id": "666591570"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film357856.html",
+    "fa_id": 357856,
+    "poster_url": "https://pics.filmaffinity.com/sunrise_a_song_of_two_humans-361029104-msmall.jpg",
+    "data_movie_id": "357856"
+  },
+  {
+    "posicion": 25,
+    "titulo": "El chico",
+    "anio": "1921",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Charles Chaplin",
+        "name_id": "892209579"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Charles Chaplin",
+        "name_id": "892209579"
+      },
+      {
+        "nombre": "Jackie Coogan",
+        "name_id": "505577192"
+      },
+      {
+        "nombre": "Edna Purviance",
+        "name_id": "806845100"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film344683.html",
+    "fa_id": 344683,
+    "poster_url": "https://pics.filmaffinity.com/the_kid-720269485-msmall.jpg",
+    "data_movie_id": "344683"
+  },
+  {
+    "posicion": 26,
+    "titulo": "Psicosis",
+    "anio": "1960",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Alfred Hitchcock",
+        "name_id": "909147836"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Anthony Perkins",
+        "name_id": "725711054"
+      },
+      {
+        "nombre": "Janet Leigh",
+        "name_id": "606659772"
+      },
+      {
+        "nombre": "John Gavin",
+        "name_id": "181447068"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film363992.html",
+    "fa_id": 363992,
+    "poster_url": "https://pics.filmaffinity.com/psycho-805182707-msmall.jpg",
+    "data_movie_id": "363992"
+  },
+  {
+    "posicion": 27,
+    "titulo": "La evasión",
+    "anio": "1960",
+    "pais": "Francia",
+    "pais_iso": "FR",
+    "directores": [
+      {
+        "nombre": "Jacques Becker",
+        "name_id": "588959993"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Philippe Leroy",
+        "name_id": "535025242"
+      },
+      {
+        "nombre": "Marc Michel",
+        "name_id": "886300223"
+      },
+      {
+        "nombre": "Michel Constantin",
+        "name_id": "140946245"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film803236.html",
+    "fa_id": 803236,
+    "poster_url": "https://pics.filmaffinity.com/le_trou-203887817-msmall.jpg",
+    "data_movie_id": "803236"
+  },
+  {
+    "posicion": 28,
+    "titulo": "La quimera del oro",
+    "anio": "1925",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Charles Chaplin",
+        "name_id": "892209579"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Charles Chaplin",
+        "name_id": "892209579"
+      },
+      {
+        "nombre": "Mack Swain",
+        "name_id": "386711866"
+      },
+      {
+        "nombre": "Georgia Hale",
+        "name_id": "742046960"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film811454.html",
+    "fa_id": 811454,
+    "poster_url": "https://pics.filmaffinity.com/the_gold_rush-939207351-msmall.jpg",
+    "data_movie_id": "811454"
+  },
+  {
+    "posicion": 29,
+    "titulo": "Uno de los nuestros",
+    "anio": "1990",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Martin Scorsese",
+        "name_id": "594570295"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Ray Liotta",
+        "name_id": "681429285"
+      },
+      {
+        "nombre": "Robert De Niro",
+        "name_id": "627577077"
+      },
+      {
+        "nombre": "Joe Pesci",
+        "name_id": "574457784"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film978961.html",
+    "fa_id": 978961,
+    "poster_url": "https://pics.filmaffinity.com/goodfellas-343032101-msmall.jpg",
+    "data_movie_id": "978961"
+  },
+  {
+    "posicion": 30,
+    "titulo": "Casablanca",
+    "anio": "1942",
+    "pais": "Estados Unidos",
+    "pais_iso": "US",
+    "directores": [
+      {
+        "nombre": "Michael Curtiz",
+        "name_id": "496640971"
+      }
+    ],
+    "reparto": [
+      {
+        "nombre": "Humphrey Bogart",
+        "name_id": "355867935"
+      },
+      {
+        "nombre": "Ingrid Bergman",
+        "name_id": "656094111"
+      },
+      {
+        "nombre": "Paul Henreid",
+        "name_id": "745624741"
+      }
+    ],
+    "nota_media": null,
+    "num_votos": null,
+    "enlace": "https://www.filmaffinity.com/es/film165208.html",
+    "fa_id": 165208,
+    "poster_url": "https://pics.filmaffinity.com/casablanca-612211000-msmall.jpg",
+    "data_movie_id": "165208"
+  }
+]

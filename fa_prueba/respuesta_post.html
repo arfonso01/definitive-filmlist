@@ -1,0 +1,1489 @@
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">31</div>
+                    <div class="col content">
+<div class="movie-card-templates">
+    <div class="modal fade" id="mc-actions-modal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header text-bg-primary">
+                    <div class="row g-2 modal-header-content">
+                        <div class="col-2 fa-movie-poster"></div>
+                        <div class="col fs-6"></div>
+                        <div class="col-2"><button type="button" class="btn-close m-0 ms-auto" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                    </div>
+                    
+                </div>
+                <div class="modal-body p-0">
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item py-3 menu-action add-lists">
+                            <i class="fa-solid fa-list-ul"></i> Añadir a listas                        </div>
+                        <a class="list-group-item py-3 menu-action play-trailer">
+                            <i class="fa-brands fa-youtube"></i> Play trailer                        </a>
+                        <a class="list-group-item py-3 menu-action share-movie">
+                            <i class="fa-solid fa-share"></i> Share movie card                        </a>
+                        <a class="list-group-item py-3 menu-action share-rating" href="https://www.filmaffinity.com/es/user/rating/{user-id}/{movie-id}.html">
+                            <i class="fa-solid fa-share"></i> Share user rating                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary cancel" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="mc-add-lists-modal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header text-bg-primary">
+                    <div class="row g-2 modal-header-content">
+                        <div class="col-2 fa-movie-poster"></div>
+                        <div class="col fs-6"></div>
+                        <div class="col-2"><button type="button" class="btn-close m-0 ms-auto" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                    </div>
+                    
+                </div>
+                <div class="modal-body p-0">
+                    <div class="lists-box lists-box-resp"></div>
+                </div>
+                <div class="modal-footer">
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-movie-list-success-toast" class="toast align-items-center text-bg-success border-0 mt-1" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                <i class="fa-regular fa-square-plus"></i> Movie added to list            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+    <div id="remove-movie-list-success-toast" class="toast align-items-center text-bg-success border-0 mt-1" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                <i class="fa-regular fa-square-xmark"></i> Movie removed from list            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+    <div id="movie-list-error-toast" class="toast align-items-center text-bg-danger border-0 mt-1" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                An error occurred            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="371621" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film371621.html"><div class="mc-poster" style="aspect-ratio: 0.673"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/one_flew_over_the_cuckoo_s_nest-669408644-msmall.jpg 150w, https://pics.filmaffinity.com/one_flew_over_the_cuckoo_s_nest-669408644-mmed.jpg 300w, https://pics.filmaffinity.com/one_flew_over_the_cuckoo_s_nest-669408644-large.jpg 400w" alt="Alguien voló sobre el nido del cuco " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film371621.html">Alguien voló sobre el nido del cuco</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film371621.html">Alguien voló sobre el nido del cuco</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/US.png" alt="Estados Unidos"><span class="mc-year ms-1">1975</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=631376525" title="Milos Forman">Milos Forman</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=308006578" title="Jack Nicholson">Jack Nicholson</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=616840331" title="Louise Fletcher">Louise Fletcher</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=235702446" title="Brad Dourif">Brad Dourif</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,3</div>
+                            <div class="count ">114.696 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">32</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="914839" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film914839.html"><div class="mc-poster" style="aspect-ratio: 0.67"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/the_man_who_shot_liberty_valance-414918328-msmall.jpg 150w, https://pics.filmaffinity.com/the_man_who_shot_liberty_valance-414918328-mmed.jpg 300w, https://pics.filmaffinity.com/the_man_who_shot_liberty_valance-414918328-large.jpg 400w" alt="El hombre que mató a Liberty Valance " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film914839.html">El hombre que mató a Liberty Valance</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film914839.html">El hombre que mató a Liberty Valance</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/US.png" alt="Estados Unidos"><span class="mc-year ms-1">1962</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=521495154" title="John Ford">John Ford</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=948150435" title="John Wayne">John Wayne</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=646301160" title="James Stewart">James Stewart</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=482852803" title="Vera Miles">Vera Miles</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,3</div>
+                            <div class="count ">36.945 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">33</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="420972" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film420972.html"><div class="mc-poster" style="aspect-ratio: 0.683"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/nuovo_cinema_paradiso-312728781-msmall.jpg 150w, https://pics.filmaffinity.com/nuovo_cinema_paradiso-312728781-mmed.jpg 300w, https://pics.filmaffinity.com/nuovo_cinema_paradiso-312728781-large.jpg 400w" alt="Cinema Paradiso " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film420972.html">Cinema Paradiso</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film420972.html">Cinema Paradiso</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/IT.png" alt="Italia"><span class="mc-year ms-1">1988</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=430650823" title="Giuseppe Tornatore">Giuseppe Tornatore</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=374716110" title="Philippe Noiret">Philippe Noiret</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=931413052" title="Marco Leonardi">Marco Leonardi</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=338751529" title="Salvatore Cascio">Salvatore Cascio</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,3</div>
+                            <div class="count ">97.032 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">34</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="261972" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film261972.html"><div class="mc-poster" style="aspect-ratio: 0.68"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/american_history_x-201185607-msmall.jpg 150w, https://pics.filmaffinity.com/american_history_x-201185607-mmed.jpg 300w, https://pics.filmaffinity.com/american_history_x-201185607-large.jpg 400w" alt="American History X " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film261972.html">American History X</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film261972.html">American History X</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/US.png" alt="Estados Unidos"><span class="mc-year ms-1">1998</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=558814450" title="Tony Kaye">Tony Kaye</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=278269790" title="Edward Norton">Edward Norton</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=544386710" title="Edward Furlong">Edward Furlong</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=399118391" title="Fairuza Balk">Fairuza Balk</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,3</div>
+                            <div class="count ">157.498 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">35</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="300612" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film300612.html"><div class="mc-poster" style="aspect-ratio: 0.748"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/los_olvidados-881905768-msmall.jpg 150w, https://pics.filmaffinity.com/los_olvidados-881905768-mmed.jpg 300w, https://pics.filmaffinity.com/los_olvidados-881905768-large.jpg 400w" alt="Los olvidados " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film300612.html">Los olvidados</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film300612.html">Los olvidados</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/MX.png" alt="México"><span class="mc-year ms-1">1950</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=367090424" title="Luis Buñuel">Luis Buñuel</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=381197473" title="Estela Inda">Estela Inda</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=106513695" title="Miguel Inclán">Miguel Inclán</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=615230884" title="Alfonso Mejía">Alfonso Mejía</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,3</div>
+                            <div class="count ">15.603 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+                    <div class="mt-3">
+                                            </div>
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">36</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="418007" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film418007.html"><div class="mc-poster" style="aspect-ratio: 0.699"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/akahige-511743716-msmall.jpg 150w, https://pics.filmaffinity.com/akahige-511743716-mmed.jpg 300w, https://pics.filmaffinity.com/akahige-511743716-large.jpg 400w" alt="Barbarroja " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film418007.html">Barbarroja</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film418007.html">Barbarroja</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/JP.png" alt="Japón"><span class="mc-year ms-1">1965</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=843683909" title="Akira Kurosawa">Akira Kurosawa</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=597333797" title="Toshirô Mifune">Toshirô Mifune</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=685035588" title="Yûzô Kayama">Yûzô Kayama</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=839140642" title="Yoshio Tsuchiya">Yoshio Tsuchiya</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,3</div>
+                            <div class="count ">6.211 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">37</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="940315" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film940315.html"><div class="mc-poster" style="aspect-ratio: 0.673"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/the_grapes_of_wrath-283628957-msmall.jpg 150w, https://pics.filmaffinity.com/the_grapes_of_wrath-283628957-mmed.jpg 300w, https://pics.filmaffinity.com/the_grapes_of_wrath-283628957-large.jpg 400w" alt="Las uvas de la ira " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film940315.html">Las uvas de la ira</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film940315.html">Las uvas de la ira</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/US.png" alt="Estados Unidos"><span class="mc-year ms-1">1940</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=521495154" title="John Ford">John Ford</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=467312909" title="Henry Fonda">Henry Fonda</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=245084878" title="Jane Darwell">Jane Darwell</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=765709877" title="John Carradine">John Carradine</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,3</div>
+                            <div class="count ">25.070 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">38</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="478505" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film478505.html"><div class="mc-poster" style="aspect-ratio: 0.692"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/dersu_uzala-862926831-msmall.jpg 150w, https://pics.filmaffinity.com/dersu_uzala-862926831-mmed.jpg 300w, https://pics.filmaffinity.com/dersu_uzala-862926831-large.jpg 400w" alt="Dersu Uzala (El cazador) " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film478505.html">Dersu Uzala (El cazador)</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film478505.html">Dersu Uzala (El cazador)</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/ZY.png" alt="Unión Soviética (URSS)"><span class="mc-year ms-1">1975</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=843683909" title="Akira Kurosawa">Akira Kurosawa</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=199469388" title="Maksim Munzuk">Maksim Munzuk</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=715536476" title="Yuriy Solomin">Yuriy Solomin</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=359895476" title="Svetlana Danilchenko">Svetlana Danilchenko</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,3</div>
+                            <div class="count ">35.575 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">39</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="513636" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film513636.html"><div class="mc-poster" style="aspect-ratio: 0.625"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/to_kill_a_mockingbird-225948133-msmall.jpg 150w, https://pics.filmaffinity.com/to_kill_a_mockingbird-225948133-mmed.jpg 300w, https://pics.filmaffinity.com/to_kill_a_mockingbird-225948133-large.jpg 400w" alt="Matar a un ruiseñor " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film513636.html">Matar a un ruiseñor</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film513636.html">Matar a un ruiseñor</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/US.png" alt="Estados Unidos"><span class="mc-year ms-1">1962</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=515188434" title="Robert Mulligan">Robert Mulligan</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=244933844" title="Gregory Peck">Gregory Peck</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=486557281" title="Mary Badham">Mary Badham</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=565100664" title="Brock Peters">Brock Peters</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,3</div>
+                            <div class="count ">50.569 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">40</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="421564" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film421564.html"><div class="mc-poster" style="aspect-ratio: 0.677"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/once_upon_a_time_in_america-140935570-msmall.jpg 150w, https://pics.filmaffinity.com/once_upon_a_time_in_america-140935570-mmed.jpg 300w, https://pics.filmaffinity.com/once_upon_a_time_in_america-140935570-large.jpg 400w" alt="Érase una vez en América " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film421564.html">Érase una vez en América</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film421564.html">Érase una vez en América</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/US.png" alt="Estados Unidos"><span class="mc-year ms-1">1984</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=977662383" title="Sergio Leone">Sergio Leone</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=627577077" title="Robert De Niro">Robert De Niro</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=119206314" title="James Woods">James Woods</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=170441613" title="Elizabeth McGovern">Elizabeth McGovern</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,3</div>
+                            <div class="count ">60.874 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">41</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="353180" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film353180.html"><div class="mc-poster" style="aspect-ratio: 0.645"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/some_like_it_hot-198856408-msmall.jpg 150w, https://pics.filmaffinity.com/some_like_it_hot-198856408-mmed.jpg 300w, https://pics.filmaffinity.com/some_like_it_hot-198856408-large.jpg 400w" alt="Con faldas y a lo loco " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film353180.html">Con faldas y a lo loco</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film353180.html">Con faldas y a lo loco</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/US.png" alt="Estados Unidos"><span class="mc-year ms-1">1959</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=174706692" title="Billy Wilder">Billy Wilder</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=868062486" title="Marilyn Monroe">Marilyn Monroe</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=363889162" title="Jack Lemmon">Jack Lemmon</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=396855543" title="Tony Curtis">Tony Curtis</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,3</div>
+                            <div class="count ">85.623 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">42</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="106223" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film106223.html"><div class="mc-poster" style="aspect-ratio: 0.717"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/ningen_no_joken_iii_the_human_condition_iii_a_soldier_s_prayer-519470491-msmall.jpg 150w, https://pics.filmaffinity.com/ningen_no_joken_iii_the_human_condition_iii_a_soldier_s_prayer-519470491-mmed.jpg 300w, https://pics.filmaffinity.com/ningen_no_joken_iii_the_human_condition_iii_a_soldier_s_prayer-519470491-large.jpg 400w" alt="La condición humana III: La plegaria del soldado " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film106223.html">La condición humana III: La plegaria del soldado</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film106223.html">La condición humana III: La plegaria del soldado</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/JP.png" alt="Japón"><span class="mc-year ms-1">1961</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=267661574" title="Masaki Kobayashi">Masaki Kobayashi</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=199879107" title="Tatsuya Nakadai">Tatsuya Nakadai</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=320435552" title="Michiyo Aratama">Michiyo Aratama</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=429370548" title="Yusuke Kawazu">Yusuke Kawazu</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,3</div>
+                            <div class="count ">3.103 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">43</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="875960" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film875960.html"><div class="mc-poster" style="aspect-ratio: 0.664"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/m-411228996-msmall.jpg 150w, https://pics.filmaffinity.com/m-411228996-mmed.jpg 300w, https://pics.filmaffinity.com/m-411228996-large.jpg 400w" alt="M, el vampiro de Düsseldorf " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film875960.html">M, el vampiro de Düsseldorf</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film875960.html">M, el vampiro de Düsseldorf</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/DE.png" alt="Alemania"><span class="mc-year ms-1">1931</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=619377372" title="Fritz Lang">Fritz Lang</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=776997535" title="Peter Lorre">Peter Lorre</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=681238960" title="Otto Wernicke">Otto Wernicke</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=410974129" title="Gustaf Gründgens">Gustaf Gründgens</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,3</div>
+                            <div class="count ">23.219 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">44</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="602757" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film602757.html"><div class="mc-poster" style="aspect-ratio: 0.693"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/ladri_di_biciclette-629134933-msmall.jpg 150w, https://pics.filmaffinity.com/ladri_di_biciclette-629134933-mmed.jpg 300w, https://pics.filmaffinity.com/ladri_di_biciclette-629134933-large.jpg 400w" alt="Ladrón de bicicletas " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film602757.html">Ladrón de bicicletas</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film602757.html">Ladrón de bicicletas</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/IT.png" alt="Italia"><span class="mc-year ms-1">1948</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=854420122" title="Vittorio De Sica">Vittorio De Sica</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=376672317" title="Lamberto Maggiorani">Lamberto Maggiorani</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=775603209" title="Enzo Staiola">Enzo Staiola</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=627295260" title="Lianella Carell">Lianella Carell</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,3</div>
+                            <div class="count ">38.035 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">45</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="575149" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film575149.html"><div class="mc-poster" style="aspect-ratio: 0.643"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/seven_se7en-734875211-msmall.jpg 150w, https://pics.filmaffinity.com/seven_se7en-734875211-mmed.jpg 300w, https://pics.filmaffinity.com/seven_se7en-734875211-large.jpg 400w" alt="Seven " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film575149.html">Seven</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film575149.html">Seven</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/US.png" alt="Estados Unidos"><span class="mc-year ms-1">1995</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=246873036" title="David Fincher">David Fincher</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=293076272" title="Brad Pitt">Brad Pitt</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=251682278" title="Morgan Freeman">Morgan Freeman</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=130668309" title="Gwyneth Paltrow">Gwyneth Paltrow</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,3</div>
+                            <div class="count ">181.003 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">46</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="514584" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film514584.html"><div class="mc-poster" style="aspect-ratio: 0.71"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/a_night_at_the_opera-274112869-msmall.jpg 150w, https://pics.filmaffinity.com/a_night_at_the_opera-274112869-mmed.jpg 300w, https://pics.filmaffinity.com/a_night_at_the_opera-274112869-large.jpg 400w" alt="Una noche en la ópera " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film514584.html">Una noche en la ópera</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film514584.html">Una noche en la ópera</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/US.png" alt="Estados Unidos"><span class="mc-year ms-1">1935</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=992406149" title="Sam Wood">Sam Wood</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=794012117" title="The Marx Brothers">The Marx Brothers</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=967163588" title="Groucho Marx">Groucho Marx</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=790592865" title="Harpo Marx">Harpo Marx</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,3</div>
+                            <div class="count ">47.722 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">47</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="307205" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film307205.html"><div class="mc-poster" style="aspect-ratio: 0.704"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/sansho_dayu_sansho_the_bailiff-316828809-msmall.jpg 150w, https://pics.filmaffinity.com/sansho_dayu_sansho_the_bailiff-316828809-mmed.jpg 300w, https://pics.filmaffinity.com/sansho_dayu_sansho_the_bailiff-316828809-large.jpg 400w" alt="El intendente Sansho " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film307205.html">El intendente Sansho</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film307205.html">El intendente Sansho</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/JP.png" alt="Japón"><span class="mc-year ms-1">1954</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=170262935" title="Kenji Mizoguchi">Kenji Mizoguchi</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=178003854" title="Kinuyo Tanaka">Kinuyo Tanaka</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=825368583" title="Yoshiaki Hanayaki">Yoshiaki Hanayaki</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=200871450" title="Kyôko Kagawa">Kyôko Kagawa</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,2</div>
+                            <div class="count ">6.664 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">48</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="246184" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film246184.html"><div class="mc-poster" style="aspect-ratio: 0.711"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/ikiru-577231419-msmall.jpg 150w, https://pics.filmaffinity.com/ikiru-577231419-mmed.jpg 300w, https://pics.filmaffinity.com/ikiru-577231419-large.jpg 400w" alt="Vivir (Ikiru) " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film246184.html">Vivir (Ikiru)</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film246184.html">Vivir (Ikiru)</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/JP.png" alt="Japón"><span class="mc-year ms-1">1952</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=843683909" title="Akira Kurosawa">Akira Kurosawa</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=792224137" title="Takashi Shimura">Takashi Shimura</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=465899207" title="Nobuo Kaneko">Nobuo Kaneko</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=240142698" title="Kyôko Seki">Kyôko Seki</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,2</div>
+                            <div class="count ">13.162 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">49</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="228751" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film228751.html"><div class="mc-poster" style="aspect-ratio: 0.674"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/the_general-145423563-msmall.jpg 150w, https://pics.filmaffinity.com/the_general-145423563-mmed.jpg 300w, https://pics.filmaffinity.com/the_general-145423563-large.jpg 400w" alt="El maquinista de La General " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film228751.html">El maquinista de La General</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film228751.html">El maquinista de La General</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/US.png" alt="Estados Unidos"><span class="mc-year ms-1">1926</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=133214563" title="Buster Keaton">Buster Keaton</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=767348992" title="Clyde Bruckman">Clyde Bruckman</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=133214563" title="Buster Keaton">Buster Keaton</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=797704682" title="Marion Mack">Marion Mack</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=919085539" title="Glen Cavender">Glen Cavender</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,2</div>
+                            <div class="count ">30.929 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">50</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="112475" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film112475.html"><div class="mc-poster" style="aspect-ratio: 0.699"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/the_pianist_le_pianiste-978132965-msmall.jpg 150w, https://pics.filmaffinity.com/the_pianist_le_pianiste-978132965-mmed.jpg 300w, https://pics.filmaffinity.com/the_pianist_le_pianiste-978132965-large.jpg 400w" alt="El pianista " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film112475.html">El pianista</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film112475.html">El pianista</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/GB.png" alt="Reino Unido"><span class="mc-year ms-1">2002</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=847517579" title="Roman Polanski">Roman Polanski</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=800790511" title="Adrien Brody">Adrien Brody</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=334831010" title="Thomas Kretschmann">Thomas Kretschmann</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=721168344" title="Maureen Lipman">Maureen Lipman</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,2</div>
+                            <div class="count ">157.344 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+                    <div class="mt-3">
+                                            </div>
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">51</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="780465" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film780465.html"><div class="mc-poster" style="aspect-ratio: 0.751"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/la_passion_de_jeanne_d_arc-629598191-msmall.jpg 150w, https://pics.filmaffinity.com/la_passion_de_jeanne_d_arc-629598191-mmed.jpg 300w, https://pics.filmaffinity.com/la_passion_de_jeanne_d_arc-629598191-large.jpg 400w" alt="La pasión de Juana de Arco " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film780465.html">La pasión de Juana de Arco</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film780465.html">La pasión de Juana de Arco</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/FR.png" alt="Francia"><span class="mc-year ms-1">1928</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=922987497" title="Carl Theodor Dreyer">Carl Theodor Dreyer</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=161083835" title="Maria Falconetti">Maria Falconetti</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=995656469" title="Eugene Silvain">Eugene Silvain</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=929101133" title="Maurice Schutz">Maurice Schutz</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,2</div>
+                            <div class="count ">11.294 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">52</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="351704" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film351704.html"><div class="mc-poster" style="aspect-ratio: 0.654"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/north_by_northwest-370099340-msmall.jpg 150w, https://pics.filmaffinity.com/north_by_northwest-370099340-mmed.jpg 300w, https://pics.filmaffinity.com/north_by_northwest-370099340-large.jpg 400w" alt="Con la muerte en los talones " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film351704.html">Con la muerte en los talones</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film351704.html">Con la muerte en los talones</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/US.png" alt="Estados Unidos"><span class="mc-year ms-1">1959</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=909147836" title="Alfred Hitchcock">Alfred Hitchcock</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=251689214" title="Cary Grant">Cary Grant</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=214222810" title="Eva Marie Saint">Eva Marie Saint</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=446154655" title="James Mason">James Mason</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,2</div>
+                            <div class="count ">72.741 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">53</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="411856" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film411856.html"><div class="mc-poster" style="aspect-ratio: 0.707"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/el_verdugo-632789770-msmall.jpg 150w, https://pics.filmaffinity.com/el_verdugo-632789770-mmed.jpg 300w, https://pics.filmaffinity.com/el_verdugo-632789770-large.jpg 400w" alt="El verdugo " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film411856.html">El verdugo</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film411856.html">El verdugo</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/ES.png" alt="España"><span class="mc-year ms-1">1963</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=810962438" title="Luis García Berlanga">Luis García Berlanga</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=719752200" title="Nino Manfredi">Nino Manfredi</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=711683147" title="Emma Penella">Emma Penella</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=242131708" title="José Isbert">José Isbert</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,2</div>
+                            <div class="count ">43.822 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">54</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="701892" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film701892.html"><div class="mc-poster" style="aspect-ratio: 0.667"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/apocalypse_now-915115475-msmall.jpg 150w, https://pics.filmaffinity.com/apocalypse_now-915115475-mmed.jpg 300w, https://pics.filmaffinity.com/apocalypse_now-915115475-large.jpg 400w" alt="Apocalypse Now " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film701892.html">Apocalypse Now</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film701892.html">Apocalypse Now</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/US.png" alt="Estados Unidos"><span class="mc-year ms-1">1979</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=845159519" title="Francis Ford Coppola">Francis Ford Coppola</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=750996325" title="Martin Sheen">Martin Sheen</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=847880194" title="Marlon Brando">Marlon Brando</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=514295914" title="Robert Duvall">Robert Duvall</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,2</div>
+                            <div class="count ">111.732 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">55</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="186605" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film186605.html"><div class="mc-poster" style="aspect-ratio: 0.667"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/limelight-924434845-msmall.jpg 150w, https://pics.filmaffinity.com/limelight-924434845-mmed.jpg 300w, https://pics.filmaffinity.com/limelight-924434845-large.jpg 400w" alt="Candilejas " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film186605.html">Candilejas</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film186605.html">Candilejas</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/US.png" alt="Estados Unidos"><span class="mc-year ms-1">1952</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=892209579" title="Charles Chaplin">Charles Chaplin</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=892209579" title="Charles Chaplin">Charles Chaplin</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=578094722" title="Claire Bloom">Claire Bloom</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=358048337" title="Nigel Bruce">Nigel Bruce</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,2</div>
+                            <div class="count ">14.701 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">56</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="282386" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film282386.html"><div class="mc-poster" style="aspect-ratio: 0.677"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/metropolis-434117468-msmall.jpg 150w, https://pics.filmaffinity.com/metropolis-434117468-mmed.jpg 300w, https://pics.filmaffinity.com/metropolis-434117468-large.jpg 400w" alt="Metrópolis " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film282386.html">Metrópolis</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film282386.html">Metrópolis</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/DE.png" alt="Alemania"><span class="mc-year ms-1">1927</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=619377372" title="Fritz Lang">Fritz Lang</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=668153527" title="Gustav Fröhlich">Gustav Fröhlich</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=770375427" title="Brigitte Helm">Brigitte Helm</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=983619886" title="Alfred Abel">Alfred Abel</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,2</div>
+                            <div class="count ">40.761 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">57</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="647094" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film647094.html"><div class="mc-poster" style="aspect-ratio: 0.665"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/vertigo-154050178-msmall.jpg 150w, https://pics.filmaffinity.com/vertigo-154050178-mmed.jpg 300w, https://pics.filmaffinity.com/vertigo-154050178-large.jpg 400w" alt="Vértigo (De entre los muertos) " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film647094.html">Vértigo (De entre los muertos)</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film647094.html">Vértigo (De entre los muertos)</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/US.png" alt="Estados Unidos"><span class="mc-year ms-1">1958</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=909147836" title="Alfred Hitchcock">Alfred Hitchcock</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=646301160" title="James Stewart">James Stewart</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=903751272" title="Kim Novak">Kim Novak</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=317542226" title="Henry Jones">Henry Jones</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,2</div>
+                            <div class="count ">74.751 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">58</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="262344" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film262344.html"><div class="mc-poster" style="aspect-ratio: 0.669"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/unforgiven-854755790-msmall.jpg 150w, https://pics.filmaffinity.com/unforgiven-854755790-mmed.jpg 300w, https://pics.filmaffinity.com/unforgiven-854755790-large.jpg 400w" alt="Sin perdón " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film262344.html">Sin perdón</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film262344.html">Sin perdón</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/US.png" alt="Estados Unidos"><span class="mc-year ms-1">1992</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=325592028" title="Clint Eastwood">Clint Eastwood</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=325592028" title="Clint Eastwood">Clint Eastwood</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=922787939" title="Gene Hackman">Gene Hackman</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=251682278" title="Morgan Freeman">Morgan Freeman</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,2</div>
+                            <div class="count ">99.361 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">59</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="768790" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film768790.html"><div class="mc-poster" style="aspect-ratio: 0.666"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/the_silence_of_the_lambs-767447992-msmall.jpg 150w, https://pics.filmaffinity.com/the_silence_of_the_lambs-767447992-mmed.jpg 300w, https://pics.filmaffinity.com/the_silence_of_the_lambs-767447992-large.jpg 400w" alt="El silencio de los corderos " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film768790.html">El silencio de los corderos</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film768790.html">El silencio de los corderos</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/US.png" alt="Estados Unidos"><span class="mc-year ms-1">1991</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=721221121" title="Jonathan Demme">Jonathan Demme</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=344485316" title="Jodie Foster">Jodie Foster</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=672733708" title="Anthony Hopkins">Anthony Hopkins</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=109977026" title="Scott Glenn">Scott Glenn</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,2</div>
+                            <div class="count ">180.322 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>
+            <li >
+                <div class="row">
+                    <div class="col-1 px-0 position text-secondary text-end fs-2">60</div>
+                    <div class="col content">
+
+<div class="fa-card">
+    <div class="row movie-card movie-card-0" data-movie-id="911508" >
+        <div class="col-3 col-md-2 poster-col">
+            <a href="https://www.filmaffinity.com/es/film911508.html"><div class="mc-poster" style="aspect-ratio: 0.693"><img src="/images/empty.gif" data-sizes="auto" class="lazyload" data-srcset="https://pics.filmaffinity.com/tokyo_monogatari_aka_tokyo_story-544291812-msmall.jpg 150w, https://pics.filmaffinity.com/tokyo_monogatari_aka_tokyo_story-544291812-mmed.jpg 300w, https://pics.filmaffinity.com/tokyo_monogatari_aka_tokyo_story-544291812-large.jpg 400w" alt="Cuentos de Tokio " class=" lazyload " ></div></a>
+        </div>
+
+        <div class="col position-relative mc-info-container">
+            <div class="card-body">
+                <div class="fs-6 mc-title">
+                    <a class="d-none d-md-inline-block" href="https://www.filmaffinity.com/es/film911508.html">Cuentos de Tokio</a>
+                    <a class="d-md-none stretched-link" href="https://www.filmaffinity.com/es/film911508.html">Cuentos de Tokio</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center">
+                    <div class="mt-2"><img class="nflag" src="/imgs/countries2/JP.png" alt="Japón"><span class="mc-year ms-1">1953</span></div>
+                </div>  
+
+                
+                    <div class="mt-2 mc-director"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=421207704" title="Yasujirō Ozu">Yasujirō Ozu</a></span></div></div>
+                    <div class="mt-2 mc-cast"><div class="credits"><span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=706171012" title="Chishu Ryu">Chishu Ryu</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=320203212" title="Chieko Higashiyama">Chieko Higashiyama</a>,</span> <span class="nb"><a href="https://www.filmaffinity.com/es/name.php?name-id=186141027" title="Setsuko Hara">Setsuko Hara</a></span> ...</div></div>
+            </div>
+        </div>
+
+        <div class="col-1 d-md-none text-end mc-actions">        
+            <div class="ms-1 mc-action">
+                <span class="btn btn-sm btn-outline-secondary py-0 fs-5 mobile-actions" title="Movie card actions" data-options="share-movie,play-trailer">
+                    <i class="fa-solid fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="d-none d-md-block col-md-2 data">
+                        <div class="fa-avg-rat-box rat-box-lg">
+                            <div class="avg">8,2</div>
+                            <div class="count ">13.846 <i class="fa fa-simple-user-o-fa"></i></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            
+            </li>

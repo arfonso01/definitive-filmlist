@@ -1,0 +1,10 @@
+# Secretos
+.env
+
+# Copias de seguridad del editor
+*.BACK
+
+# Entornos virtuales y caché de Python
+.venv/
+__pycache__/
+*.pyc
