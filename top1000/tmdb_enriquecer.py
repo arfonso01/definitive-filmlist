@@ -126,11 +126,13 @@ def mejor_coincidencia(peli: dict, resultados: list[dict]) -> tuple[dict | None,
     return resultados[0], aviso
 
 
-def marcar_revisar(fil, peli, resultados):
-    fil.writerow([peli["posicion"], peli["titulo"], peli["anio"], peli["fa_id"],
-                  len(resultados),
-                  " | ".join(f"{r.get('title')} ({r.get('release_date','')[:4]})"
-                             for r in resultados[:5])])
+def anotar_revisar(rev: dict, peli: dict, resultados: list) -> None:
+    """Anota los candidatos de esta pasada en `rev` (dict por fa_id)."""
+    rev[peli["fa_id"]] = {
+        "n_resultados": len(resultados),
+        "candidatos": " | ".join(f"{r.get('title')} ({r.get('release_date','')[:4]})"
+                                 for r in resultados[:5]),
+    }
 
 
 def main() -> int:
@@ -145,17 +147,17 @@ def main() -> int:
     token = cargar_token()
     peliculas = json.loads(ruta_datos.read_text(encoding="utf-8"))
 
+    # sin_resultado es veredicto: NO se re-busca en cada ejecución (para
+    # re-buscarlas a propósito está --repasar, que el pipeline no usa).
+    # El estado "error" (fallo de red) SÍ sigue pendiente: es reintentable.
     pendientes = [p for p in peliculas
-                  if args.repasar or not p.get("tmdb_id")]
+                  if args.repasar or (not p.get("tmdb_id")
+                                      and p.get("tmdb_estado") != "sin_resultado")]
     print(f"{len(peliculas)} películas; {len(pendientes)} por enriquecer "
           f"(~{len(pendientes) * PAUSA / 60:.0f} min a {PAUSA} req/s).")
-    if not pendientes:
-        return 0
 
     revisados = 0
-    con_rev = open(BASE / "tmdb_revisar.csv", "w", encoding="utf-8", newline="")
-    fil = csv.writer(con_rev)
-    fil.writerow(["posicion", "titulo_ranking", "anio", "fa_id", "n_resultados", "candidatos"])
+    rev_nuevo: dict[int, dict] = {}  # candidatos de ESTA pasada, por fa_id
 
     try:
         with httpx.Client(headers={"Accept": "application/json",
@@ -195,7 +197,7 @@ def main() -> int:
                     peli["imdb_id"] = ""
                     peli["tmdb_estado"] = "sin_resultado"
                     revisados += 1
-                    marcar_revisar(fil, peli, resultados)
+                    anotar_revisar(rev_nuevo, peli, resultados)
 
                 if n % 25 == 0 or n == len(pendientes):
                     escribir_salida(peliculas, BASE)
@@ -207,7 +209,32 @@ def main() -> int:
         print("\nInterrumpido; progreso guardado. Relanza para continuar.")
     finally:
         escribir_salida(peliculas, BASE)
-        con_rev.close()
+
+    # tmdb_revisar.csv SIEMPRE se regenera desde el dataset final: solo las
+    # películas que quedan en sin_resultado. Los candidatos del análisis previo
+    # se conservan por fa_id (los no re-buscados no pierden historial; los
+    # re-buscados aportan datos nuevos). Así el CSV nunca arrastra filas de
+    # películas ya resueltas (filas fantasma) ni se queda obsoleto.
+    rev_prev: dict[str, dict] = {}
+    ruta_rev = BASE / "tmdb_revisar.csv"
+    if ruta_rev.exists():
+        with open(ruta_rev, newline="", encoding="utf-8") as f:
+            for fila in csv.DictReader(f):
+                if fila.get("fa_id"):
+                    rev_prev[fila["fa_id"]] = fila
+    with open(ruta_rev, "w", newline="", encoding="utf-8") as f:
+        fil = csv.writer(f)
+        fil.writerow(["posicion", "titulo_ranking", "anio", "fa_id", "n_resultados", "candidatos"])
+        for p in peliculas:
+            if p.get("tmdb_estado") != "sin_resultado":
+                continue
+            fa = str(p["fa_id"])
+            nuevo = rev_nuevo.get(p["fa_id"], {})  # claves int
+            prev = rev_prev.get(fa, {})            # claves str (del CSV)
+            fil.writerow([p.get("posicion"), p.get("titulo", ""), p.get("anio", ""), fa,
+                          nuevo.get("n_resultados", prev.get("n_resultados", "")),
+                          nuevo.get("candidatos", prev.get("candidatos", ""))])
+    print(f"Revisión manual: {ruta_rev}")
 
     exactos = sum(1 for p in peliculas if p.get("tmdb_id"))
     sin_id = len(peliculas) - exactos

@@ -14,6 +14,7 @@ El informe de la fase de exploración está en [`informe.md`](informe.md).
 
 | Fichero | Qué es |
 |---|---|
+| `pipeline.py` | **El mandamiento único**: `.venv/bin/python pipeline.py` ejecuta las tres fases en orden, desatendido. Punto de entrada para cualquier actualización. |
 | `extraer.py` | Parser del HTML de la lista (HTML local → `muestra.json`/`muestra.csv`). **Validado, no se modifica.** |
 | `comunes.py` | Escritor compartido `escribir_salida()`: los tres scripts de pipeline escriben SIEMPRE el mismo JSON y el mismo CSV de 17 columnas. |
 | `descargar_todo.py` | Descarga las 1000 películas de FA (1 GET + 33 POST) y **funde por `fa_id`** con `ranking_completo.json/csv`, conservando el enriquecimiento TMDb |
@@ -22,7 +23,7 @@ El informe de la fase de exploración está en [`informe.md`](informe.md).
 | `PLAN_pipeline.md` | Plan de la rediseño del pipeline (implementado; sirve de registro). |
 | `ranking_completo.json` | Dataset principal (1 objeto por película, todos los campos). |
 | `ranking_completo.csv` | Misma información en CSV (1001 líneas con cabecera). |
-| `tmdb_revisar.csv` | Películas que TMDb no emparejó (se regenera en cada pasada de `tmdb_enriquecer.py`). |
+| `tmdb_revisar.csv` | Películas que TMDb no emparejó. **Se regenera siempre desde el dataset final** en cada pasada de `tmdb_enriquecer.py`: solo las `sin_resultado` actuales, conservando los candidatos previos por `fa_id`. Nunca arrastra filas de películas ya resueltas. |
 | `informe.md` | Informe de la fase de exploración: robots.txt, selectores, paginación, rarezas. |
 | `.env` | `TMDB_READ_TOKEN=eyJ…` (**no versionar**; hay `.env.example`). |
 | `.venv` | Entorno virtual: `httpx`, `beautifulsoup4`, `lxml`, `python-dotenv`. |
@@ -31,11 +32,39 @@ El informe de la fase de exploración está en [`informe.md`](informe.md).
 
 ---
 
+## Pipeline: el mandamiento único
+
+Para actualizar el dataset — hoy, el mes que viene, cuando sea — **siempre el mismo
+comando**:
+
+```bash
+cd top1000 && .venv/bin/python pipeline.py
+```
+
+Ejecuta las tres fases en orden (`descargar_todo.py --forzar` →
+`tmdb_enriquecer.py` → `tmdb_imdb.py`), es interrumpible en cualquier punto
+(cada fase guarda progreso y se relanza), y ante un bloqueo de Cloudflare para y
+avisa sin perder nada (código 2).
+
+**Por qué `--forzar`**: la recarga completa pregunta confirmación cuando hay
+películas enriquecidas; el pipeline la salta porque la fusión por `fa_id` ya está
+probada (conserva el enriquecimiento película a película, retira las que salen del
+top avisando, y las nuevas llegan como `pendiente`) y el mandamiento único tiene
+que poder ejecutarse desatendido.
+
+**El ranking es una fuente viva**: posiciones, notas y votos cambian entre
+ejecuciones, y las películas entran y salen. Eso no es un error: el diff del
+dataset entre dos ejecuciones **es** la actualización. Lo que no cambia nunca son
+las asignaciones TMDb ya obtenidas (fusión por `fa_id`).
+
+---
+
 ## Pipeline reejecutable: cómo se ejecuta (en cualquier orden y cuantas veces quieras)
 
-Todos los scripts se lanzan con `.venv/bin/python` desde este directorio. Cada uno
-es **reejecutable sin perder trabajo**: los dos de TMDb solo tocan las películas que
-les faltan, y el de FilmAffinity funde por `fa_id` conservando los IDs ya obtenidos.
+Los tres scripts que `pipeline.py` encadena se lanzan con `.venv/bin/python`
+desde este directorio. Cada uno es **reejecutable sin perder trabajo**: los dos de
+TMDb solo tocan las películas que les faltan, y el de FilmAffinity funde por `fa_id`
+conservando los IDs ya obtenidos.
 
 ```
 .venv/bin/python descargar_todo.py     # refresca FA, conserva IDs TMDb/IMDb (~4 min, 34 peticiones)
@@ -76,7 +105,8 @@ al instante sin peticiones.
 - Credencial: `TMDB_READ_TOKEN` (read access token JWT, cabecera
   `Authorization: Bearer …`), se lee de `top1000/.env` o del `.env` de la raíz
   (ver `.env.example`).
-- Por cada película **sin `tmdb_id`**: 1 `GET /search/movie` con `query` = título
+- Por cada película **sin `tmdb_id` y sin `tmdb_estado: sin_resultado`**: 1
+  `GET /search/movie` con `query` = título
   español de FA + `year` + `language=es-ES`; si da 0 resultados, reintentos
   progresivos: **sin idioma** y luego **sin año** (TMDb puede fechar el estreno
   distinto; el margen ±1 se aplica en local). **~1 req/s** (`PAUSA = 1.0`),
@@ -94,6 +124,9 @@ al instante sin peticiones.
      `tmdb_aviso` (diferencia > 2 años → posible remake).
   4. Si TMDb no devuelve nada: `tmdb_id: null`, `tmdb_estado: sin_resultado`, y se
      anota en `tmdb_revisar.csv` (con los 5 primeros candidatos) para revisión manual.
+  **`sin_resultado` es veredicto**: no se re-busca en ejecuciones posteriores (para
+  re-buscarlas a propósito está `--repasar`; el pipeline nunca lo usa). El estado
+  `"error"` (fallo de red) sí es reintentable: sigue contando como pendiente.
 - Si `ranking_completo.json` no existe → error claro ("ejecuta antes
 descargar_todo.py"), sin traceback.
 - **Reanudable/interrumpible**: guarda progreso cada 25 películas (también en
@@ -213,13 +246,17 @@ EOF
    sí venían en cada tarjeta de `chv=0` (`div.fa-avg-rat-box .avg` y `.count`);
    `extraer.parsear()` ahora los captura y la recarga completa los rellenó en las
    1000 películas sin peticiones extra (ver `PLAN_notas_votos.md`).
-2. Las excepciones manuales de arriba no están automatizadas: si se quiere que una
-   ejecución futura sobre esta lista dé 1000/1000 sin tocar nada, hace falta un
-   `excepciones_conocidas.json` (mapeo título-FA → tmdb_id) que aplique el script
-   antes de buscar. **Pendiente de implementar.**
+2. Las excepciones manuales de arriba no están automatizadas, y **no se va a
+   implementar una whitelist** (decisión: las reglas tienen que ser generales y
+   durables; nada de parches por caso). Consecuencia conocida: si una de esas 6
+   películas sale del top 1000 y luego vuelve, entra como `pendiente`, la búsqueda
+   automática la dejará en `sin_resultado`, y habrá que resolverla a mano otra vez.
 3. La búsqueda usa solo el título español de FA; una mejora sería reintenta con el
    título original/inglés cuando la búsqueda en español falle (hubiera resuelto 5 de
    las 6 excepciones de hoy).
 4. El criterio de año ±1 puede desplazar asignaciones ya validadas a mano (pos 16);
    si se quiere estabilidad total, congelar el dataset actual y tratar los scripts
    solo para listas nuevas.
+5. **Pendiente**: bandera `--ritmo N` en los scripts TMDb para poder acelerar
+   backfills grandes puntuales (p. ej. enriquecer 1000 películas de golpe) sin
+   cambiar el ritmo por defecto de 1 req/s, que es el correcto para el uso normal.
