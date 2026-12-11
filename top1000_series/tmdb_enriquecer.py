@@ -178,7 +178,14 @@ def descartar_temporadas(peliculas: list[dict], token: str) -> tuple[list[dict],
     vs 1999, Montecristo 2024 vs 1998) y —lo principal— que la verificación en
     TMDb confirme que la fila NO tiene entrada independiente (si la tiene, se
     conserva: dos series distintas pueden colisionar en el título traducido,
-    p.ej. 'En terapia'). Devuelve (todas_las_filas, filas_descartadas)."""
+    p.ej. 'En terapia').
+
+    Solo son candidatas las filas cuyo título lleva un marcador de temporada al
+    final: un título igual al de la serie madre sin sufijo es una entrada
+    independiente (misma franquicia, año distinto — p. ej. «Barrio Sésamo» (1979)
+    vs «Sesame Street» (1969)) y nunca se descarta.
+
+    Devuelve (todas_las_filas, filas_descartadas)."""
     con_id: dict[str, dict] = {}
     for p in peliculas:
         if p.get("tmdb_id"):
@@ -187,6 +194,12 @@ def descartar_temporadas(peliculas: list[dict], token: str) -> tuple[list[dict],
     candidatos = []
     for p in peliculas:
         if p.get("tmdb_id") or p.get("descartada"):
+            continue
+        # Solo son candidatas las filas con marcador de temporada al final del
+        # título (tras quitar el paréntesis final): sin marcador, un título igual
+        # al de la serie madre es una entrada independiente y no se descarta.
+        titulo = re.sub(r"\s*\([^)]*\)\s*$", "", p["titulo"]).strip()
+        if not RE_MARCADOR_TEMPORADA.search(titulo):
             continue
         base = titulo_base(p["titulo"])
         madre = con_id.get(normalizar(base))
@@ -259,6 +272,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--repasar", action="store_true",
                     help="repite también las series que ya tienen tmdb_id")
+    ap.add_argument("--rederivadas", action="store_true",
+                    help="limpia las marcas de descartada y re-procesa esas filas desde "
+                         "cero (búsqueda + verificación); manual, el pipeline no lo usa")
     args = ap.parse_args()
 
     ruta_datos = BASE / "ranking_series.json"
@@ -266,6 +282,22 @@ def main() -> int:
         sys.exit("No existe ranking_series.json: ejecuta antes descargar_todo.py.")
     token = cargar_token()
     peliculas = json.loads(ruta_datos.read_text(encoding="utf-8"))
+
+    if args.rederivadas:
+        # Manual: quita las marcas de descartada y deja esas filas a pendiente
+        # para re-procesarlas desde cero (búsqueda + verificación de entrada
+        # independiente), de modo que los descartes se re-deriven con las reglas
+        # vigentes. El pipeline nunca pasa esta bandera.
+        limpiadas = 0
+        for p in peliculas:
+            if p.get("descartada"):
+                p.pop("descartada", None)
+                p.pop("descartada_motivo", None)
+                p["tmdb_id"] = None
+                p["tmdb_estado"] = "pendiente"
+                limpiadas += 1
+        print(f"--rederivadas: {limpiadas} marcas limpiadas; se re-procesarán desde cero.")
+        escribir_salida(peliculas, BASE)
 
     # sin_resultado es veredicto: NO se re-busca en cada ejecución (para
     # re-buscarlas a propósito está --repasar, que el pipeline no usa).

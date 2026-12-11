@@ -27,8 +27,9 @@ Ejecuta en orden, con el venv del dataset:
    pipeline debe poder ejecutarse desatendido.
 2. `tmdb_enriquecer.py` — enriquece en TMDb las pendientes (~1 req/s).
    `sin_resultado` es **veredicto**: no se re-busca en cada ejecución (para
-   re-buscarlas a propósito está `--repasar`, manual; el pipeline nunca lo
-   usa). El estado `"error"` (fallo de red) sí se reintenta.
+   re-buscarlas a propósito está `--repasar`; y `--rederivadas` re-deriva los
+   descartes desde cero — ambas manuales, el pipeline nunca las pasa). El
+   estado `"error"` (fallo de red) sí se reintenta.
 3. `tmdb_tvdb.py` — rellena `tvdb_id` vía `/tv/{id}/external_ids`.
 
 Interrumpible en cualquier momento: cada fase guarda su progreso y se relanza.
@@ -51,6 +52,11 @@ TMDb; ver `CATEGORIAS_113.md`), se marca `descartada: true`.
 - La marca persiste en el JSON y no se re-procesa; solo se re-deriva cuando una
   fila entra sin marca (p. ej. una recarga completa la trae de nuevo). Las
   decisiones quedan registradas en `temporadas_descartadas.csv`.
+- Solo son candidatas al descarte las filas cuyo título lleva un marcador de
+  temporada al final; un título igual al de la serie madre sin sufijo es una
+  entrada independiente y nunca se descarta («Barrio Sésamo» (1979) vs
+  «Sesame Street» (1969)). Para re-derivar los descartes con las reglas
+  vigentes: `tmdb_enriquecer.py --rederivadas` (manual).
 
 - `.env` es un **enlace simbólico** a `top1000/.env` (mismo `TMDB_READ_TOKEN`).
 - Salidas: `ranking_series.json` y `ranking_series.csv` (17 columnas;

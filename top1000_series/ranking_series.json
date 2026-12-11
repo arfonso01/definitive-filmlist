@@ -35387,9 +35387,7 @@
   "data_movie_id": "969949",
   "tmdb_id": null,
   "tvdb_id": null,
-  "tmdb_estado": "sin_resultado",
-  "descartada": true,
-  "descartada_motivo": "sin entrada independiente en TMDb"
+  "tmdb_estado": "sin_resultado"
  },
  {
   "posicion": 914,
