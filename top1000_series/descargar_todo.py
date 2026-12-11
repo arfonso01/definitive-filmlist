@@ -116,7 +116,6 @@ def main() -> int:
             print("Cancelado; no se ha modificado nada.")
             return 0
 
-    avisos: list[str] = []
     ids_bajados: set[int] = set()
 
     with httpx.Client(headers=HEADERS, follow_redirects=True, timeout=30) as c:
@@ -143,6 +142,13 @@ def main() -> int:
                     if r.status_code != 200:
                         raise RuntimeError(f"HTTP {r.status_code}")
                     peliculas = parsear_fragmento(r.text)
+                    # Un fragmento inválido (posiciones no consecutivas, fa_id
+                    # raros…) NO se fuse: cuenta como intento fallido y se
+                    # reintenta; si persiste, se aborta limpiamente sin escribir
+                    # datos malos (el progreso ya guardado se conserva).
+                    avisos_pagina = validar_pagina(peliculas, from_)
+                    if avisos_pagina:
+                        raise RuntimeError(f"página inválida: {avisos_pagina[0]}")
                     ok = True
                     break
                 except Exception as e:
@@ -153,11 +159,6 @@ def main() -> int:
                 print(f"ABANDONO tras {REINTENTOS} intentos en from={from_}. "
                       f"Progreso guardado; relanza el script para continuar.")
                 break
-
-            avisos_pagina = validar_pagina(peliculas, from_)
-            avisos += avisos_pagina
-            if avisos_pagina:
-                print(f"  ⚠ from={from_}: {len(avisos_pagina)} avisos de calidad")
 
             for p in peliculas:
                 ids_bajados.add(p["fa_id"])
@@ -204,8 +205,6 @@ def main() -> int:
         print(f"{len(salidas)} series han salido del ranking y se han eliminado: "
               + ", ".join(f"pos {p['posicion']} {p['titulo']!r}" for p in salidas[:5])
               + (" …" if len(salidas) > 5 else ""))
-    if avisos:
-        print(f"{len(avisos)} avisos de calidad (ver arriba).")
     if problemas:
         print("PROBLEMAS GLOBALES:")
         for pr in problemas:

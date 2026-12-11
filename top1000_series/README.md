@@ -6,24 +6,55 @@ Decisión acordada: **`tvdb_id` en vez de `imdb_id`**.
 
 ## Estado
 
-Scripts escritos y verificados offline/sondeo (09-12). Pendiente: descarga
-completa (la lanza el usuario). Ver `PLAN_series.md`.
+Dataset completo (11-12): `ranking_series.json` con 1000 filas (975 activas +
+25 temporadas duplicadas marcadas `descartada`); `ranking_series.csv` con 975
+filas (las descartadas se excluyen: es el dataset público); 908 con `tmdb_id`,
+896 con `tvdb_id`, 67 `sin_resultado`.
 
-## Pipeline
+## Pipeline: el mandamiento único
 
 ```bash
-cd top1000_series
-.venv/bin/python descargar_todo.py      # 34 peticiones a FA, ~4 min (interrumpible)
-.venv/bin/python tmdb_enriquecer.py     # /search/tv, ~1 req/s, reanudable
-.venv/bin/python tmdb_tvdb.py           # tvdb_id vía /tv/{id}/external, reanudable
+cd top1000_series && .venv/bin/python pipeline.py
 ```
+
+Ejecuta en orden, con el venv del dataset:
+
+1. `descargar_todo.py --forzar` — recarga completa del ranking (GET + 33 POST
+   de 30 en 30, 6 s de pausa; ~4 min). La fusión por `fa_id` es no destructiva:
+   el enriquecimiento se conserva serie a serie; las que salen del top 1000 se
+   retiran (se avisa); las que entran llegan como `pendiente`. `--forzar` se
+   salta la confirmación interactiva porque la fusión está probada y el
+   pipeline debe poder ejecutarse desatendido.
+2. `tmdb_enriquecer.py` — enriquece en TMDb las pendientes (~1 req/s).
+   `sin_resultado` es **veredicto**: no se re-busca en cada ejecución (para
+   re-buscarlas a propósito está `--repasar`, manual; el pipeline nunca lo
+   usa). El estado `"error"` (fallo de red) sí se reintenta.
+3. `tmdb_tvdb.py` — rellena `tvdb_id` vía `/tv/{id}/external_ids`.
+
+Interrumpible en cualquier momento: cada fase guarda su progreso y se relanza.
+Bloqueo de Cloudflare (código 2): prueba más tarde; no se ha perdido nada. El
+ranking es una fuente viva: posiciones, notas y votos cambian entre ejecuciones,
+y eso es esperable — el diff del dataset entre dos ejecuciones **es** la
+actualización.
+
+### `descartada`: temporadas duplicadas
+
+FilmAffinity lista temporadas como entradas independientes (*Fargo II*,
+*Stranger Things 4*…), pero TMDb trata cada serie como una sola entrada.
+Cuando una fila no tiene entrada independiente en TMDb y su título base es la
+de otra serie ya enriquecida del ranking (verificado petición a petición contra
+TMDb; ver `CATEGORIAS_113.md`), se marca `descartada: true`.
+
+- `ranking_series.json` conserva **todas** las filas (es el estado de trabajo
+  del pipeline; la marca evita re-procesarlas).
+- `ranking_series.csv` excluye las marcadas: es el dataset público.
+- La marca persiste en el JSON y no se re-procesa; solo se re-deriva cuando una
+  fila entra sin marca (p. ej. una recarga completa la trae de nuevo). Las
+  decisiones quedan registradas en `temporadas_descartadas.csv`.
 
 - `.env` es un **enlace simbólico** a `top1000/.env` (mismo `TMDB_READ_TOKEN`).
 - Salidas: `ranking_series.json` y `ranking_series.csv` (17 columnas;
   `tvdb_id` en vez de `imdb_id`), escritas siempre por `comunes.escribir_salida`.
-- Igual que en películas: fusión por `fa_id` (la recarga conserva el
-  enriquecimiento TMDb), pausas de cortesía (6 s en FA, 1 s en TMDb), parada
-  limpia ante challenge, reanudable.
 
 ## Sondeo (09-12)
 
@@ -41,5 +72,5 @@ cd top1000_series
 |---|---|---|
 | `rankingId` | `ranking_fa_movies` | `ranking_fa_series` |
 | búsqueda TMDb | `/search/movie` + `release_date` | `/search/tv` + `first_air_date` |
-| segunda pasada | `imdb_id` (`/movie/{id}`) | `tvdb_id` (`/tv/{id}/external`) |
+| segunda pasada | `imdb_id` (`/movie/{id}`) | `tvdb_id` (`/tv/{id}/external_ids`) |
 | salidas | `ranking_completo.*` | `ranking_series.*` |
