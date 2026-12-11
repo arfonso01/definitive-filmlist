@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Descarga y parsea las páginas "best" por año de FilmAffinity (best_YYYY.php,
-2010-2025) y construye las tres listas globales del proyecto:
+desde 2010 hasta el año anterior al actual) y construye las tres listas globales
+del proyecto:
 
 - listas_premios:  sección "<h2>Las películas más premiadas:</h2>" de cada año.
 - listas_critica:  sección "Las mejores películas del año YYYY según famosos
@@ -18,8 +19,11 @@ Los campos por película: n_apariciones, anios (años en que apareció), detalle
 
 Fases:
 1) descarga: cada best_YYYY.php se guarda en paginas/best_YYYY.html; si ya
-   existe, no se vuelve a pedir (reanudar es gratis). Pausa de 6 s entre
-   peticiones y parada limpia si Cloudflare presenta desafío.
+   existe y es válida, no se vuelve a pedir (reanudar es gratis). Un 404
+   significa «todavía no publicada»: se avisa y se sigue. Una página que no
+   parsea películas en las tres categorías no se cachea (se re-bajará sola en
+   cuanto FilmAffinity la termine). Pausa de 6 s entre peticiones y parada
+   limpia si Cloudflare presenta desafío.
 2) parseo: se re-parsean todas las páginas guardadas y se agrega en
    best_trabajo.json + listas_<categoría>.json/csv (vía comunes.py).
 
@@ -27,9 +31,11 @@ Uso:
     .venv/bin/python -u extraer_best.py                 # descarga + parseo
     .venv/bin/python -u extraer_best.py --solo-parseo   # sin descargar
 """
+import json
 import re
 import sys
 import time
+from datetime import date
 from pathlib import Path
 from collections import Counter
 from urllib.parse import unquote
@@ -40,7 +46,7 @@ from comunes import CATEGORIAS, escribir_salida
 
 BASE = Path(__file__).parent
 PAGINAS = BASE / "paginas"
-ANIOS = range(2010, 2026)          # páginas publicadas en el sondeo
+PRIMERA = 2010                     # primer año con páginas "best" publicadas
 PAUSA = 6                          # ≥5 s entre peticiones a FilmAffinity
 REINTENTOS = 3
 BACKOFF = [15, 30, 60]
@@ -229,22 +235,66 @@ def clasificar_de_oc(oc: dict) -> str:
             "critica" if "critico" in oc else "taquilla")
 
 
-def descargar(client: httpx.Client) -> dict[int, str]:
-    """Baja las páginas que faltan a paginas/ y devuelve {anio: html} de todas."""
+def anios_objetivo(hoy: date | None = None) -> range:
+    """Años a escanear: desde PRIMERA hasta el año anterior al actual.
+
+    El año en curso nunca se apunta: su página está estructuralmente incompleta
+    (año sin terminar, festivales sin cerrar). `hoy` es inyectable para pruebas.
+    """
+    hoy = hoy or date.today()
+    return range(PRIMERA, hoy.year)
+
+
+def pagina_valida(anio: int, html: str) -> bool:
+    """Una página solo se acepta si parsea ≥1 película en CADA una de las tres
+    categorías: toda página completa de un año terminado tiene las tres secciones
+    pobladas; un andamio de año aún no publicado no. Evita cachear páginas vacías
+    y obliga a re-bajarlas cuando FilmAffinity las termine."""
+    categorias = {clasificar_de_oc(oc) for oc in parsear_anio(anio, html)}
+    return all(cats in categorias for cats in CATEGORIAS)
+
+
+def descargar(client: httpx.Client, anios: range) -> dict[int, str]:
+    """Baja las páginas que faltan a paginas/ y devuelve {anio: html} de todas las
+    existentes y válidas.
+
+    - 404 = «todavía no publicada»: aviso y se continúa con el siguiente año
+      (sin reintentos inútiles; se reintentará en la próxima ejecución).
+    - Desafío de Cloudflare (403/503/"just a moment"): parada limpia con exit 2.
+    - Otros errores: reintentos con backoff (comportamiento habitual).
+    - Una página que no pasa pagina_valida() NO se cachea.
+    """
     PAGINAS.mkdir(exist_ok=True)
-    htmls = {}
-    faltan = [a for a in ANIOS if not (PAGINAS / f"best_{a}.html").exists()]
-    print(f"Páginas ya descargadas: {len(ANIOS) - len(faltan)}/{len(ANIOS)}")
-    for i, anio in enumerate(faltan):
+    htmls: dict[int, str] = {}
+    existentes = sum(1 for a in anios if (PAGINAS / f"best_{a}.html").exists())
+    print(f"Páginas ya descargadas: {existentes}/{len(list(anios))}")
+    for i, anio in enumerate(anios):
+        ruta = PAGINAS / f"best_{anio}.html"
+        if ruta.exists():
+            html = ruta.read_text(encoding="utf-8")
+            if pagina_valida(anio, html):
+                htmls[anio] = html
+            else:
+                print(f"  best_{anio}: caché incompleta; se borra y se re-baja")
+                ruta.unlink()
+            continue
         url = f"https://www.filmaffinity.com/es/best_{anio}.php"
         for intento in range(1, REINTENTOS + 1):
             if i or intento > 1:
                 time.sleep(PAUSA)
             r = client.get(url)
+            if r.status_code == 404:
+                print(f"  best_{anio}: todavía no publicada (404); "
+                      f"se reintentará en la próxima ejecución")
+                break
             if r.status_code == 200 and "movie-link" in r.text:
-                (PAGINAS / f"best_{anio}.html").write_text(r.text, encoding="utf-8")
-                print(f"  best_{anio}: {len(r.text):>7} chars")
-                htmls[anio] = r.text
+                if pagina_valida(anio, r.text):
+                    ruta.write_text(r.text, encoding="utf-8")
+                    print(f"  best_{anio}: {len(r.text):>7} chars")
+                    htmls[anio] = r.text
+                else:
+                    print(f"  best_{anio}: incompleta (sin películas en alguna "
+                          f"categoría); no se cachea")
                 break
             if r.status_code in (403, 503) or "just a moment" in r.text.lower():
                 print(f"  best_{anio}: DESAFÍO de Cloudflare — parar. "
@@ -255,29 +305,52 @@ def descargar(client: httpx.Client) -> dict[int, str]:
         else:
             print(f"  AVISO: best_{anio} no descargada tras {REINTENTOS} intentos",
                   file=sys.stderr)
-    for anio in ANIOS:
-        f = PAGINAS / f"best_{anio}.html"
-        if anio not in htmls and f.exists():
-            htmls[anio] = f.read_text(encoding="utf-8")
     return htmls
 
 
 def main() -> None:
     solo_parseo = "--solo-parseo" in sys.argv
+    anios = anios_objetivo()
     if solo_parseo:
-        htmls = {a: (PAGINAS / f"best_{a}.html").read_text(encoding="utf-8")
-                 for a in ANIOS if (PAGINAS / f"best_{a}.html").exists()}
+        htmls: dict[int, str] = {}
+        for a in anios:
+            f = PAGINAS / f"best_{a}.html"
+            if not f.exists():
+                continue
+            html = f.read_text(encoding="utf-8")
+            if pagina_valida(a, html):
+                htmls[a] = html
+            else:
+                print(f"  best_{a}: página cacheada incompleta; se omite "
+                      f"(ejecútala sin --solo-parseo para re-bajarla)")
     else:
-        htmls = descargar(httpx.Client(headers=HEADERS))
+        htmls = descargar(httpx.Client(headers=HEADERS), anios)
     if not htmls:
-        print("Sin páginas que parsear.", file=sys.stderr)
-        sys.exit(1)
+        print("Ninguna página utilizable todavía: no hay nada que parsear. "
+              "Se reintentará en la próxima ejecución.")
+        return
     ocurrencias = []
     for anio in sorted(htmls):
         oc = parsear_anio(anio, htmls[anio])
         print(f"  {anio}: {len(oc)} ocurrencias")
         ocurrencias += oc
     listas = agregar(ocurrencias)
+
+    # el parseo reconstruye las filas desde cero: conserva la asignación TMDb
+    # previa de cada fa_id (tmdb_id, imdb_id, nombre, año, estado y aviso) para
+    # no repetir búsquedas ni perder el enriquecimiento ya hecho
+    previo = BASE / "best_trabajo.json"
+    if previo.exists():
+        viejo = {p["fa_id"]: p
+                 for filas_previas in json.loads(previo.read_text(encoding="utf-8")).values()
+                 for p in filas_previas}
+        for filas in listas.values():
+            for p in filas:
+                if p["fa_id"] in viejo:
+                    for k in ("tmdb_id", "imdb_id", "tmdb_name", "tmdb_year",
+                              "tmdb_estado", "tmdb_aviso"):
+                        p[k] = viejo[p["fa_id"]].get(k)
+
     escribir_salida(listas, BASE)
     print("\nListas construidas:")
     for cat in CATEGORIAS:

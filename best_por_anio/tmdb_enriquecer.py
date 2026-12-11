@@ -167,17 +167,49 @@ def main() -> int:
                  for a in p["anios"].split(";") if a.isdigit()]
         return min(anios) if anios else None
 
+    # pendientes = las que aún no tienen asignación definitiva: sin tmdb_id y
+    # cuyo estado no sea un veredicto final (sin_resultado). Las ya resueltas no
+    # se vuelven a buscar.
     pendientes = [fid for fid, filas in por_id.items()
-                  if args.repasar or any(not p.get("tmdb_id") for p in filas)]
+                  if args.repasar
+                  or any(not p.get("tmdb_id") and p.get("tmdb_estado") != "sin_resultado"
+                         for p in filas)]
     print(f"{len(por_id)} películas únicas; {len(pendientes)} por enriquecer "
           f"(~{len(pendientes) * PAUSA / 60:.0f} min a {PAUSA:.0f} req/s).")
     if not pendientes:
         return 0
 
     revisados = 0
-    con_rev = open(BASE / "tmdb_revisar.csv", "w", encoding="utf-8", newline="")
-    fil = csv.writer(con_rev)
-    fil.writerow(["fa_id", "titulo", "anio_ref", "listas", "n_resultados", "candidatos"])
+    # candidatos de esta pasada, para el tmdb_revisar.csv que se regenera al final
+    rev_nuevo: dict[int, tuple[int, str]] = {}
+    ruta_rev = BASE / "tmdb_revisar.csv"
+    rev_prev: dict[int, dict] = {}
+    if ruta_rev.exists():
+        with open(ruta_rev, newline="", encoding="utf-8") as f:
+            rev_prev = {int(r["fa_id"]): r for r in csv.DictReader(f)}
+
+    def escribir_revisar() -> None:
+        """tmdb_revisar.csv siempre se regenera del dataset final: una fila por
+        fa_id sin resultado, conservando los candidatos del análisis previo los
+        que no se hayan vuelto a buscar en esta pasada."""
+        with open(ruta_rev, "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["fa_id", "titulo", "anio_ref", "listas",
+                        "n_resultados", "candidatos"])
+            for fa_id, filas in por_id.items():
+                if filas[0].get("tmdb_estado") != "sin_resultado":
+                    continue
+                cats = ",".join(sorted({cat for cat in CATEGORIAS
+                                        if any(p["fa_id"] == fa_id for p in listas[cat])}))
+                if fa_id in rev_nuevo:
+                    n_res, cands = rev_nuevo[fa_id]
+                elif fa_id in rev_prev:
+                    n_res = rev_prev[fa_id]["n_resultados"]
+                    cands = rev_prev[fa_id]["candidatos"]
+                else:
+                    n_res, cands = "", ""
+                w.writerow([fa_id, filas[0]["titulo"], anio_ref(fa_id) or "", cats,
+                            n_res, cands])
 
     try:
         with httpx.Client(headers={"Accept": "application/json",
@@ -228,12 +260,10 @@ def main() -> int:
                         p["tmdb_estado"] = "sin_resultado"
                         p["tmdb_aviso"] = None
                     revisados += 1
-                    cats = sorted({cat for cat in CATEGORIAS
-                                   if any(p["fa_id"] == fa_id for p in listas[cat])})
-                    fil.writerow([fa_id, rep["titulo"], anio or "", ",".join(cats),
-                                  len(resultados),
-                                  " | ".join(f"{r.get('title')} ({r.get('release_date','')[:4]})"
-                                             for r in resultados[:5])])
+                    rev_nuevo[fa_id] = (
+                        len(resultados),
+                        " | ".join(f"{r.get('title')} ({r.get('release_date','')[:4]})"
+                                   for r in resultados[:5]))
 
                 if n % 25 == 0 or n == len(pendientes):
                     escribir_salida(listas, BASE)
@@ -245,7 +275,7 @@ def main() -> int:
         print("\nInterrumpido; progreso guardado. Relanza para continuar.")
     finally:
         escribir_salida(listas, BASE)
-        con_rev.close()
+        escribir_revisar()
 
     con_id = sum(1 for filas in por_id.values() if filas[0].get("tmdb_id"))
     avisos = sum(1 for filas in por_id.values() if filas[0].get("tmdb_aviso"))
