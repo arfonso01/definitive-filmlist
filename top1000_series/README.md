@@ -6,10 +6,10 @@ Decisión acordada: **`tvdb_id` en vez de `imdb_id`**.
 
 ## Estado
 
-Dataset completo (11-12): `ranking_series.json` con 1000 filas (975 activas +
-25 temporadas duplicadas marcadas `descartada`); `ranking_series.csv` con 975
+Dataset completo (11-12): `ranking_series.json` con 1000 filas (976 activas +
+24 temporadas duplicadas marcadas `descartada`); `ranking_series.csv` con 976
 filas (las descartadas se excluyen: es el dataset público); 908 con `tmdb_id`,
-896 con `tvdb_id`, 67 `sin_resultado`.
+896 con `tvdb_id`, 68 `sin_resultado`.
 
 ## Pipeline: el mandamiento único
 
@@ -57,6 +57,18 @@ TMDb; ver `CATEGORIAS_113.md`), se marca `descartada: true`.
   entrada independiente y nunca se descarta («Barrio Sésamo» (1979) vs
   «Sesame Street» (1969)). Para re-derivar los descartes con las reglas
   vigentes: `tmdb_enriquecer.py --rederivadas` (manual).
+
+### Limitación conocida: la cascada para en «hay resultados»
+
+La búsqueda de TMDb (título + año del ranking + idioma) para en el primer paso
+que devuelve resultados, y la elección final es solo por año (±1), sin comparar
+títulos. Si TMDb fecha una serie distinto del ranking y su título trae un token
+genérico que arrastra ajenas de ese año, la fila puede asignarse a otra serie.
+Caso único conocido: pos 428 *ZeroZeroZero* → tmdb 103377 (*Zoids Wild Zero*,
+2019) en vez de 92137 (2020); se delata por `tmdb_name` y `tmdb_estado =
+'aproximado'`. Decisión acordada (11-12): no se cambia la cascada — es un caso
+muy aislado (1 en 908); el rescate por título exacto (±2) solo se activa sin
+filtro de año.
 
 - `.env` es un **enlace simbólico** a `top1000/.env` (mismo `TMDB_READ_TOKEN`).
 - Salidas: `ranking_series.json` y `ranking_series.csv` (17 columnas;
