@@ -11,3 +11,6 @@ __pycache__/
 
 # Logs de ejecución
 *.log
+
+# HTML brutos descargados de best_por_anio (re-descargables con extraer_best.py)
+best_por_anio/paginas/

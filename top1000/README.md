@@ -144,7 +144,7 @@ FilmAffinity no existe (o no devuelve nada) en TMDb. Se resolvieron una a una
 variando el título (original/inglés), verificando la identidad por director y
 reparto vía `/movie/{id}/credits`, y parcheando JSON+CSV directamente:
 
-| Pos | FilmAffinity | Asignada | Cómo se identificador |
+| Pos | FilmAffinity | Asignada | Cómo se identifica |
 |---|---|---|---|
 | 586 | *It's Such a Beautiful Day (Película)* 2012 | tmdb 489412 / `tt2396224` | Don Hertzfeldt; FA añade "(Película)" al título |
 | 728 | *La venganza de Manon* 1986 | tmdb 4481 / `tt0091480` | *Manon des sources*; TMDb acredita mal la dirección a Claude Berri (aviso en `tmdb_aviso`) |
