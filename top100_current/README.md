@@ -151,9 +151,9 @@ EOF
 3. **Top 100 por diseño**: la URL devuelve ~430 resultados; se descargan hasta 120
    (4 páginas) y se recorta a 100. Si se quisiera más, subir `LIMITE` en
    `descargar_todo.py` (las páginas se piden solas hasta cubrirlo).
-4. **Mejora pendiente compartida con `top1000/`**: bandera `--ritmo N` en los
-   scripts TMDb para backfills grandes puntuales sin bajar del ritmo por defecto
-   de 1 req/s.
+4. **`--ritmo N` disponible** (compartido con `top1000/` y el resto de datasets):
+   req/s para backfills puntuales; por defecto 1 req/s, con tope seguro de 12
+   (`RITMO_TOPE`) que avisa y recorta en vez de fallar.
 
 ## Diferencias con `top1000/`
 

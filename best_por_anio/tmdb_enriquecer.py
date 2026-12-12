@@ -45,6 +45,7 @@ BASE = Path(__file__).parent
 RAIZ = BASE.parent
 API = "https://api.themoviedb.org/3"
 PAUSA = 1.0          # ~1 req/s, muy por debajo del límite de TMDb
+RITMO_TOPE = 12.0    # tope seguro de req/s a TMDb (su techo blando es ~40 req/s por IP)
 REINTENTOS = 4
 DETALLE_EN_EMPATE = 3  # como mucho 3 /movie/{id} cuando hay empate de año
 
@@ -145,10 +146,22 @@ def mejor_coincidencia(client: httpx.Client, anio_ref: int, iso: str,
 
 
 def main() -> int:
+    global PAUSA
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--repasar", action="store_true",
                     help="repite también las películas que ya tienen tmdb_id")
+    ap.add_argument("--ritmo", type=float, default=1.0, metavar="N",
+                    help="peticiones a TMDb por segundo (defecto 1; tope seguro 12)")
     args = ap.parse_args()
+
+    ritmo = args.ritmo
+    if ritmo <= 0:
+        ap.error("--ritmo debe ser mayor que 0")
+    if ritmo > RITMO_TOPE:
+        print(f"Aviso: --ritmo {ritmo:g} supera el tope seguro; ejecutando al "
+              f"máximo seguro de {RITMO_TOPE:g} req/s.")
+        ritmo = RITMO_TOPE
+    PAUSA = 1.0 / ritmo
 
     ruta = BASE / "best_trabajo.json"
     if not ruta.exists():
@@ -175,7 +188,7 @@ def main() -> int:
                   or any(not p.get("tmdb_id") and p.get("tmdb_estado") != "sin_resultado"
                          for p in filas)]
     print(f"{len(por_id)} películas únicas; {len(pendientes)} por enriquecer "
-          f"(~{len(pendientes) * PAUSA / 60:.0f} min a {PAUSA:.0f} req/s).")
+          f"(~{len(pendientes) * PAUSA / 60:.0f} min a {ritmo:g} req/s).")
     if not pendientes:
         return 0
 

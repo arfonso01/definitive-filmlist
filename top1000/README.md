@@ -257,6 +257,7 @@ EOF
 4. El criterio de año ±1 puede desplazar asignaciones ya validadas a mano (pos 16);
    si se quiere estabilidad total, congelar el dataset actual y tratar los scripts
    solo para listas nuevas.
-5. **Pendiente**: bandera `--ritmo N` en los scripts TMDb para poder acelerar
-   backfills grandes puntuales (p. ej. enriquecer 1000 películas de golpe) sin
-   cambiar el ritmo por defecto de 1 req/s, que es el correcto para el uso normal.
+5. **`--ritmo N` ya disponible** (req/s): para acelerar backfills puntuales sin
+   tocar el ritmo por defecto de 1 req/s. Tope seguro de 12 req/s (`RITMO_TOPE`);
+   si se pide más, avisa y recorta al máximo en vez de fallar (el techo blando de
+   TMDb es ~40 req/s por IP, y ante un 429 actúa el backoff exponencial).

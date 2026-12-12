@@ -7,6 +7,7 @@ el resultado). Reanudable: salta las que ya tienen imdb_id. Guarda tras cada 25.
 
 Uso: .venv/bin/python -u tmdb_imdb.py
 """
+import argparse
 import json
 import os
 import sys
@@ -22,6 +23,7 @@ BASE = Path(__file__).parent
 RAIZ = BASE.parent
 API = "https://api.themoviedb.org/3"
 PAUSA = 1.0
+RITMO_TOPE = 12.0    # tope seguro de req/s a TMDb (su techo blando es ~40 req/s por IP)
 REINTENTOS = 4
 
 
@@ -36,6 +38,21 @@ def cargar_token() -> str:
 
 
 def main():
+    global PAUSA
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--ritmo", type=float, default=1.0, metavar="N",
+                    help="peticiones a TMDb por segundo (defecto 1; tope seguro 12)")
+    args = ap.parse_args()
+
+    ritmo = args.ritmo
+    if ritmo <= 0:
+        ap.error("--ritmo debe ser mayor que 0")
+    if ritmo > RITMO_TOPE:
+        print(f"Aviso: --ritmo {ritmo:g} supera el tope seguro; ejecutando al "
+              f"máximo seguro de {RITMO_TOPE:g} req/s.")
+        ritmo = RITMO_TOPE
+    PAUSA = 1.0 / ritmo
+
     ruta = BASE / "best_trabajo.json"
     if not ruta.exists():
         sys.exit("No existe best_trabajo.json: ejecuta antes extraer_best.py.")
