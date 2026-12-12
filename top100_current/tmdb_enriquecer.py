@@ -41,8 +41,10 @@ import os
 
 from comunes import escribir_salida
 
-BASE = Path(__file__).parent
+BASE = Path(__file__).resolve().parent        # código: .env, subprocess cwd
 RAIZ = BASE.parent
+DATOS = BASE.parent / "data" / BASE.name      # datos: <repo>/data/<dataset>
+DATOS.mkdir(parents=True, exist_ok=True)
 API = "https://api.themoviedb.org/3"
 PAUSA = 1.0          # segundos entre peticiones (~1 req/s, muy por debajo del límite)
 RITMO_TOPE = 12.0    # tope seguro de req/s a TMDb (su techo blando es ~40 req/s por IP)
@@ -154,7 +156,7 @@ def main() -> int:
         ritmo = RITMO_TOPE
     PAUSA = 1.0 / ritmo
 
-    ruta_datos = BASE / "ranking_completo.json"
+    ruta_datos = DATOS / "ranking_completo.json"
     if not ruta_datos.exists():
         sys.exit("No existe ranking_completo.json: ejecuta antes descargar_todo.py.")
     token = cargar_token()
@@ -213,7 +215,7 @@ def main() -> int:
                     anotar_revisar(rev_nuevo, peli, resultados)
 
                 if n % 25 == 0 or n == len(pendientes):
-                    escribir_salida(peliculas, BASE)
+                    escribir_salida(peliculas, DATOS)
                 print(f"  [{n}/{len(pendientes)}] pos {peli['posicion']} "
                       f"{peli['titulo']!r}: {peli['tmdb_estado']}"
                       + (f" tmdb={peli['tmdb_id']} imdb={peli['imdb_id']}" if match else ""))
@@ -221,7 +223,7 @@ def main() -> int:
     except KeyboardInterrupt:
         print("\nInterrumpido; progreso guardado. Relanza para continuar.")
     finally:
-        escribir_salida(peliculas, BASE)
+        escribir_salida(peliculas, DATOS)
 
     # tmdb_revisar.csv SIEMPRE se regenera desde el dataset final: solo las
     # películas que quedan en sin_resultado. Los candidatos del análisis previo
@@ -229,7 +231,7 @@ def main() -> int:
     # re-buscados aportan datos nuevos). Así el CSV nunca arrastra filas de
     # películas ya resueltas (filas fantasma) ni se queda obsoleto.
     rev_prev: dict[str, dict] = {}
-    ruta_rev = BASE / "tmdb_revisar.csv"
+    ruta_rev = DATOS / "tmdb_revisar.csv"
     if ruta_rev.exists():
         with open(ruta_rev, newline="", encoding="utf-8") as f:
             for fila in csv.DictReader(f):
@@ -254,7 +256,7 @@ def main() -> int:
     avisos = sum(1 for p in peliculas if p.get("tmdb_aviso"))
     print(f"\nFIN: {exactos} películas con ID asignado; {sin_id} sin resultado en TMDb; "
           f"{avisos} con aviso de año (posible remake)."
-          + (f" Ver {BASE / 'tmdb_revisar.csv'}" if revisados else ""))
+          + (f" Ver {DATOS / 'tmdb_revisar.csv'}" if revisados else ""))
     return 0
 
 

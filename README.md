@@ -1,6 +1,6 @@
 # definitive-filmlist
 
-Rankings de [FilmAffinity](https://www.filmaffinity.com) enriquecidos con datos de [TMDb](https://www.themoviedb.org). Cuatro datasets, cada uno en su carpeta con su `README.md` y su `pipeline.py` reproducible.
+Rankings de [FilmAffinity](https://www.filmaffinity.com) enriquecidos con datos de [TMDb](https://www.themoviedb.org). Cuatro datasets: el código (scripts, `README.md` y `pipeline.py` reproducible) vive en cada carpeta `<dataset>/`, y los datos (JSON/CSV) en `data/<dataset>/`.
 
 ## Montar el entorno
 
@@ -23,6 +23,8 @@ El `.env` (con el token) **no se versiona**: está en el `.gitignore`. Tu token 
 | `top1000_series/` | Top 1000 series |
 | `top100_current/` | Top 100 películas del período actual |
 | `best_por_anio/` | Mejor película de cada año (crítica, premios y taquilla) |
+
+Los datos de cada dataset están en `data/<dataset>/`: los finales (los que sirve el backend) se versionan; los intermedios, la caché y `.scrape_state.json` se ignoran.
 
 ## Actualizar un dataset
 

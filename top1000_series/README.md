@@ -71,7 +71,7 @@ muy aislado (1 en 908); el rescate por título exacto (±2) solo se activa sin
 filtro de año.
 
 - `.env` es el **único de la raíz del repo** (mismo `TMDB_READ_TOKEN`).
-- Salidas: `ranking_series.json` y `ranking_series.csv` (17 columnas;
+- Salidas en `data/top1000_series/`: `ranking_series.json` y `ranking_series.csv` (17 columnas;
   `tvdb_id` en vez de `imdb_id`), escritas siempre por `comunes.escribir_salida`.
 
 ## Sondeo (09-12)

@@ -16,7 +16,7 @@ Dataset completo (12-12): `ranking_completo.json`/`.csv` con **100 películas**,
 posiciones 1–100 consecutivas, todas de **2026**, `fa_id` únicos. **99 con
 `tmdb_id`** (82 coincidencia exacta, 17 aproximada, 1 `sin_resultado`) y **98 con
 `imdb_id`**. Una película con aviso de posible remake (pos 32, ver Limitaciones).
-`tmdb_revisar.csv` con 1 fila (la `sin_resultado`).
+`tmdb_revisar.csv` con 1 fila (la `sin_resultado`). Los tres ficheros se escriben en `data/top100_current/`.
 
 ## Pipeline: el mandamiento único
 
@@ -111,7 +111,7 @@ Para revalidar tras cualquier cambio:
 ```bash
 .venv/bin/python - <<'EOF'
 import json, re
-d = json.load(open('top100_current/ranking_completo.json'))
+d = json.load(open('data/top100_current/ranking_completo.json'))
 assert len(d) == 100, len(d)
 assert [p["posicion"] for p in d] == list(range(1, 101))
 assert len({p["fa_id"] for p in d}) == 100

@@ -12,5 +12,13 @@ __pycache__/
 # Logs de ejecución
 *.log
 
-# HTML brutos descargados de best_por_anio (re-descargables con extraer_best.py)
-best_por_anio/paginas/
+# Intermedios y caché bajo data/ (re-descargables; los datasets finales sí se versionan)
+data/.scrape_state.json
+data/*/paginas/
+data/*/sondeo_*
+data/*/ranking.html
+data/*/muestra.json
+data/*/muestra.csv
+data/*/peticiones.json
+data/*/best_trabajo.json
+data/*/respuesta_post.html

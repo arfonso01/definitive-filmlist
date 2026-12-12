@@ -49,8 +49,8 @@ _en_curso: str | None = None      # dataset con un pipeline en marcha (o None)
 
 
 def _data_dir() -> Path:
-    """Carpeta de datos/estado (raíz en local; /data en Docker)."""
-    return Path(os.environ.get("DATA_DIR") or RAIZ)
+    """Carpeta de datos/estado (<repo>/data en local; /data en Docker)."""
+    return Path(os.environ.get("DATA_DIR") or (RAIZ / "data"))
 
 
 def habilitado() -> bool:
@@ -141,13 +141,16 @@ def _deberia_ejecutarse(dataset: str) -> bool:
 
 
 def _lanzar(dataset: str) -> None:
-    """Lanza `<DATA_DIR>/<dataset>/pipeline.py` (serializado) y registra el resultado."""
+    """Lanza el `pipeline.py` del dataset (serializado) y registra el resultado.
+
+    El pipeline vive en el repo (`<repo>/<dataset>/pipeline.py`), no en `data/`;
+    los datos los escribe vía `DATOS` dentro de `<repo>/data/<dataset>/`.
+    """
     global _en_curso
     _en_curso = dataset
-    data_dir = _data_dir()
-    pipeline = data_dir / dataset / "pipeline.py"
+    pipeline = RAIZ / dataset / "pipeline.py"
     if not pipeline.exists():
-        # El dataset no está en el data dir (p. ej. volumen sin inicializar):
+        # Falta el pipeline del dataset (p. ej. imagen sin ese código):
         # se registra y se reintenta en el próximo run, sin tumbar el servicio.
         with _lock:
             est = dict(_estado.get(dataset, {}))
@@ -160,7 +163,7 @@ def _lanzar(dataset: str) -> None:
     try:
         proc = subprocess.run(
             [sys.executable, str(pipeline)],
-            cwd=str(data_dir),
+            cwd=str(RAIZ),
             timeout=_timeout_segundos(),
             capture_output=True,
             text=True,

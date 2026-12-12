@@ -6,11 +6,15 @@ propios y enriquecidas con `tmdb_id` e `imdb_id` vía la API de TMDb.
 
 Estado actual (dic. 2026): **1000/1000 con `tmdb_id` e `imdb_id`** (948 coincidencia
 exacta, 52 aproximada, 5 con aviso de posible remake/diferencia de año).
-El informe de la fase de exploración está en [`informe.md`](informe.md).
+El informe de la fase de exploración está en [`informe.md`](../data/top1000/informe.md).
 
 ---
 
-## Estructura del directorio
+## Estructura
+
+El **código** vive en `top1000/` y los **datos** que produce, en `data/top1000/`.
+
+### Código (`top1000/`)
 
 | Fichero | Qué es |
 |---|---|
@@ -20,13 +24,18 @@ El informe de la fase de exploración está en [`informe.md`](informe.md).
 | `descargar_todo.py` | Descarga las 1000 películas de FA (1 GET + 33 POST) y **funde por `fa_id`** con `ranking_completo.json/csv`, conservando el enriquecimiento TMDb |
 | `tmdb_enriquecer.py` | Enriquece con `tmdb_id`, `imdb_id` (cuando la búsqueda lo trae), nombre/año TMDb y estado. Solo las que faltan; reanudable. |
 | `tmdb_imdb.py` | Segunda pasada: `imdb_id` vía `/movie/{id}/external_ids` para las que no lo trajeron. Solo las que faltan; reanudable. |
+| `README.md` | Este fichero. |
+| `../.env` | **El `.env` único vive en la raíz del repo**: `TMDB_READ_TOKEN=eyJ…` (**no versionar**; está en el `.gitignore`; la plantilla `.env.example` también está en la raíz). |
+
+### Datos (`data/top1000/`)
+
+| Fichero | Qué es |
+|---|---|
 | `ranking_completo.json` | Dataset principal (1 objeto por película, todos los campos). |
 | `ranking_completo.csv` | Misma información en CSV (1001 líneas con cabecera). |
 | `tmdb_revisar.csv` | Películas que TMDb no emparejó. **Se regenera siempre desde el dataset final** en cada pasada de `tmdb_enriquecer.py`: solo las `sin_resultado` actuales, conservando los candidatos previos por `fa_id`. Nunca arrastra filas de películas ya resueltas. |
 | `informe.md` | Informe de la fase de exploración: robots.txt, selectores, paginación, rarezas. |
-| `../.env` | **El `.env` único vive en la raíz del repo**: `TMDB_READ_TOKEN=eyJ…` (**no versionar**; está en el `.gitignore`; la plantilla `.env.example` también está en la raíz). |
-| `ranking.html`, `respuesta_post.html`, `peticiones.json`, `muestra.*` | Restos de la fase de prueba/exploración. |
-| `rankings.js` | JS de FA copiado durante la exploración (muestra cómo funciona el "show more"). |
+| `ranking.html`, `respuesta_post.html`, `peticiones.json`, `muestra.*` | Intermedios de la prueba/exploración (se ignoran; se regeneran). |
 
 ---
 
@@ -214,7 +223,7 @@ Para revalidar tras cualquier cambio:
 ```bash
 .venv/bin/python - <<'EOF'
 import json, re
-d = json.load(open('top1000/ranking_completo.json'))
+d = json.load(open('data/top1000/ranking_completo.json'))
 assert len(d) == 1000
 assert [p["posicion"] for p in d] == list(range(1, 1001))
 assert len({p["fa_id"] for p in d}) == 1000

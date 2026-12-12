@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Extrae las películas del ranking de FilmAffinity desde top1000/ranking.html.
+"""Extrae las películas del ranking de FilmAffinity desde data/top1000/ranking.html.
 
 No hace ninguna petición de red: lee el HTML guardado localmente.
-Genera top1000/muestra.json y top1000/muestra.csv.
+Genera data/top1000/muestra.json y data/top1000/muestra.csv.
 """
 import csv
 import json
@@ -12,8 +12,10 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-BASE = Path(__file__).parent
-HTML = BASE / "ranking.html"
+BASE = Path(__file__).resolve().parent        # código
+DATOS = BASE.parent / "data" / BASE.name      # datos: <repo>/data/<dataset>
+DATOS.mkdir(parents=True, exist_ok=True)
+HTML = DATOS / "ranking.html"
 RE_FILM_ID = re.compile(r"/film(\d+)\.html")
 RE_YEAR = re.compile(r"^\d{4}$")
 
@@ -142,10 +144,10 @@ def main():
     html = HTML.read_text(encoding="utf-8")
     peliculas = parsear(html)
 
-    with open(BASE / "muestra.json", "w", encoding="utf-8") as f:
+    with open(DATOS / "muestra.json", "w", encoding="utf-8") as f:
         json.dump(peliculas, f, ensure_ascii=False, indent=2)
 
-    with open(BASE / "muestra.csv", "w", encoding="utf-8", newline="") as f:
+    with open(DATOS / "muestra.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["posicion", "titulo", "anio", "pais", "pais_iso", "director",
                     "reparto", "nota_media", "num_votos", "fa_id", "enlace", "poster_url"])

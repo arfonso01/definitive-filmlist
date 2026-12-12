@@ -44,8 +44,10 @@ import httpx
 
 from comunes import CATEGORIAS, escribir_salida
 
-BASE = Path(__file__).parent
-PAGINAS = BASE / "paginas"
+BASE = Path(__file__).resolve().parent        # código
+DATOS = BASE.parent / "data" / BASE.name      # datos: <repo>/data/<dataset>
+DATOS.mkdir(parents=True, exist_ok=True)
+PAGINAS = DATOS / "paginas"                   # caché de HTML descargado
 PRIMERA = 2010                     # primer año con páginas "best" publicadas
 PAUSA = 6                          # ≥5 s entre peticiones a FilmAffinity
 REINTENTOS = 3
@@ -339,7 +341,7 @@ def main() -> None:
     # el parseo reconstruye las filas desde cero: conserva la asignación TMDb
     # previa de cada fa_id (tmdb_id, imdb_id, nombre, año, estado y aviso) para
     # no repetir búsquedas ni perder el enriquecimiento ya hecho
-    previo = BASE / "best_trabajo.json"
+    previo = DATOS / "best_trabajo.json"
     if previo.exists():
         viejo = {p["fa_id"]: p
                  for filas_previas in json.loads(previo.read_text(encoding="utf-8")).values()
@@ -351,7 +353,7 @@ def main() -> None:
                               "tmdb_estado", "tmdb_aviso"):
                         p[k] = viejo[p["fa_id"]].get(k)
 
-    escribir_salida(listas, BASE)
+    escribir_salida(listas, DATOS)
     print("\nListas construidas:")
     for cat in CATEGORIAS:
         ids = {p["fa_id"] for p in listas[cat]}

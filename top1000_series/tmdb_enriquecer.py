@@ -51,8 +51,10 @@ from dotenv import load_dotenv
 
 from comunes import escribir_salida
 
-BASE = Path(__file__).parent
+BASE = Path(__file__).resolve().parent        # código: .env, subprocess cwd
 RAIZ = BASE.parent
+DATOS = BASE.parent / "data" / BASE.name      # datos: <repo>/data/<dataset>
+DATOS.mkdir(parents=True, exist_ok=True)
 API = "https://api.themoviedb.org/3"
 PAUSA = 1.0          # segundos entre peticiones (~1 req/s, muy por debajo del límite)
 RITMO_TOPE = 12.0    # tope seguro de req/s a TMDb (su techo blando es ~40 req/s por IP)
@@ -290,7 +292,7 @@ def main() -> int:
         ritmo = RITMO_TOPE
     PAUSA = 1.0 / ritmo
 
-    ruta_datos = BASE / "ranking_series.json"
+    ruta_datos = DATOS / "ranking_series.json"
     if not ruta_datos.exists():
         sys.exit("No existe ranking_series.json: ejecuta antes descargar_todo.py.")
     token = cargar_token()
@@ -310,7 +312,7 @@ def main() -> int:
                 p["tmdb_estado"] = "pendiente"
                 limpiadas += 1
         print(f"--rederivadas: {limpiadas} marcas limpiadas; se re-procesarán desde cero.")
-        escribir_salida(peliculas, BASE)
+        escribir_salida(peliculas, DATOS)
 
     # sin_resultado es veredicto: NO se re-busca en cada ejecución (para
     # re-buscarlas a propósito está --repasar, que el pipeline no usa).
@@ -370,7 +372,7 @@ def main() -> int:
                     anotar_revisar(rev_nuevo, p, resultados)
 
                 if n % 25 == 0 or n == len(pendientes):
-                    escribir_salida(peliculas, BASE)
+                    escribir_salida(peliculas, DATOS)
                 print(f"  [{n}/{len(pendientes)}] pos {p['posicion']} "
                       f"{p['titulo']!r}: {p['tmdb_estado']}"
                       + (f" tmdb={p['tmdb_id']}" if match else ""))
@@ -378,12 +380,12 @@ def main() -> int:
     except KeyboardInterrupt:
         print("\nInterrumpido; progreso guardado. Relanza para continuar.")
     finally:
-        escribir_salida(peliculas, BASE)
+        escribir_salida(peliculas, DATOS)
 
     # Paso 0 (C1/C2): marca las temporadas duplicadas ya verificadas en TMDb
     peliculas, descartadas = descartar_temporadas(peliculas, token)
     if descartadas or any("_verificacion" in p for p in peliculas):
-        con_aud = open(BASE / "temporadas_descartadas.csv", "w", encoding="utf-8", newline="")
+        con_aud = open(DATOS / "temporadas_descartadas.csv", "w", encoding="utf-8", newline="")
         fil_aud = csv.writer(con_aud)
         fil_aud.writerow(["posicion", "titulo", "anio", "fa_id", "base",
                           "posicion_madre", "titulo_madre", "tmdb_id_madre", "decision"])
@@ -398,7 +400,7 @@ def main() -> int:
                               info["base"], madre["posicion"], madre["titulo"],
                               madre["tmdb_id"], "DESCARTADA: " + p["descartada_motivo"]])
         con_aud.close()
-    escribir_salida(peliculas, BASE)
+    escribir_salida(peliculas, DATOS)
 
     # tmdb_revisar.csv SIEMPRE se regenera desde el dataset final (tras el
     # dedupe): solo las filas activas (no descartadas) en sin_resultado. Los
@@ -406,7 +408,7 @@ def main() -> int:
     # re-buscados no pierden historial; los re-buscados aportan datos
     # nuevos). Así el CSV nunca arrastra filas fantasma ni se queda obsoleto.
     rev_prev: dict[str, dict] = {}
-    ruta_rev = BASE / "tmdb_revisar.csv"
+    ruta_rev = DATOS / "tmdb_revisar.csv"
     if ruta_rev.exists():
         with open(ruta_rev, newline="", encoding="utf-8") as f:
             for fila in csv.DictReader(f):
@@ -433,8 +435,8 @@ def main() -> int:
     print(f"\nFIN: {len(activas)} series en el dataset ({exactos} con ID, {sin_id} sin resultado, "
           f"{avisos} con aviso de año)."
           + (f" Descartadas {len(descartadas)} temporadas duplicadas "
-             f"(ver {BASE / 'temporadas_descartadas.csv'})." if descartadas else "")
-          + (f" Ver {BASE / 'tmdb_revisar.csv'}" if revisados else ""))
+             f"(ver {DATOS / 'temporadas_descartadas.csv'})." if descartadas else "")
+          + (f" Ver {DATOS / 'tmdb_revisar.csv'}" if revisados else ""))
     return 0
 
 

@@ -35,7 +35,9 @@ from bs4 import BeautifulSoup
 import extraer  # reutiliza parsear(), txt() y las regex ya validadas
 from comunes import escribir_salida
 
-BASE = Path(__file__).parent
+BASE = Path(__file__).resolve().parent        # código: .env, subprocess cwd
+DATOS = BASE.parent / "data" / BASE.name      # datos: <repo>/data/<dataset>
+DATOS.mkdir(parents=True, exist_ok=True)
 RANKING_ID = "ranking_fa_movies"
 PAGE_SIZE = 30
 LIMITE = 1000
@@ -101,7 +103,7 @@ def main() -> int:
 
     # Estado previo indexado por fa_id (clave estable; la posición puede cambiar)
     previas: dict[int, dict] = {}
-    rc = BASE / "ranking_completo.json"
+    rc = DATOS / "ranking_completo.json"
     if rc.exists():
         for p in json.loads(rc.read_text(encoding="utf-8")):
             previas[p["fa_id"]] = p
@@ -139,7 +141,7 @@ def main() -> int:
                     if es_challenge(r):
                         print(f"BLOQUEADO por Cloudflare en from={from_} "
                               f"(HTTP {r.status_code}). Termino sin insistir.")
-                        escribir_salida(list(previas.values()), BASE)
+                        escribir_salida(list(previas.values()), DATOS)
                         return 2
                     if r.status_code != 200:
                         raise RuntimeError(f"HTTP {r.status_code}")
@@ -176,7 +178,7 @@ def main() -> int:
                               "tmdb_estado": "pendiente"})
                 previas[p["fa_id"]] = p
             todas = sorted(previas.values(), key=lambda p: p["posicion"])
-            escribir_salida(todas, BASE)
+            escribir_salida(todas, DATOS)
             print(f"  from={from_}: {len(peliculas)} películas "
                   f"(pos {peliculas[0]['posicion']}–{peliculas[-1]['posicion']}) "
                   f"→ total {len(todas)}")
@@ -188,7 +190,7 @@ def main() -> int:
             salidas.append(previas.pop(fid))
 
     todas = sorted(previas.values(), key=lambda p: p["posicion"])
-    escribir_salida(todas, BASE)
+    escribir_salida(todas, DATOS)
 
     # Validación global
     ids = [p["fa_id"] for p in todas]

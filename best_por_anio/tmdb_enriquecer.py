@@ -41,8 +41,10 @@ from dotenv import load_dotenv
 
 from comunes import CATEGORIAS, escribir_salida
 
-BASE = Path(__file__).parent
+BASE = Path(__file__).resolve().parent        # código: .env, subprocess cwd
 RAIZ = BASE.parent
+DATOS = BASE.parent / "data" / BASE.name      # datos: <repo>/data/<dataset>
+DATOS.mkdir(parents=True, exist_ok=True)
 API = "https://api.themoviedb.org/3"
 PAUSA = 1.0          # ~1 req/s, muy por debajo del límite de TMDb
 RITMO_TOPE = 12.0    # tope seguro de req/s a TMDb (su techo blando es ~40 req/s por IP)
@@ -163,7 +165,7 @@ def main() -> int:
         ritmo = RITMO_TOPE
     PAUSA = 1.0 / ritmo
 
-    ruta = BASE / "best_trabajo.json"
+    ruta = DATOS / "best_trabajo.json"
     if not ruta.exists():
         sys.exit("No existe best_trabajo.json: ejecuta antes extraer_best.py.")
     listas: dict[str, list[dict]] = json.loads(ruta.read_text(encoding="utf-8"))
@@ -195,7 +197,7 @@ def main() -> int:
     revisados = 0
     # candidatos de esta pasada, para el tmdb_revisar.csv que se regenera al final
     rev_nuevo: dict[int, tuple[int, str]] = {}
-    ruta_rev = BASE / "tmdb_revisar.csv"
+    ruta_rev = DATOS / "tmdb_revisar.csv"
     rev_prev: dict[int, dict] = {}
     if ruta_rev.exists():
         with open(ruta_rev, newline="", encoding="utf-8") as f:
@@ -279,7 +281,7 @@ def main() -> int:
                                    for r in resultados[:5]))
 
                 if n % 25 == 0 or n == len(pendientes):
-                    escribir_salida(listas, BASE)
+                    escribir_salida(listas, DATOS)
                 estado = filas[0].get("tmdb_estado")
                 print(f"  [{n}/{len(pendientes)}] fa {fa_id} {rep['titulo']!r}: {estado}"
                       + (f" tmdb={filas[0]['tmdb_id']}" if match else ""))
@@ -287,14 +289,14 @@ def main() -> int:
     except KeyboardInterrupt:
         print("\nInterrumpido; progreso guardado. Relanza para continuar.")
     finally:
-        escribir_salida(listas, BASE)
+        escribir_salida(listas, DATOS)
         escribir_revisar()
 
     con_id = sum(1 for filas in por_id.values() if filas[0].get("tmdb_id"))
     avisos = sum(1 for filas in por_id.values() if filas[0].get("tmdb_aviso"))
     print(f"\nFIN: {con_id}/{len(por_id)} películas únicas con ID; {len(por_id) - con_id} "
           f"sin resultado en TMDb; {avisos} con aviso de año."
-          + (f" Ver {BASE / 'tmdb_revisar.csv'}" if revisados else ""))
+          + (f" Ver {DATOS / 'tmdb_revisar.csv'}" if revisados else ""))
     for cat in CATEGORIAS:
         sin = sum(1 for p in listas[cat] if not p.get("tmdb_id"))
         print(f"  listas_{cat}: {len(listas[cat])} filas, {sin} sin tmdb_id")

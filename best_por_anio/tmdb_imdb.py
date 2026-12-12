@@ -19,8 +19,10 @@ from dotenv import load_dotenv
 
 from comunes import CATEGORIAS, escribir_salida
 
-BASE = Path(__file__).parent
+BASE = Path(__file__).resolve().parent        # código: .env, subprocess cwd
 RAIZ = BASE.parent
+DATOS = BASE.parent / "data" / BASE.name      # datos: <repo>/data/<dataset>
+DATOS.mkdir(parents=True, exist_ok=True)
 API = "https://api.themoviedb.org/3"
 PAUSA = 1.0
 RITMO_TOPE = 12.0    # tope seguro de req/s a TMDb (su techo blando es ~40 req/s por IP)
@@ -53,7 +55,7 @@ def main():
         ritmo = RITMO_TOPE
     PAUSA = 1.0 / ritmo
 
-    ruta = BASE / "best_trabajo.json"
+    ruta = DATOS / "best_trabajo.json"
     if not ruta.exists():
         sys.exit("No existe best_trabajo.json: ejecuta antes extraer_best.py.")
     listas: dict[str, list[dict]] = json.loads(ruta.read_text(encoding="utf-8"))
@@ -96,10 +98,10 @@ def main():
             if not imdb:
                 sin_imdb += 1
             if n % 25 == 0 or n == len(pendientes):
-                escribir_salida(listas, BASE)
+                escribir_salida(listas, DATOS)
             time.sleep(PAUSA)
 
-    escribir_salida(listas, BASE)
+    escribir_salida(listas, DATOS)
     con = sum(1 for p in todas if p.get("imdb_id"))
     print(f"FIN: {con} filas con imdb_id; {sin_imdb} tmdb_id sin imdb en TMDb.")
     return 0

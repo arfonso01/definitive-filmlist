@@ -28,7 +28,7 @@ from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 import scraping
 
 RAIZ = Path(__file__).resolve().parent
-DATA_DIR = Path(os.environ.get("DATA_DIR") or RAIZ)
+DATA_DIR = Path(os.environ.get("DATA_DIR") or (RAIZ / "data"))
 load_dotenv(DATA_DIR / ".env")
 
 ENLACE_CANAL = "https://www.filmaffinity.com"

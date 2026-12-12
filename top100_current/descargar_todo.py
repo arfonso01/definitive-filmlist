@@ -46,7 +46,9 @@ import httpx
 import extraer
 from comunes import escribir_salida
 
-BASE = Path(__file__).parent
+BASE = Path(__file__).resolve().parent        # código: .env, subprocess cwd
+DATOS = BASE.parent / "data" / BASE.name      # datos: <repo>/data/<dataset>
+DATOS.mkdir(parents=True, exist_ok=True)
 URL_BASE = "https://www.filmaffinity.com/es/topgen.php"
 PAGE_SIZE = 30
 LIMITE = 100        # solo el top 100 (la URL devuelve ~430; se recorta)
@@ -174,7 +176,7 @@ def main() -> int:
 
     # Estado previo indexado por fa_id (clave estable; la posición puede cambiar)
     previas: dict[int, dict] = {}
-    rc = BASE / "ranking_completo.json"
+    rc = DATOS / "ranking_completo.json"
     if rc.exists():
         for p in json.loads(rc.read_text(encoding="utf-8")):
             previas[p["fa_id"]] = p
@@ -222,7 +224,7 @@ def main() -> int:
                         if es_challenge(r):
                             print(f"BLOQUEADO por Cloudflare en from={from_} "
                                   f"(HTTP {r.status_code}). Termino sin insistir.")
-                            escribir_salida(list(previas.values()), BASE)
+                            escribir_salida(list(previas.values()), DATOS)
                             return 2
                         if r.status_code != 200:
                             raise RuntimeError(f"HTTP {r.status_code}")
@@ -254,7 +256,7 @@ def main() -> int:
                               "tmdb_estado": "pendiente"})
                 previas[p["fa_id"]] = p
             todas = sorted(previas.values(), key=lambda p: p["posicion"])
-            escribir_salida(todas, BASE)
+            escribir_salida(todas, DATOS)
             print(f"  from={from_}: {len(peliculas)} películas "
                   f"(pos {peliculas[0]['posicion']}-{peliculas[-1]['posicion']}) "
                   f"-> total {len(todas)}")
@@ -267,7 +269,7 @@ def main() -> int:
     # Recorte al top LIMITE (se descargan hasta 120; quedan las 100 mejores).
     previas = {fid: p for fid, p in previas.items() if p["posicion"] <= LIMITE}
     todas = sorted(previas.values(), key=lambda p: p["posicion"])
-    escribir_salida(todas, BASE)
+    escribir_salida(todas, DATOS)
 
     # Informe de altas/bajas respecto al dataset previo.
     ids_actuales = set(previas.keys())

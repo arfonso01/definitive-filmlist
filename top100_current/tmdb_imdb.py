@@ -19,8 +19,10 @@ from dotenv import load_dotenv
 
 from comunes import escribir_salida
 
-BASE = Path(__file__).parent
+BASE = Path(__file__).resolve().parent        # código: .env, subprocess cwd
 RAIZ = BASE.parent
+DATOS = BASE.parent / "data" / BASE.name      # datos: <repo>/data/<dataset>
+DATOS.mkdir(parents=True, exist_ok=True)
 API = "https://api.themoviedb.org/3"
 PAUSA = 1.0
 RITMO_TOPE = 12.0    # tope seguro de req/s a TMDb (su techo blando es ~40 req/s por IP)
@@ -53,7 +55,7 @@ def main():
         ritmo = RITMO_TOPE
     PAUSA = 1.0 / ritmo
 
-    ruta_datos = BASE / "ranking_completo.json"
+    ruta_datos = DATOS / "ranking_completo.json"
     if not ruta_datos.exists():
         sys.exit("No existe ranking_completo.json: ejecuta antes descargar_todo.py.")
     token = cargar_token()
@@ -85,10 +87,10 @@ def main():
                     else:
                         time.sleep(3)
             if n % 25 == 0 or n == len(pendientes):
-                escribir_salida(peliculas, BASE)
+                escribir_salida(peliculas, DATOS)
             time.sleep(PAUSA)
 
-    escribir_salida(peliculas, BASE)
+    escribir_salida(peliculas, DATOS)
     con = sum(1 for p in peliculas if p.get("imdb_id"))
     print(f"FIN: {con} películas con imdb_id; {sin_imdb} sin imdb en TMDb "
           f"(películas que TMDb no tiene enlazadas a IMDb).")

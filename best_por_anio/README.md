@@ -61,7 +61,7 @@ película en **cada una de las tres categorías**; las incompletas (andamios de
 páginas nuevas) **no se cachean** y se reintentan solas en cuanto FilmAffinity
 las termine.
 - `.env` es el **único de la raíz del repo** (mismo `TMDB_READ_TOKEN`).
-- `paginas/best_YYYY.html`: HTML brutos cacheados (gitignorados; re-descargables).
+- `data/best_por_anio/paginas/best_YYYY.html`: HTML brutos cacheados (gitignorados; re-descargables).
   Una página ya descargada y válida no se vuelve a pedir: reanudar es gratis.
 - **Ejecutar siempre es seguro**: el parseo conserva la asignación TMDb previa
   de cada `fa_id`; el enriquecedor solo busca las películas sin asignación
@@ -75,7 +75,7 @@ las termine.
   (regenerado siempre del dataset final).
   La asignación se resuelve **una vez por `fa_id` único** y se propaga a todas
   las filas (las listas comparten películas).
-- Salidas: `best_trabajo.json` (estado de trabajo) y, por categoría,
+- Salidas en `data/best_por_anio/`: `best_trabajo.json` (estado de trabajo) y, por categoría,
   `listas_<categoría>.json`/`.csv` (14 columnas fijas, vía `comunes.py`).
 - Igual que en `top1000/` y `top1000_series/`: pausa de cortesía (6 s en FA,
   1 s en TMDb con backoff ante 429), parada limpia ante challenge de Cloudflare

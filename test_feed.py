@@ -257,9 +257,11 @@ def test_proxima_ejecucion_sin_ultimo_es_hoy_o_manana():
 
 
 def test_lanzar_pipeline_ok(data_dir, monkeypatch):
-    # Pipeline stub que termina en 0: el worker lo registra como "ok" y fija ultimo_run.
-    # Se usa un stub (no el pipeline real) para no lanzar scraping en los tests.
-    # scraping._data_dir() lee la variable de entorno DATA_DIR (no app.DATA_DIR).
+    # El pipeline se busca en el directorio de CÓDIGO (scraping.RAIZ), no en DATA_DIR.
+    # Se apunta RAIZ al tmp y se escribe allí un stub que termina en 0: el worker lo
+    # registra como "ok" y fija ultimo_run. Se usa un stub (no el pipeline real del
+    # repo) para no lanzar scraping en los tests.
+    monkeypatch.setattr(scraping, "RAIZ", data_dir)
     monkeypatch.setenv("DATA_DIR", str(data_dir))
     (data_dir / "top1000" / "pipeline.py").write_text("import sys; sys.exit(0)")
     scraping._estado.clear()
@@ -270,9 +272,10 @@ def test_lanzar_pipeline_ok(data_dir, monkeypatch):
 
 
 def test_lanzar_sin_pipeline_no_rompe(data_dir, monkeypatch):
-    # Dataset sin pipeline.py (p. ej. volumen sin inicializar): se registra
-    # "sin_pipeline" sin lanzar nada ni tumbar el servicio. El fixture crea la
-    # carpeta top100_current pero no escribe pipeline.py dentro.
+    # El pipeline se busca en scraping.RAIZ (código). Se apunta al tmp, donde el
+    # fixture creó la carpeta top100_current pero NO escribió pipeline.py dentro:
+    # se registra "sin_pipeline" sin lanzar nada ni tumbar el servicio.
+    monkeypatch.setattr(scraping, "RAIZ", data_dir)
     monkeypatch.setenv("DATA_DIR", str(data_dir))
     scraping._estado.clear()
     scraping._lanzar("top100_current")

@@ -13,7 +13,9 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-BASE = Path(__file__).parent
+BASE = Path(__file__).resolve().parent        # código
+DATOS = BASE.parent / "data" / BASE.name      # datos: <repo>/data/<dataset>
+DATOS.mkdir(parents=True, exist_ok=True)
 RE_FILM_ID = re.compile(r"/film(\d+)\.html")
 RE_YEAR = re.compile(r"^\d{4}$")
 
@@ -144,7 +146,7 @@ def validar(peliculas: list[dict]) -> list[str]:
 
 def main():
     """Prueba rápida del parser sobre una página topgen guardada (opcional)."""
-    ruta = BASE / "sondeo_topgen.html"
+    ruta = DATOS / "sondeo_topgen.html"
     if not ruta.exists():
         sys.exit("No hay sondeo_topgen.html; ejecuta descargar_todo.py para descargar.")
     peliculas = parsear(ruta.read_text(encoding="utf-8"))
