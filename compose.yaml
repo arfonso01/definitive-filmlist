@@ -1,0 +1,18 @@
+# Backend RSS: 4 datasets como feeds + scrapeo en 2.º plano.
+# Lee la configuración del .env de la raíz (junto a este fichero).
+services:
+  filmlist:
+    build: .
+    image: definitive-filmlist-backend
+    env_file:
+      - path: .env        # recoge el .env; si no existe no falla (usa los valores por defecto)
+        required: false
+    environment:
+      DATA_DIR: /data
+    ports:
+      - "${PORT:-8738}:${PORT:-8738}"
+    volumes:
+      - ./data:/data
+    # Compose no puede calcular tu uid:gid como los lanzadores; por defecto 1000:1000.
+    # Si tu usuario no es 1000:1000, lanza con:  UID=$(id -u) GID=$(id -g) docker compose up -d
+    user: "${UID:-1000}:${GID:-1000}"

@@ -73,16 +73,17 @@ El estado (último run, resultado, próxima ejecución) se consulta en `/health`
 
 ### Docker
 
+La imagen **no hornea los datasets ni el token**: en el primer arranque los datasets se copian a `./data` (junto al Dockerfile, montada en `/data`); en los siguientes no se tocan (conserva lo editado). Editar un JSON de `./data` se refleja en el feed en la siguiente petición (caché por mtime, sin reiniciar). La configuración va por variables de entorno del `.env` de la raíz (plantilla `.env.example`): `TMDB_READ_TOKEN` (token de TMDb), `PORT` (puerto, defecto `8738`) y `SCRAPE_ENABLED` + los horarios `SCRAPE_*` (ver *Scraping automático*). **Dentro del contenedor no hay `.env`.**
+
+**Tres vías, las tres leen el `.env`:**
+
 ```bash
-docker build -t definitive-filmlist-backend .
-mkdir -p data
-docker run -p 8738:8738 -e TMDB_READ_TOKEN=tu_token \
-  --user "$(id -u):$(id -g)" -v ./data:/data definitive-filmlist-backend
+./run-docker.sh        # Docker: build + run
+docker compose up -d   # compose (-d = 2.º plano; docker compose down para pararlo)
+./run-podman.sh        # Podman: build + run
 ```
 
-En el primer arranque la imagen copia los datasets a `./data` (carpeta junto al Dockerfile, montada en `/data`); en los siguientes no los toca (conserva lo editado). La configuración va por variables de entorno (`-e`); dentro del contenedor no hay `.env`. Editar un JSON de `./data` se refleja en el feed en la siguiente petición (caché invalidada por mtime, sin reiniciar).
-
-`--user "$(id -u):$(id -g)"` es imprescindible: hace que el contenedor siembra y escriba como tu usuario, así los ficheros de `./data` te pertenecen y puedes editarlos a mano (sin él quedarían de root y no tendrías permiso). El token de TMDb se inyecta por entorno o secreto y nunca queda horneado en la imagen. El puerto se ajusta con `PORT`.
+Los lanzadores montan `./data:/data`, inyectan el `.env` (`--env-file`) y fijan el usuario dueño con `--user "$(id -u):$(id -g)"` (imprescindible: si no, los datasets se siembran como root y no puedes editarlos). Compose no puede calcular tu uid:gid, así que usa `1000:1000` por defecto; si tu usuario no lo es, `UID=$(id -u) GID=$(id -g) docker compose up -d`. El token de TMDb se inyecta por entorno y nunca se hornea; el puerto se ajusta con `PORT`.
 
 ### Tests
 
