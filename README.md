@@ -111,3 +111,19 @@ Todo se configura con variables de entorno en el `.env` de la raíz (plantilla `
 ```bash
 .venv/bin/python -m pytest -q
 ```
+
+## Acceso puntual sin exponer el feed
+
+Si el backend corre en un servidor y lo dejas escuchando solo en su `localhost` (lo habitual: `-p 127.0.0.1:8738:8738`), no hace falta exponerlo 24/7 para consultarlo. Abre un túnel SSH desde tu equipo:
+
+```bash
+ssh -N -L 8738:127.0.0.1:8738 usuario@servidor
+```
+
+Mientras el túnel sigue abierto, el backend responde en `http://localhost:8738` desde tu equipo: ábrelo en el navegador o conéctalo a tu lector de feeds (por ejemplo, `http://localhost:8738/feed/top-1000`).
+
+Para cerrarlo, `Ctrl+C` (si lo lanzaste en primer plano) o:
+
+```bash
+pkill -f "8738:127.0.0.1:8738"
+```
