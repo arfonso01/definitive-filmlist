@@ -20,7 +20,6 @@ El informe de la fase de exploración está en [`informe.md`](informe.md).
 | `descargar_todo.py` | Descarga las 1000 películas de FA (1 GET + 33 POST) y **funde por `fa_id`** con `ranking_completo.json/csv`, conservando el enriquecimiento TMDb |
 | `tmdb_enriquecer.py` | Enriquece con `tmdb_id`, `imdb_id` (cuando la búsqueda lo trae), nombre/año TMDb y estado. Solo las que faltan; reanudable. |
 | `tmdb_imdb.py` | Segunda pasada: `imdb_id` vía `/movie/{id}/external_ids` para las que no lo trajeron. Solo las que faltan; reanudable. |
-| `PLAN_pipeline.md` | Plan de la rediseño del pipeline (implementado; sirve de registro). |
 | `ranking_completo.json` | Dataset principal (1 objeto por película, todos los campos). |
 | `ranking_completo.csv` | Misma información en CSV (1001 líneas con cabecera). |
 | `tmdb_revisar.csv` | Películas que TMDb no emparejó. **Se regenera siempre desde el dataset final** en cada pasada de `tmdb_enriquecer.py`: solo las `sin_resultado` actuales, conservando los candidatos previos por `fa_id`. Nunca arrastra filas de películas ya resueltas. |
@@ -244,7 +243,7 @@ EOF
 1. ~~`nota_media` y `num_votos` no están en el listado~~ **Resuelto (09-12)**:
    sí venían en cada tarjeta de `chv=0` (`div.fa-avg-rat-box .avg` y `.count`);
    `extraer.parsear()` ahora los captura y la recarga completa los rellenó en las
-   1000 películas sin peticiones extra (ver `PLAN_notas_votos.md`).
+   1000 películas sin peticiones extra.
 2. Las excepciones manuales de arriba no están automatizadas, y **no se va a
    implementar una whitelist** (decisión: las reglas tienen que ser generales y
    durables; nada de parches por caso). Consecuencia conocida: si una de esas 6
