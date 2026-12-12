@@ -75,10 +75,14 @@ El estado (último run, resultado, próxima ejecución) se consulta en `/health`
 
 ```bash
 docker build -t definitive-filmlist-backend .
-docker run -p 8738:8738 -e TMDB_READ_TOKEN=tu_token -v filmlist_data:/data definitive-filmlist-backend
+mkdir -p data
+docker run -p 8738:8738 -e TMDB_READ_TOKEN=tu_token \
+  --user "$(id -u):$(id -g)" -v ./data:/data definitive-filmlist-backend
 ```
 
-En el primer arranque la imagen copia los datasets y la configuración al volumen editable `/data`; en los siguientes no los toca (conserva lo editado). El token de TMDb se inyecta por entorno o secreto y nunca queda horneado en la imagen. El puerto se ajusta con `PORT`.
+En el primer arranque la imagen copia los datasets y la configuración a `./data` (carpeta junto al Dockerfile, montada en `/data`); en los siguientes no los toca (conserva lo editado). Editar un JSON de `./data` se refleja en el feed en la siguiente petición (caché invalidada por mtime, sin reiniciar).
+
+`--user "$(id -u):$(id -g)"` es imprescindible: hace que el contenedor siembra y escriba como tu usuario, así los ficheros de `./data` te pertenecen y puedes editarlos a mano (sin él quedarían de root y no tendrías permiso). El token de TMDb se inyecta por entorno o secreto y nunca queda horneado en la imagen. El puerto se ajusta con `PORT`.
 
 ### Tests
 

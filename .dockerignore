@@ -8,6 +8,10 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
+# Datos montados en runtime (./data junto al Dockerfile): la imagen trae sus
+# propios originales en /origen; la copia del host no debe entrar en el contexto.
+data/
+
 # Tests y desarrollo: no hacen falta en runtime.
 conftest.py
 test_feed.py
