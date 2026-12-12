@@ -1,0 +1,3808 @@
+[
+ {
+  "posicion": 1,
+  "titulo": "Wildwood: El bosque salvaje",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Travis Knight",
+    "name_id": "385416641"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Peyton Elizabeth Lee",
+    "name_id": "112930229"
+   },
+   {
+    "nombre": "Jacob Tremblay",
+    "name_id": "140182945"
+   }
+  ],
+  "nota_media": 8.0,
+  "num_votos": 4014,
+  "enlace": "https://www.filmaffinity.com/es/film119235.html",
+  "fa_id": 119235,
+  "poster_url": "https://pics.filmaffinity.com/wildwood-283743995-msmall.jpg",
+  "data_movie_id": "119235",
+  "tmdb_id": 791523,
+  "imdb_id": "tt2056785",
+  "tmdb_name": "Wildwood: El Bosque Salvaje",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 2,
+  "titulo": "Tangles",
+  "anio": "2026",
+  "pais": "Canadá",
+  "pais_iso": "CA",
+  "directores": [
+   {
+    "nombre": "Leah Nelson",
+    "name_id": "985534038"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Julia Louis-Dreyfus",
+    "name_id": "659582358"
+   },
+   {
+    "nombre": "Bryan Cranston",
+    "name_id": "255063027"
+   }
+  ],
+  "nota_media": 7.9,
+  "num_votos": 141,
+  "enlace": "https://www.filmaffinity.com/es/film904968.html",
+  "fa_id": 904968,
+  "poster_url": "https://pics.filmaffinity.com/tangles-634668825-msmall.jpg",
+  "data_movie_id": "904968",
+  "tmdb_id": 1316999,
+  "imdb_id": "tt22183852",
+  "tmdb_name": "Enredos",
+  "tmdb_year": "2026",
+  "tmdb_estado": "aproximado"
+ },
+ {
+  "posicion": 3,
+  "titulo": "La bola negra",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "Los Javis",
+    "name_id": "209961593"
+   },
+   {
+    "nombre": "Javier Calvo",
+    "name_id": "457736910"
+   },
+   {
+    "nombre": "Javier Ambrossi",
+    "name_id": "465314181"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Guitarricadelafuente",
+    "name_id": "734829067"
+   },
+   {
+    "nombre": "Miguel Bernardeau",
+    "name_id": "241195224"
+   },
+   {
+    "nombre": "Carlos González",
+    "name_id": "651310972"
+   }
+  ],
+  "nota_media": 7.8,
+  "num_votos": 28487,
+  "enlace": "https://www.filmaffinity.com/es/film161036.html",
+  "fa_id": 161036,
+  "poster_url": "https://pics.filmaffinity.com/la_bola_negra-140630574-msmall.jpg",
+  "data_movie_id": "161036",
+  "tmdb_id": 1422041,
+  "imdb_id": "tt35511966",
+  "tmdb_name": "La bola negra",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 4,
+  "titulo": "Yo soy Rocky",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Peter Farrelly",
+    "name_id": "980980240"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Anthony Ippolito",
+    "name_id": "720681375"
+   },
+   {
+    "nombre": "AnnaSophia Robb",
+    "name_id": "393782694"
+   },
+   {
+    "nombre": "P.J. Byrne",
+    "name_id": "450870519"
+   }
+  ],
+  "nota_media": 7.6,
+  "num_votos": 245,
+  "enlace": "https://www.filmaffinity.com/es/film416737.html",
+  "fa_id": 416737,
+  "poster_url": "https://pics.filmaffinity.com/i_play_rocky-517507994-msmall.jpg",
+  "data_movie_id": "416737",
+  "tmdb_id": 1286656,
+  "imdb_id": "tt11995650",
+  "tmdb_name": "Yo soy Rocky",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 5,
+  "titulo": "Wild Horse Nine",
+  "anio": "2026",
+  "pais": "Reino Unido",
+  "pais_iso": "GB",
+  "directores": [
+   {
+    "nombre": "Martin McDonagh",
+    "name_id": "141180099"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "John Malkovich",
+    "name_id": "310213525"
+   },
+   {
+    "nombre": "Sam Rockwell",
+    "name_id": "306905820"
+   },
+   {
+    "nombre": "Steve Buscemi",
+    "name_id": "374389986"
+   }
+  ],
+  "nota_media": 7.6,
+  "num_votos": 4408,
+  "enlace": "https://www.filmaffinity.com/es/film366928.html",
+  "fa_id": 366928,
+  "poster_url": "https://pics.filmaffinity.com/wild_horse_nine-895746008-msmall.jpg",
+  "data_movie_id": "366928",
+  "tmdb_id": 891621,
+  "imdb_id": "tt15799564",
+  "tmdb_name": "Wild Horse Nine",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 6,
+  "titulo": "Elsinor",
+  "anio": "2026",
+  "pais": "Reino Unido",
+  "pais_iso": "GB",
+  "directores": [
+   {
+    "nombre": "Simon Stone",
+    "name_id": "875360546"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Andrew Scott",
+    "name_id": "794265849"
+   },
+   {
+    "nombre": "Olivia Colman",
+    "name_id": "125843833"
+   },
+   {
+    "nombre": "Billie Piper",
+    "name_id": "211204231"
+   }
+  ],
+  "nota_media": 7.6,
+  "num_votos": 126,
+  "enlace": "https://www.filmaffinity.com/es/film855331.html",
+  "fa_id": 855331,
+  "poster_url": "https://pics.filmaffinity.com/elsinore-455876715-msmall.jpg",
+  "data_movie_id": "855331",
+  "tmdb_id": 1599230,
+  "imdb_id": "tt37363222",
+  "tmdb_name": "Elsinor",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 7,
+  "titulo": "De repente",
+  "anio": "2026",
+  "pais": "Japón",
+  "pais_iso": "JP",
+  "directores": [
+   {
+    "nombre": "Ryûsuke Hamaguchi",
+    "name_id": "413639772"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Virginie Efira",
+    "name_id": "965026091"
+   },
+   {
+    "nombre": "Tao Okamoto",
+    "name_id": "568305916"
+   },
+   {
+    "nombre": "Kyôzô Nagatsuka",
+    "name_id": "516773727"
+   }
+  ],
+  "nota_media": 7.6,
+  "num_votos": 230,
+  "enlace": "https://www.filmaffinity.com/es/film982123.html",
+  "fa_id": 982123,
+  "poster_url": "https://pics.filmaffinity.com/soudain-698609542-msmall.jpg",
+  "data_movie_id": "982123",
+  "tmdb_id": 1476614,
+  "imdb_id": "tt36834996",
+  "tmdb_name": "De repente",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 8,
+  "titulo": "La odisea",
+  "anio": "2026",
+  "pais": "Reino Unido",
+  "pais_iso": "GB",
+  "directores": [
+   {
+    "nombre": "Christopher Nolan",
+    "name_id": "415225280"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Matt Damon",
+    "name_id": "632699679"
+   },
+   {
+    "nombre": "Tom Holland",
+    "name_id": "734429894"
+   },
+   {
+    "nombre": "Anne Hathaway",
+    "name_id": "628282822"
+   }
+  ],
+  "nota_media": 7.5,
+  "num_votos": 33498,
+  "enlace": "https://www.filmaffinity.com/es/film546833.html",
+  "fa_id": 546833,
+  "poster_url": "https://pics.filmaffinity.com/the_odyssey-225588139-msmall.jpg",
+  "data_movie_id": "546833",
+  "tmdb_id": 1368337,
+  "imdb_id": "tt33764258",
+  "tmdb_name": "La Odisea",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 9,
+  "titulo": "Iron Boy",
+  "anio": "2026",
+  "pais": "Francia",
+  "pais_iso": "FR",
+  "directores": [
+   {
+    "nombre": "Louis Clichy",
+    "name_id": "618089081"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Alexandre Astier",
+    "name_id": "541761813"
+   },
+   {
+    "nombre": "Rod Paradot",
+    "name_id": "332571057"
+   }
+  ],
+  "nota_media": 7.5,
+  "num_votos": 178,
+  "enlace": "https://www.filmaffinity.com/es/film947062.html",
+  "fa_id": 947062,
+  "poster_url": "https://pics.filmaffinity.com/le_corset-523675510-msmall.jpg",
+  "data_movie_id": "947062",
+  "tmdb_id": 947493,
+  "imdb_id": "tt36639956",
+  "tmdb_name": "Chico de hierro",
+  "tmdb_year": "2026",
+  "tmdb_estado": "aproximado"
+ },
+ {
+  "posicion": 10,
+  "titulo": "Club Kid",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Jordan Firstman",
+    "name_id": "729347921"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Jordan Firstman",
+    "name_id": "729347921"
+   },
+   {
+    "nombre": "Reggie Absolom",
+    "name_id": "827694316"
+   },
+   {
+    "nombre": "Cara Delevigne",
+    "name_id": "435564167"
+   }
+  ],
+  "nota_media": 7.5,
+  "num_votos": 1660,
+  "enlace": "https://www.filmaffinity.com/es/film525057.html",
+  "fa_id": 525057,
+  "poster_url": "https://pics.filmaffinity.com/club_kid-180771256-msmall.jpg",
+  "data_movie_id": "525057",
+  "tmdb_id": 1585239,
+  "imdb_id": "tt38058097",
+  "tmdb_name": "Club Kid",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 11,
+  "titulo": "Batman: El ocaso del Caballero Oscuro (Primera parte)",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Jeff Wamester",
+    "name_id": "639947017"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Anson Mount",
+    "name_id": "129349224"
+   },
+   {
+    "nombre": "Michael Mando",
+    "name_id": "149550376"
+   },
+   {
+    "nombre": "Pablo Schreiber",
+    "name_id": "103061517"
+   }
+  ],
+  "nota_media": 7.3,
+  "num_votos": 280,
+  "enlace": "https://www.filmaffinity.com/es/film642926.html",
+  "fa_id": 642926,
+  "poster_url": "https://pics.filmaffinity.com/batman_knightfall_part_1_knightfall-357337640-msmall.jpg",
+  "data_movie_id": "642926",
+  "tmdb_id": 1560520,
+  "imdb_id": "tt32333324",
+  "tmdb_name": "Batman: El ocaso del Caballero Oscuro - Primera parte",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 12,
+  "titulo": "Las nuevas desventuras de Cliff Booth",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "David Fincher",
+    "name_id": "246873036"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Brad Pitt",
+    "name_id": "293076272"
+   },
+   {
+    "nombre": "Elizabeth Debicki",
+    "name_id": "376943908"
+   },
+   {
+    "nombre": "Scott Caan",
+    "name_id": "702299318"
+   }
+  ],
+  "nota_media": 7.3,
+  "num_votos": 558,
+  "enlace": "https://www.filmaffinity.com/es/film630924.html",
+  "fa_id": 630924,
+  "poster_url": "https://pics.filmaffinity.com/the_further_mis_adventures_of_cliff_booth-383848904-msmall.jpg",
+  "data_movie_id": "630924",
+  "tmdb_id": 1457866,
+  "imdb_id": "tt36408401",
+  "tmdb_name": "Las nuevas desventuras de Cliff Booth",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 13,
+  "titulo": "The Amazing Digital Circus: El último acto",
+  "anio": "2026",
+  "pais": "Australia",
+  "pais_iso": "AU",
+  "directores": [
+   {
+    "nombre": "Gooseworx",
+    "name_id": "821617506"
+   },
+   {
+    "nombre": "Gooseworx",
+    "name_id": "821617506"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Sean Chiplock",
+    "name_id": "307853453"
+   },
+   {
+    "nombre": "Cassie Ewulu",
+    "name_id": "715116604"
+   }
+  ],
+  "nota_media": 7.3,
+  "num_votos": 187,
+  "enlace": "https://www.filmaffinity.com/es/film975598.html",
+  "fa_id": 975598,
+  "poster_url": "https://pics.filmaffinity.com/the_amazing_digital_circus_the_last_act-464695585-msmall.jpg",
+  "data_movie_id": "975598",
+  "tmdb_id": 1667198,
+  "imdb_id": "tt41635245",
+  "tmdb_name": "The Amazing Digital Circus: El último acto",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 14,
+  "titulo": "Minotauro",
+  "anio": "2026",
+  "pais": "Francia",
+  "pais_iso": "FR",
+  "directores": [
+   {
+    "nombre": "Andrey Zvyagintsev",
+    "name_id": "842901009"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Dmitriy Mazurov",
+    "name_id": "412749952"
+   },
+   {
+    "nombre": "Iris Lebedeva",
+    "name_id": "963874324"
+   },
+   {
+    "nombre": "Varvara Shmykova",
+    "name_id": "955298615"
+   }
+  ],
+  "nota_media": 7.3,
+  "num_votos": 392,
+  "enlace": "https://www.filmaffinity.com/es/film979095.html",
+  "fa_id": 979095,
+  "poster_url": "https://pics.filmaffinity.com/minotaur-228478526-msmall.jpg",
+  "data_movie_id": "979095",
+  "tmdb_id": 848700,
+  "imdb_id": "tt37118301",
+  "tmdb_name": "Minotauro",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 15,
+  "titulo": "Un bon petit soldat",
+  "anio": "2026",
+  "pais": "Francia",
+  "pais_iso": "FR",
+  "directores": [
+   {
+    "nombre": "Stéphane Brizé",
+    "name_id": "925607076"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Alba Rohrwacher",
+    "name_id": "956600232"
+   },
+   {
+    "nombre": "Vincent Lindon",
+    "name_id": "584113831"
+   },
+   {
+    "nombre": "Sharif Andoura",
+    "name_id": "403202564"
+   }
+  ],
+  "nota_media": 7.3,
+  "num_votos": 100,
+  "enlace": "https://www.filmaffinity.com/es/film333741.html",
+  "fa_id": 333741,
+  "poster_url": "https://pics.filmaffinity.com/un_bon_petit_soldat-686250495-msmall.jpg",
+  "data_movie_id": "333741",
+  "tmdb_id": 1430815,
+  "imdb_id": "tt41802342",
+  "tmdb_name": "Un bon petit soldat",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 16,
+  "titulo": "We Are Aliens",
+  "anio": "2026",
+  "pais": "Japón",
+  "pais_iso": "JP",
+  "directores": [
+   {
+    "nombre": "Kohei Kadowaki",
+    "name_id": "754788133"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Ryôta Bandô",
+    "name_id": "588774087"
+   },
+   {
+    "nombre": "Harumi Edo",
+    "name_id": "413069214"
+   }
+  ],
+  "nota_media": 7.2,
+  "num_votos": 115,
+  "enlace": "https://www.filmaffinity.com/es/film357282.html",
+  "fa_id": 357282,
+  "poster_url": "https://pics.filmaffinity.com/we_are_aliens-599886502-msmall.jpg",
+  "data_movie_id": "357282",
+  "tmdb_id": 1496928,
+  "imdb_id": "tt41830798",
+  "tmdb_name": "We are Aliens",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 17,
+  "titulo": "5 minutos más",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "Javier Ruiz Caldera",
+    "name_id": "174306184"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Berto Romero",
+    "name_id": "401289050"
+   },
+   {
+    "nombre": "Belén Cuesta",
+    "name_id": "624661272"
+   },
+   {
+    "nombre": "Javier Cámara",
+    "name_id": "781704382"
+   }
+  ],
+  "nota_media": 7.2,
+  "num_votos": 395,
+  "enlace": "https://www.filmaffinity.com/es/film836838.html",
+  "fa_id": 836838,
+  "poster_url": "https://pics.filmaffinity.com/5_minutos_mas-355119340-msmall.jpg",
+  "data_movie_id": "836838",
+  "tmdb_id": 1422441,
+  "imdb_id": "tt38632412",
+  "tmdb_name": "Cinco minutos más",
+  "tmdb_year": "2027",
+  "tmdb_estado": "aproximado"
+ },
+ {
+  "posicion": 18,
+  "titulo": "La Gradiva",
+  "anio": "2026",
+  "pais": "Francia",
+  "pais_iso": "FR",
+  "directores": [
+   {
+    "nombre": "Marine Atlan",
+    "name_id": "211518152"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Colas Quignard",
+    "name_id": "840554890"
+   },
+   {
+    "nombre": "Suzanne Gerin",
+    "name_id": "271183568"
+   },
+   {
+    "nombre": "Mitia Capellier",
+    "name_id": "355679844"
+   }
+  ],
+  "nota_media": 7.2,
+  "num_votos": 335,
+  "enlace": "https://www.filmaffinity.com/es/film269502.html",
+  "fa_id": 269502,
+  "poster_url": "https://pics.filmaffinity.com/la_gradiva-652774603-msmall.jpg",
+  "data_movie_id": "269502",
+  "tmdb_id": 1154730,
+  "imdb_id": "tt36107185",
+  "tmdb_name": "La Gradiva",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 19,
+  "titulo": "El debut",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Jesse Eisenberg",
+    "name_id": "844020790"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Julianne Moore",
+    "name_id": "279654457"
+   },
+   {
+    "nombre": "Paul Giamatti",
+    "name_id": "342884906"
+   },
+   {
+    "nombre": "Jesse Eisenberg",
+    "name_id": "844020790"
+   }
+  ],
+  "nota_media": 7.2,
+  "num_votos": 192,
+  "enlace": "https://www.filmaffinity.com/es/film902267.html",
+  "fa_id": 902267,
+  "poster_url": "https://pics.filmaffinity.com/the_debut-590344615-msmall.jpg",
+  "data_movie_id": "902267",
+  "tmdb_id": 1391239,
+  "imdb_id": "tt34718200",
+  "tmdb_name": "El debut",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 20,
+  "titulo": "Todo va a salir bien",
+  "anio": "2026",
+  "pais": "Reino Unido",
+  "pais_iso": "GB",
+  "directores": [
+   {
+    "nombre": "Mike Leigh",
+    "name_id": "410214406"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Kate O'Flynn",
+    "name_id": "509677138"
+   },
+   {
+    "nombre": "Alice Bailey Johnson",
+    "name_id": "906888006"
+   },
+   {
+    "nombre": "Marion Bailey",
+    "name_id": "191458244"
+   }
+  ],
+  "nota_media": 7.2,
+  "num_votos": 193,
+  "enlace": "https://www.filmaffinity.com/es/film782578.html",
+  "fa_id": 782578,
+  "poster_url": "https://pics.filmaffinity.com/tender_loving_care-139626159-msmall.jpg",
+  "data_movie_id": "782578",
+  "tmdb_id": 1425593,
+  "imdb_id": "tt30738912",
+  "tmdb_name": "Todo va a salir bien",
+  "tmdb_year": "2024",
+  "tmdb_estado": "aproximado"
+ },
+ {
+  "posicion": 21,
+  "titulo": "Rose",
+  "anio": "2026",
+  "pais": "Austria",
+  "pais_iso": "AT",
+  "directores": [
+   {
+    "nombre": "Markus Schleinzer",
+    "name_id": "511180037"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Sandra Hüller",
+    "name_id": "719063480"
+   },
+   {
+    "nombre": "Caro Braun",
+    "name_id": "809297337"
+   },
+   {
+    "nombre": "Marisa Growaldt",
+    "name_id": "301999310"
+   }
+  ],
+  "nota_media": 7.2,
+  "num_votos": 927,
+  "enlace": "https://www.filmaffinity.com/es/film941297.html",
+  "fa_id": 941297,
+  "poster_url": "https://pics.filmaffinity.com/rose-587223111-msmall.jpg",
+  "data_movie_id": "941297",
+  "tmdb_id": 1267905,
+  "imdb_id": "tt31973693",
+  "tmdb_name": "Los Rose",
+  "tmdb_year": "2025",
+  "tmdb_estado": "aproximado"
+ },
+ {
+  "posicion": 22,
+  "titulo": "Josephine",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Beth de Araújo",
+    "name_id": "965833517"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Channing Tatum",
+    "name_id": "976776366"
+   },
+   {
+    "nombre": "Gemma Chan",
+    "name_id": "475186920"
+   },
+   {
+    "nombre": "Mason Reeves",
+    "name_id": "278350491"
+   }
+  ],
+  "nota_media": 7.2,
+  "num_votos": 184,
+  "enlace": "https://www.filmaffinity.com/es/film443239.html",
+  "fa_id": 443239,
+  "poster_url": "https://pics.filmaffinity.com/josephine-358280148-msmall.jpg",
+  "data_movie_id": "443239",
+  "tmdb_id": 1299329,
+  "imdb_id": "tt32321285",
+  "tmdb_name": "Josephine",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 23,
+  "titulo": "Cobarde",
+  "anio": "2026",
+  "pais": "Bélgica",
+  "pais_iso": "BE",
+  "directores": [
+   {
+    "nombre": "Lukas Dhont",
+    "name_id": "627832481"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Emmanuel Macchia",
+    "name_id": "146560741"
+   },
+   {
+    "nombre": "Valentin Campagne",
+    "name_id": "832328705"
+   },
+   {
+    "nombre": "Jonas Wertz",
+    "name_id": "220116195"
+   }
+  ],
+  "nota_media": 7.2,
+  "num_votos": 348,
+  "enlace": "https://www.filmaffinity.com/es/film833055.html",
+  "fa_id": 833055,
+  "poster_url": "https://pics.filmaffinity.com/coward-712973032-msmall.jpg",
+  "data_movie_id": "833055",
+  "tmdb_id": 1437981,
+  "imdb_id": "tt39328391",
+  "tmdb_name": "Cobarde",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 24,
+  "titulo": "Proyecto Salvación",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Phil Lord",
+    "name_id": "337061137"
+   },
+   {
+    "nombre": "Christopher Miller",
+    "name_id": "363843952"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Ryan Gosling",
+    "name_id": "766040752"
+   },
+   {
+    "nombre": "Sandra Hüller",
+    "name_id": "719063480"
+   },
+   {
+    "nombre": "Lionel Boyce",
+    "name_id": "881331330"
+   }
+  ],
+  "nota_media": 7.2,
+  "num_votos": 31461,
+  "enlace": "https://www.filmaffinity.com/es/film240424.html",
+  "fa_id": 240424,
+  "poster_url": "https://pics.filmaffinity.com/project_hail_mary-366657509-msmall.jpg",
+  "data_movie_id": "240424",
+  "tmdb_id": 687163,
+  "imdb_id": "tt12042730",
+  "tmdb_name": "Proyecto Salvación",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 25,
+  "titulo": "El ser querido",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "Rodrigo Sorogoyen",
+    "name_id": "817617970"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Javier Bardem",
+    "name_id": "909635706"
+   },
+   {
+    "nombre": "Victoria Luengo",
+    "name_id": "296852121"
+   },
+   {
+    "nombre": "Raúl Arévalo",
+    "name_id": "699502511"
+   }
+  ],
+  "nota_media": 7.2,
+  "num_votos": 14374,
+  "enlace": "https://www.filmaffinity.com/es/film223018.html",
+  "fa_id": 223018,
+  "poster_url": "https://pics.filmaffinity.com/el_ser_querido-751969963-msmall.jpg",
+  "data_movie_id": "223018",
+  "tmdb_id": 1074074,
+  "imdb_id": "tt33451014",
+  "tmdb_name": "El ser querido",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 26,
+  "titulo": "The Spiral",
+  "anio": "2026",
+  "pais": "Italia",
+  "pais_iso": "IT",
+  "directores": [
+   {
+    "nombre": "Paolo Strippoli",
+    "name_id": "995833303"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Jasmine Trinca",
+    "name_id": "753556459"
+   },
+   {
+    "nombre": "Romana Maggiora Vergano",
+    "name_id": "712373240"
+   },
+   {
+    "nombre": "Adriano Giannini",
+    "name_id": "299192595"
+   }
+  ],
+  "nota_media": 7.1,
+  "num_votos": 336,
+  "enlace": "https://www.filmaffinity.com/es/film292944.html",
+  "fa_id": 292944,
+  "poster_url": "https://pics.filmaffinity.com/l_estranea-813740586-msmall.jpg",
+  "data_movie_id": "292944",
+  "tmdb_id": 1607468,
+  "imdb_id": "",
+  "tmdb_name": "Into the Spiral",
+  "tmdb_year": "2026",
+  "tmdb_estado": "aproximado"
+ },
+ {
+  "posicion": 27,
+  "titulo": "Los miserables",
+  "anio": "2026",
+  "pais": "Francia",
+  "pais_iso": "FR",
+  "directores": [
+   {
+    "nombre": "Fred Cavayé",
+    "name_id": "836473718"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Vincent Lindon",
+    "name_id": "584113831"
+   },
+   {
+    "nombre": "Tahar Rahim",
+    "name_id": "245173214"
+   },
+   {
+    "nombre": "Camille Cottin",
+    "name_id": "229435265"
+   }
+  ],
+  "nota_media": 7.1,
+  "num_votos": 257,
+  "enlace": "https://www.filmaffinity.com/es/film361235.html",
+  "fa_id": 361235,
+  "poster_url": "https://pics.filmaffinity.com/les_miserables-960172731-msmall.jpg",
+  "data_movie_id": "361235",
+  "tmdb_id": 1241803,
+  "imdb_id": "tt35518109",
+  "tmdb_name": "Los miserables",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 28,
+  "titulo": "Hangar rojo",
+  "anio": "2026",
+  "pais": "Chile",
+  "pais_iso": "CL",
+  "directores": [
+   {
+    "nombre": "Juan Pablo Sallato",
+    "name_id": "686022117"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Nicolás Zárate",
+    "name_id": "294335371"
+   },
+   {
+    "nombre": "Boris Quercia",
+    "name_id": "810379657"
+   },
+   {
+    "nombre": "Marcial Tagle",
+    "name_id": "423841279"
+   }
+  ],
+  "nota_media": 7.1,
+  "num_votos": 402,
+  "enlace": "https://www.filmaffinity.com/es/film421013.html",
+  "fa_id": 421013,
+  "poster_url": "https://pics.filmaffinity.com/hangar_rojo-147049213-msmall.jpg",
+  "data_movie_id": "421013",
+  "tmdb_id": 1563588,
+  "imdb_id": "tt37664358",
+  "tmdb_name": "Hangar Rojo",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 29,
+  "titulo": "Queen at Sea",
+  "anio": "2026",
+  "pais": "Reino Unido",
+  "pais_iso": "GB",
+  "directores": [
+   {
+    "nombre": "Lance Hammer",
+    "name_id": "554479913"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Juliette Binoche",
+    "name_id": "975057458"
+   },
+   {
+    "nombre": "Tom Courtenay",
+    "name_id": "239031498"
+   },
+   {
+    "nombre": "Anna Calder-Marshall",
+    "name_id": "453173066"
+   }
+  ],
+  "nota_media": 7.1,
+  "num_votos": 129,
+  "enlace": "https://www.filmaffinity.com/es/film103019.html",
+  "fa_id": 103019,
+  "poster_url": "https://pics.filmaffinity.com/queen_at_sea-460938587-msmall.jpg",
+  "data_movie_id": "103019",
+  "tmdb_id": 1021848,
+  "imdb_id": "tt27541205",
+  "tmdb_name": "La Reina en el Mar",
+  "tmdb_year": "2026",
+  "tmdb_estado": "aproximado"
+ },
+ {
+  "posicion": 30,
+  "titulo": "Avatar Aang: El último maestro del aire",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Lauren Montgomery",
+    "name_id": "283791096"
+   },
+   {
+    "nombre": "William Mata",
+    "name_id": "737831592"
+   },
+   {
+    "nombre": "Steve Ahn",
+    "name_id": "105781050"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Eric Nam",
+    "name_id": "924859701"
+   },
+   {
+    "nombre": "Dave Bautista",
+    "name_id": "380103320"
+   }
+  ],
+  "nota_media": 7.1,
+  "num_votos": 622,
+  "enlace": "https://www.filmaffinity.com/es/film554121.html",
+  "fa_id": 554121,
+  "poster_url": "https://pics.filmaffinity.com/avatar_aang_the_last_airbender-545475534-msmall.jpg",
+  "data_movie_id": "554121",
+  "tmdb_id": 980431,
+  "imdb_id": "tt18259538",
+  "tmdb_name": "Avatar Aang: El último maestro del aire",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 31,
+  "titulo": "Godzilla Minus Zero",
+  "anio": "2026",
+  "pais": "Japón",
+  "pais_iso": "JP",
+  "directores": [
+   {
+    "nombre": "Takashi Yamazaki",
+    "name_id": "316557944"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Ryunosuke Kamiki",
+    "name_id": "371272624"
+   },
+   {
+    "nombre": "Minami Hamabe",
+    "name_id": "140313302"
+   },
+   {
+    "nombre": "Hidetaka Yoshioka",
+    "name_id": "695368569"
+   }
+  ],
+  "nota_media": 7.0,
+  "num_votos": 1079,
+  "enlace": "https://www.filmaffinity.com/es/film624236.html",
+  "fa_id": 624236,
+  "poster_url": "https://pics.filmaffinity.com/gojira_mainasu_zero-757830996-msmall.jpg",
+  "data_movie_id": "624236",
+  "tmdb_id": 1381071,
+  "imdb_id": "tt34384661",
+  "tmdb_name": "Godzilla Minus Zero",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 32,
+  "titulo": "Mujer desconocida",
+  "anio": "2026",
+  "pais": "Dinamarca",
+  "pais_iso": "DK",
+  "directores": [
+   {
+    "nombre": "May el-Toukhy",
+    "name_id": "507402509"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Mathilde Arcel F.",
+    "name_id": "108535932"
+   },
+   {
+    "nombre": "Carsten Bjørnlund",
+    "name_id": "935571091"
+   },
+   {
+    "nombre": "Thorbjørn Hedegaard",
+    "name_id": "285731497"
+   }
+  ],
+  "nota_media": 7.0,
+  "num_votos": 171,
+  "enlace": "https://www.filmaffinity.com/es/film862458.html",
+  "fa_id": 862458,
+  "poster_url": "https://pics.filmaffinity.com/kvinde_ukendt-735456308-msmall.jpg",
+  "data_movie_id": "862458",
+  "tmdb_id": 165954,
+  "imdb_id": "tt0424234",
+  "tmdb_name": "Letter from an Unknown Woman",
+  "tmdb_year": "2004",
+  "tmdb_estado": "aproximado",
+  "tmdb_aviso": "año TMDB 2004 vs ranking 2026 (¿remake?)"
+ },
+ {
+  "posicion": 33,
+  "titulo": "Tiempos de ilusión",
+  "anio": "2026",
+  "pais": "Francia",
+  "pais_iso": "FR",
+  "directores": [
+   {
+    "nombre": "Olivier Nakache",
+    "name_id": "439636798"
+   },
+   {
+    "nombre": "Eric Toledano",
+    "name_id": "128974285"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Simon Boublil",
+    "name_id": "180948585"
+   },
+   {
+    "nombre": "Louis Garrel",
+    "name_id": "499605206"
+   },
+   {
+    "nombre": "Camille Cottin",
+    "name_id": "229435265"
+   }
+  ],
+  "nota_media": 7.0,
+  "num_votos": 492,
+  "enlace": "https://www.filmaffinity.com/es/film226199.html",
+  "fa_id": 226199,
+  "poster_url": "https://pics.filmaffinity.com/juste_une_illusion-638403615-msmall.jpg",
+  "data_movie_id": "226199",
+  "tmdb_id": 1404684,
+  "imdb_id": "tt36842933",
+  "tmdb_name": "Tiempos de ilusión",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 34,
+  "titulo": "Fjord",
+  "anio": "2026",
+  "pais": "Rumanía",
+  "pais_iso": "RO",
+  "directores": [
+   {
+    "nombre": "Cristian Mungiu",
+    "name_id": "557810021"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Renate Reinsve",
+    "name_id": "223867713"
+   },
+   {
+    "nombre": "Sebastian Stan",
+    "name_id": "511429054"
+   },
+   {
+    "nombre": "Lisa Carlehed",
+    "name_id": "677240426"
+   }
+  ],
+  "nota_media": 7.0,
+  "num_votos": 661,
+  "enlace": "https://www.filmaffinity.com/es/film986738.html",
+  "fa_id": 986738,
+  "poster_url": "https://pics.filmaffinity.com/fjord-460195010-msmall.jpg",
+  "data_movie_id": "986738",
+  "tmdb_id": 1401459,
+  "imdb_id": "tt35410859",
+  "tmdb_name": "Fiordo",
+  "tmdb_year": "2026",
+  "tmdb_estado": "aproximado"
+ },
+ {
+  "posicion": 35,
+  "titulo": "De Gaulle: Résistance",
+  "anio": "2026",
+  "pais": "Francia",
+  "pais_iso": "FR",
+  "directores": [
+   {
+    "nombre": "Antonin Baudry",
+    "name_id": "781243327"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Simon Abkarian",
+    "name_id": "798720007"
+   },
+   {
+    "nombre": "Simon Russell Beale",
+    "name_id": "140913335"
+   },
+   {
+    "nombre": "Florian Lesieur",
+    "name_id": "185442931"
+   }
+  ],
+  "nota_media": 7.0,
+  "num_votos": 104,
+  "enlace": "https://www.filmaffinity.com/es/film805456.html",
+  "fa_id": 805456,
+  "poster_url": "https://pics.filmaffinity.com/la_bataille_de_gaulle_l_age_de_fer-359357064-msmall.jpg",
+  "data_movie_id": "805456",
+  "tmdb_id": 1165366,
+  "imdb_id": "tt28553375",
+  "tmdb_name": "De Gaulle: Francia Libre - Parte 1",
+  "tmdb_year": "2026",
+  "tmdb_estado": "aproximado"
+ },
+ {
+  "posicion": 36,
+  "titulo": "Jim Queen",
+  "anio": "2026",
+  "pais": "Francia",
+  "pais_iso": "FR",
+  "directores": [
+   {
+    "nombre": "Marco Nguyen",
+    "name_id": "102750345"
+   },
+   {
+    "nombre": "Nicolas Athane",
+    "name_id": "691157117"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "François Sagat",
+    "name_id": "469011929"
+   },
+   {
+    "nombre": "Jérémy Gillet",
+    "name_id": "752927832"
+   }
+  ],
+  "nota_media": 7.0,
+  "num_votos": 474,
+  "enlace": "https://www.filmaffinity.com/es/film291449.html",
+  "fa_id": 291449,
+  "poster_url": "https://pics.filmaffinity.com/jim_queen-363127494-msmall.jpg",
+  "data_movie_id": "291449",
+  "tmdb_id": 1061798,
+  "imdb_id": "tt36955518",
+  "tmdb_name": "Jim Queen",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 37,
+  "titulo": "Spider-Man: Brand New Day",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Destin Daniel Cretton",
+    "name_id": "688048103"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Tom Holland",
+    "name_id": "734429894"
+   },
+   {
+    "nombre": "Zendaya",
+    "name_id": "400982003"
+   },
+   {
+    "nombre": "Sadie Sink",
+    "name_id": "502405266"
+   }
+  ],
+  "nota_media": 7.0,
+  "num_votos": 16833,
+  "enlace": "https://www.filmaffinity.com/es/film437038.html",
+  "fa_id": 437038,
+  "poster_url": "https://pics.filmaffinity.com/spider_man_brand_new_day-237020817-msmall.jpg",
+  "data_movie_id": "437038",
+  "tmdb_id": 969681,
+  "imdb_id": "tt22084616",
+  "tmdb_name": "Spider-Man: Brand New Day",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 38,
+  "titulo": "Un amor posible",
+  "anio": "2026",
+  "pais": "Corea del Sur",
+  "pais_iso": "KR",
+  "directores": [
+   {
+    "nombre": "Lee Chang-Dong",
+    "name_id": "593072183"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Jeon Do-yeon",
+    "name_id": "110901418"
+   },
+   {
+    "nombre": "Sol Kyung-gu",
+    "name_id": "221579579"
+   },
+   {
+    "nombre": "Jo In-sung",
+    "name_id": "217610798"
+   }
+  ],
+  "nota_media": 7.0,
+  "num_votos": 1365,
+  "enlace": "https://www.filmaffinity.com/es/film240529.html",
+  "fa_id": 240529,
+  "poster_url": "https://pics.filmaffinity.com/ga_neung_han_sa_rang-789581686-msmall.jpg",
+  "data_movie_id": "240529",
+  "tmdb_id": 1483525,
+  "imdb_id": "tt37803364",
+  "tmdb_name": "Un amor posible",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 39,
+  "titulo": "Ruega por nosotras",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "Daniel Monzón",
+    "name_id": "806427218"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Zoe Bonafonte",
+    "name_id": "796419602"
+   },
+   {
+    "nombre": "Manuela Calle",
+    "name_id": "249391093"
+   },
+   {
+    "nombre": "Adelfa Calvo",
+    "name_id": "358845090"
+   }
+  ],
+  "nota_media": 6.9,
+  "num_votos": 2309,
+  "enlace": "https://www.filmaffinity.com/es/film999787.html",
+  "fa_id": 999787,
+  "poster_url": "https://pics.filmaffinity.com/ruega_por_nosotras-406628296-msmall.jpg",
+  "data_movie_id": "999787",
+  "tmdb_id": 1522071,
+  "imdb_id": "tt37729109",
+  "tmdb_name": "Ruega por nosotras",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 40,
+  "titulo": "El mal padre",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "Roberto Bueso",
+    "name_id": "338650326"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Eduard Fernández",
+    "name_id": "985166729"
+   },
+   {
+    "nombre": "Adam Jezierski",
+    "name_id": "404488113"
+   },
+   {
+    "nombre": "Francesco Carril",
+    "name_id": "961584126"
+   }
+  ],
+  "nota_media": 6.9,
+  "num_votos": 874,
+  "enlace": "https://www.filmaffinity.com/es/film734485.html",
+  "fa_id": 734485,
+  "poster_url": "https://pics.filmaffinity.com/el_mal_padre-632788069-msmall.jpg",
+  "data_movie_id": "734485",
+  "tmdb_id": 1736705,
+  "imdb_id": "tt43662678",
+  "tmdb_name": "El mal padre",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 41,
+  "titulo": "Karateka",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "Aritz Moreno",
+    "name_id": "601149995"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Andrea Ros",
+    "name_id": "424086516"
+   },
+   {
+    "nombre": "Patrick Criado",
+    "name_id": "681963275"
+   },
+   {
+    "nombre": "Mizuki Yoshida",
+    "name_id": "885011788"
+   }
+  ],
+  "nota_media": 6.9,
+  "num_votos": 545,
+  "enlace": "https://www.filmaffinity.com/es/film835232.html",
+  "fa_id": 835232,
+  "poster_url": "https://pics.filmaffinity.com/karateka-686948258-msmall.jpg",
+  "data_movie_id": "835232",
+  "tmdb_id": 1365224,
+  "imdb_id": "tt36462691",
+  "tmdb_name": "Karateka",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 42,
+  "titulo": "Fatherland",
+  "anio": "2026",
+  "pais": "Polonia",
+  "pais_iso": "PL",
+  "directores": [
+   {
+    "nombre": "Pawel Pawlikowski",
+    "name_id": "914343640"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Sandra Hüller",
+    "name_id": "719063480"
+   },
+   {
+    "nombre": "Hanns Zischler",
+    "name_id": "640110941"
+   },
+   {
+    "nombre": "August Diehl",
+    "name_id": "170702114"
+   }
+  ],
+  "nota_media": 6.9,
+  "num_votos": 1571,
+  "enlace": "https://www.filmaffinity.com/es/film812894.html",
+  "fa_id": 812894,
+  "poster_url": "https://pics.filmaffinity.com/fatherland-377223627-msmall.jpg",
+  "data_movie_id": "812894",
+  "tmdb_id": 1437696,
+  "imdb_id": "tt37304295",
+  "tmdb_name": "Fatherland",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 43,
+  "titulo": "Paper Tiger. Negocios de familia",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "James Gray",
+    "name_id": "532981135"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Adam Driver",
+    "name_id": "112601603"
+   },
+   {
+    "nombre": "Scarlett Johansson",
+    "name_id": "996557854"
+   },
+   {
+    "nombre": "Miles Teller",
+    "name_id": "420865551"
+   }
+  ],
+  "nota_media": 6.9,
+  "num_votos": 126,
+  "enlace": "https://www.filmaffinity.com/es/film740724.html",
+  "fa_id": 740724,
+  "poster_url": "https://pics.filmaffinity.com/paper_tiger-417777854-msmall.jpg",
+  "data_movie_id": "740724",
+  "tmdb_id": 1381273,
+  "imdb_id": "tt34385689",
+  "tmdb_name": "Paper Tiger. Negocios de familia",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 44,
+  "titulo": "Cartas de Estado (Yellow Letters)",
+  "anio": "2026",
+  "pais": "Alemania",
+  "pais_iso": "DE",
+  "directores": [
+   {
+    "nombre": "Ilker Çatak",
+    "name_id": "524821557"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Özgü Namal",
+    "name_id": "304531113"
+   },
+   {
+    "nombre": "Tansu Biçer",
+    "name_id": "198356221"
+   },
+   {
+    "nombre": "Leyla Smyrna Cabas",
+    "name_id": "378455432"
+   }
+  ],
+  "nota_media": 6.9,
+  "num_votos": 211,
+  "enlace": "https://www.filmaffinity.com/es/film487202.html",
+  "fa_id": 487202,
+  "poster_url": "https://pics.filmaffinity.com/gelbe_briefe-835232639-msmall.jpg",
+  "data_movie_id": "487202",
+  "tmdb_id": 1315657,
+  "imdb_id": "tt32888226",
+  "tmdb_name": "Cartas de estado",
+  "tmdb_year": "2026",
+  "tmdb_estado": "aproximado"
+ },
+ {
+  "posicion": 45,
+  "titulo": "Moscas",
+  "anio": "2026",
+  "pais": "México",
+  "pais_iso": "MX",
+  "directores": [
+   {
+    "nombre": "Fernando Eimbcke",
+    "name_id": "682539957"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Teresita Sánchez",
+    "name_id": "749293802"
+   },
+   {
+    "nombre": "Bastian Escobar",
+    "name_id": "494425938"
+   },
+   {
+    "nombre": "Hugo Ramírez",
+    "name_id": "405119339"
+   },
+   {
+    "nombre": "Enrique Arreola",
+    "name_id": "672584930"
+   }
+  ],
+  "nota_media": 6.9,
+  "num_votos": 426,
+  "enlace": "https://www.filmaffinity.com/es/film120073.html",
+  "fa_id": 120073,
+  "poster_url": "https://pics.filmaffinity.com/moscas-960593170-msmall.jpg",
+  "data_movie_id": "120073",
+  "tmdb_id": 1437703,
+  "imdb_id": "tt35854741",
+  "tmdb_name": "Moscas",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 46,
+  "titulo": "The Incomer",
+  "anio": "2026",
+  "pais": "Reino Unido",
+  "pais_iso": "GB",
+  "directores": [
+   {
+    "nombre": "Louis Paxton",
+    "name_id": "197925298"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Domhnall Gleeson",
+    "name_id": "234199039"
+   },
+   {
+    "nombre": "Gayle Rankin",
+    "name_id": "187698050"
+   },
+   {
+    "nombre": "Grant O'Rourke",
+    "name_id": "770818382"
+   }
+  ],
+  "nota_media": 6.8,
+  "num_votos": 226,
+  "enlace": "https://www.filmaffinity.com/es/film243788.html",
+  "fa_id": 243788,
+  "poster_url": "https://pics.filmaffinity.com/the_incomer-960182513-msmall.jpg",
+  "data_movie_id": "243788",
+  "tmdb_id": 1554956,
+  "imdb_id": "tt36980182",
+  "tmdb_name": "El entrante",
+  "tmdb_year": "2026",
+  "tmdb_estado": "aproximado"
+ },
+ {
+  "posicion": 47,
+  "titulo": "La isla olvidada",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Joel Crawford",
+    "name_id": "446486064"
+   },
+   {
+    "nombre": "Januel Mercado",
+    "name_id": "256446155"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "H.E.R.",
+    "name_id": "329633252"
+   },
+   {
+    "nombre": "Liza Soberano",
+    "name_id": "141784270"
+   }
+  ],
+  "nota_media": 6.8,
+  "num_votos": 893,
+  "enlace": "https://www.filmaffinity.com/es/film507872.html",
+  "fa_id": 507872,
+  "poster_url": "https://pics.filmaffinity.com/forgotten_island-114935156-msmall.jpg",
+  "data_movie_id": "507872",
+  "tmdb_id": 1465063,
+  "imdb_id": "tt36583977",
+  "tmdb_name": "La isla olvidada",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 48,
+  "titulo": "La luz",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "Fernando Franco",
+    "name_id": "471791396"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Alberto San Juan",
+    "name_id": "447994526"
+   },
+   {
+    "nombre": "Pedro Casablanc",
+    "name_id": "234486211"
+   },
+   {
+    "nombre": "Miguel Rellán",
+    "name_id": "170114836"
+   }
+  ],
+  "nota_media": 6.8,
+  "num_votos": 1854,
+  "enlace": "https://www.filmaffinity.com/es/film860521.html",
+  "fa_id": 860521,
+  "poster_url": "https://pics.filmaffinity.com/la_luz-264659968-msmall.jpg",
+  "data_movie_id": "860521",
+  "tmdb_id": 1609604,
+  "imdb_id": "tt37676226",
+  "tmdb_name": "La luz",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 49,
+  "titulo": "Cartas de amor de mi abuela",
+  "anio": "2026",
+  "pais": "China",
+  "pais_iso": "CN",
+  "directores": [
+   {
+    "nombre": "Hongchun Lan",
+    "name_id": "995243376"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Sitong Li",
+    "name_id": "402830591"
+   },
+   {
+    "nombre": "Yantong Wang",
+    "name_id": "808221929"
+   },
+   {
+    "nombre": "Shaoqing Wu",
+    "name_id": "120472012"
+   }
+  ],
+  "nota_media": 6.8,
+  "num_votos": 109,
+  "enlace": "https://www.filmaffinity.com/es/film695212.html",
+  "fa_id": 695212,
+  "poster_url": "https://pics.filmaffinity.com/gei_a_ma_de_qing_shu_dear_you-866749159-msmall.jpg",
+  "data_movie_id": "695212",
+  "tmdb_id": 1671548,
+  "imdb_id": "tt41791573",
+  "tmdb_name": "Cartas de amor de mi abuela",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 50,
+  "titulo": "Viaje al país de los blancos",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "Dani Sancho",
+    "name_id": "981193812"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Ousman Umar",
+    "name_id": "366374541"
+   },
+   {
+    "nombre": "Emma Vilarasau",
+    "name_id": "469411993"
+   },
+   {
+    "nombre": "Benjamin Kakraba",
+    "name_id": "353802913"
+   }
+  ],
+  "nota_media": 6.8,
+  "num_votos": 1111,
+  "enlace": "https://www.filmaffinity.com/es/film660155.html",
+  "fa_id": 660155,
+  "poster_url": "https://pics.filmaffinity.com/viatge_al_pais_dels_blancs-922302571-msmall.jpg",
+  "data_movie_id": "660155",
+  "tmdb_id": 1551205,
+  "imdb_id": "tt37162873",
+  "tmdb_name": "Viaje al país de los blancos",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 51,
+  "titulo": "El director",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "Dani de la Orden",
+    "name_id": "217887824"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "David Verdaguer",
+    "name_id": "321637399"
+   },
+   {
+    "nombre": "Alberto San Juan",
+    "name_id": "447994526"
+   },
+   {
+    "nombre": "Joan Carreras",
+    "name_id": "787623507"
+   }
+  ],
+  "nota_media": 6.8,
+  "num_votos": 1769,
+  "enlace": "https://www.filmaffinity.com/es/film247502.html",
+  "fa_id": 247502,
+  "poster_url": "https://pics.filmaffinity.com/el_director-562682472-msmall.jpg",
+  "data_movie_id": "247502",
+  "tmdb_id": 1550356,
+  "imdb_id": "tt38454494",
+  "tmdb_name": "El director",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 52,
+  "titulo": "Tiempo de victoria",
+  "anio": "2026",
+  "pais": "Reino Unido",
+  "pais_iso": "GB",
+  "directores": [
+   {
+    "nombre": "Anthony Maras",
+    "name_id": "129179303"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Andrew Scott",
+    "name_id": "794265849"
+   },
+   {
+    "nombre": "Brendan Fraser",
+    "name_id": "817520019"
+   },
+   {
+    "nombre": "Kerry Condon",
+    "name_id": "720496406"
+   }
+  ],
+  "nota_media": 6.8,
+  "num_votos": 1653,
+  "enlace": "https://www.filmaffinity.com/es/film177067.html",
+  "fa_id": 177067,
+  "poster_url": "https://pics.filmaffinity.com/pressure-334524291-msmall.jpg",
+  "data_movie_id": "177067",
+  "tmdb_id": 1318413,
+  "imdb_id": "tt32547691",
+  "tmdb_name": "Tiempo de victoria",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 53,
+  "titulo": "Corredora",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "Laura García Alonso",
+    "name_id": "676776407"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Alba Sáez",
+    "name_id": "956545303"
+   },
+   {
+    "nombre": "Marina Salas",
+    "name_id": "985587893"
+   },
+   {
+    "nombre": "Àlex Brendemühl",
+    "name_id": "275358361"
+   }
+  ],
+  "nota_media": 6.8,
+  "num_votos": 455,
+  "enlace": "https://www.filmaffinity.com/es/film445332.html",
+  "fa_id": 445332,
+  "poster_url": "https://pics.filmaffinity.com/corredora-196985283-msmall.jpg",
+  "data_movie_id": "445332",
+  "tmdb_id": 1477049,
+  "imdb_id": "tt36665220",
+  "tmdb_name": "Corredora",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 54,
+  "titulo": "Resident Evil",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Zach Cregger",
+    "name_id": "801856507"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Austin Abrams",
+    "name_id": "250799333"
+   },
+   {
+    "nombre": "Paul Walter Hauser",
+    "name_id": "660598459"
+   },
+   {
+    "nombre": "Kali Reis",
+    "name_id": "895239594"
+   }
+  ],
+  "nota_media": 6.8,
+  "num_votos": 14226,
+  "enlace": "https://www.filmaffinity.com/es/film579353.html",
+  "fa_id": 579353,
+  "poster_url": "https://pics.filmaffinity.com/resident_evil-107033013-msmall.jpg",
+  "data_movie_id": "579353",
+  "tmdb_id": 1423191,
+  "imdb_id": "tt35538033",
+  "tmdb_name": "Resident Evil",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 55,
+  "titulo": "Tenzing",
+  "anio": "2026",
+  "pais": "Australia",
+  "pais_iso": "AU",
+  "directores": [
+   {
+    "nombre": "Jennifer Peedom",
+    "name_id": "518842354"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Genden Phuntsok",
+    "name_id": "472135415"
+   },
+   {
+    "nombre": "Tom Hiddleston",
+    "name_id": "436319968"
+   },
+   {
+    "nombre": "Willem Dafoe",
+    "name_id": "482167112"
+   }
+  ],
+  "nota_media": 6.8,
+  "num_votos": 1579,
+  "enlace": "https://www.filmaffinity.com/es/film596552.html",
+  "fa_id": 596552,
+  "poster_url": "https://pics.filmaffinity.com/tenzing-535567491-msmall.jpg",
+  "data_movie_id": "596552",
+  "tmdb_id": 1288069,
+  "imdb_id": "tt6262770",
+  "tmdb_name": "Tenzing",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 56,
+  "titulo": "River",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Joshua Giuliano",
+    "name_id": "859067391"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Jane Levy",
+    "name_id": "885551911"
+   },
+   {
+    "nombre": "Jessica Rothe",
+    "name_id": "361955236"
+   },
+   {
+    "nombre": "Dane DiLiegro",
+    "name_id": "258411934"
+   },
+   {
+    "nombre": "Max Mattern",
+    "name_id": "443882678"
+   }
+  ],
+  "nota_media": 6.8,
+  "num_votos": 240,
+  "enlace": "https://www.filmaffinity.com/es/film294617.html",
+  "fa_id": 294617,
+  "poster_url": "https://pics.filmaffinity.com/river-701652229-msmall.jpg",
+  "data_movie_id": "294617",
+  "tmdb_id": 1520592,
+  "imdb_id": "tt33085567",
+  "tmdb_name": "River",
+  "tmdb_year": "2027",
+  "tmdb_estado": "aproximado"
+ },
+ {
+  "posicion": 57,
+  "titulo": "Sanguine",
+  "anio": "2026",
+  "pais": "Francia",
+  "pais_iso": "FR",
+  "directores": [
+   {
+    "nombre": "Marion Le Corroller",
+    "name_id": "349472441"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Mara Taquin",
+    "name_id": "709908695"
+   },
+   {
+    "nombre": "Karin Viard",
+    "name_id": "284727703"
+   },
+   {
+    "nombre": "Kim Higelin",
+    "name_id": "353916574"
+   }
+  ],
+  "nota_media": 6.8,
+  "num_votos": 637,
+  "enlace": "https://www.filmaffinity.com/es/film581346.html",
+  "fa_id": 581346,
+  "poster_url": "https://pics.filmaffinity.com/sanguine-164415651-msmall.jpg",
+  "data_movie_id": "581346",
+  "tmdb_id": 1468846,
+  "imdb_id": "tt37799273",
+  "tmdb_name": "Species (Sanguine)",
+  "tmdb_year": "2026",
+  "tmdb_estado": "aproximado"
+ },
+ {
+  "posicion": 58,
+  "titulo": "Yo no moriré de amor",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "Marta Matute",
+    "name_id": "898139974"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Júlia Mascort",
+    "name_id": "313713652"
+   },
+   {
+    "nombre": "Sonia Almarcha",
+    "name_id": "743348319"
+   },
+   {
+    "nombre": "Tomás del Estal",
+    "name_id": "899849956"
+   }
+  ],
+  "nota_media": 6.7,
+  "num_votos": 2802,
+  "enlace": "https://www.filmaffinity.com/es/film493116.html",
+  "fa_id": 493116,
+  "poster_url": "https://pics.filmaffinity.com/yo_no_morire_de_amor-859306963-msmall.jpg",
+  "data_movie_id": "493116",
+  "tmdb_id": 1446301,
+  "imdb_id": "tt29299092",
+  "tmdb_name": "Yo no moriré de amor",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 59,
+  "titulo": "La invitación",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Olivia Wilde",
+    "name_id": "711352795"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Seth Rogen",
+    "name_id": "454344651"
+   },
+   {
+    "nombre": "Olivia Wilde",
+    "name_id": "711352795"
+   },
+   {
+    "nombre": "Penélope Cruz",
+    "name_id": "869635831"
+   },
+   {
+    "nombre": "Edward Norton",
+    "name_id": "278269790"
+   }
+  ],
+  "nota_media": 6.7,
+  "num_votos": 5368,
+  "enlace": "https://www.filmaffinity.com/es/film554234.html",
+  "fa_id": 554234,
+  "poster_url": "https://pics.filmaffinity.com/the_invite-442680119-msmall.jpg",
+  "data_movie_id": "554234",
+  "tmdb_id": 950028,
+  "imdb_id": "tt14173636",
+  "tmdb_name": "La invitación",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 60,
+  "titulo": "En nombre de otro",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "Oriol Paulo",
+    "name_id": "310556704"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Eduard Fernández",
+    "name_id": "985166729"
+   },
+   {
+    "nombre": "Mario Casas",
+    "name_id": "693858150"
+   },
+   {
+    "nombre": "Blanca Suárez",
+    "name_id": "351908750"
+   }
+  ],
+  "nota_media": 6.7,
+  "num_votos": 503,
+  "enlace": "https://www.filmaffinity.com/es/film737021.html",
+  "fa_id": 737021,
+  "poster_url": "https://pics.filmaffinity.com/en_nombre_de_otro-650092151-msmall.jpg",
+  "data_movie_id": "737021",
+  "tmdb_id": 1623160,
+  "imdb_id": "tt38973703",
+  "tmdb_name": "En nombre de otro",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 61,
+  "titulo": "La oveja Shaun: Misión calabaza",
+  "anio": "2026",
+  "pais": "Reino Unido",
+  "pais_iso": "GB",
+  "directores": [
+   {
+    "nombre": "Steve Cox",
+    "name_id": "793468436"
+   },
+   {
+    "nombre": "Matthew Walker",
+    "name_id": "203504925"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Justin Fletcher",
+    "name_id": "652066200"
+   },
+   {
+    "nombre": "John Sparkes",
+    "name_id": "956028386"
+   }
+  ],
+  "nota_media": 6.7,
+  "num_votos": 323,
+  "enlace": "https://www.filmaffinity.com/es/film771320.html",
+  "fa_id": 771320,
+  "poster_url": "https://pics.filmaffinity.com/shaun_the_sheep_the_beast_of_mossy_bottom-976024649-msmall.jpg",
+  "data_movie_id": "771320",
+  "tmdb_id": 1477104,
+  "imdb_id": "tt36841161",
+  "tmdb_name": "La oveja Shaun: Misión calabaza",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 62,
+  "titulo": "Scrooge y los fantasmas de la Navidad",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Ti West",
+    "name_id": "254686629"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Johnny Depp",
+    "name_id": "407910215"
+   },
+   {
+    "nombre": "Rupert Grint",
+    "name_id": "777473431"
+   },
+   {
+    "nombre": "Andrea Riseborough",
+    "name_id": "121410819"
+   }
+  ],
+  "nota_media": 6.7,
+  "num_votos": 1346,
+  "enlace": "https://www.filmaffinity.com/es/film112391.html",
+  "fa_id": 112391,
+  "poster_url": "https://pics.filmaffinity.com/ebenezer-321560689-msmall.jpg",
+  "data_movie_id": "112391",
+  "tmdb_id": 1567605,
+  "imdb_id": "tt38773219",
+  "tmdb_name": "Scrooge y los fantasmas de la Navidad",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 63,
+  "titulo": "Michael",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Antoine Fuqua",
+    "name_id": "448569336"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Jaafar Jackson",
+    "name_id": "156291421"
+   },
+   {
+    "nombre": "Colman Domingo",
+    "name_id": "246254652"
+   },
+   {
+    "nombre": "Nia Long",
+    "name_id": "294536726"
+   }
+  ],
+  "nota_media": 6.7,
+  "num_votos": 13272,
+  "enlace": "https://www.filmaffinity.com/es/film547249.html",
+  "fa_id": 547249,
+  "poster_url": "https://pics.filmaffinity.com/michael-664506782-msmall.jpg",
+  "data_movie_id": "547249",
+  "tmdb_id": 936075,
+  "imdb_id": "tt11378946",
+  "tmdb_name": "Michael",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 64,
+  "titulo": "Intercambiados",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Nathan Greno",
+    "name_id": "777591946"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Michael B. Jordan",
+    "name_id": "546729394"
+   },
+   {
+    "nombre": "Juno Temple",
+    "name_id": "214363432"
+   }
+  ],
+  "nota_media": 6.7,
+  "num_votos": 1610,
+  "enlace": "https://www.filmaffinity.com/es/film469393.html",
+  "fa_id": 469393,
+  "poster_url": "https://pics.filmaffinity.com/swapped-308439499-msmall.jpg",
+  "data_movie_id": "469393",
+  "tmdb_id": 1007757,
+  "imdb_id": "tt29552248",
+  "tmdb_name": "Intercambiados",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 65,
+  "titulo": "Toy Story 5",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Andrew Stanton",
+    "name_id": "143497749"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Tom Hanks",
+    "name_id": "469295442"
+   },
+   {
+    "nombre": "Tim Allen",
+    "name_id": "831756123"
+   }
+  ],
+  "nota_media": 6.7,
+  "num_votos": 11355,
+  "enlace": "https://www.filmaffinity.com/es/film356200.html",
+  "fa_id": 356200,
+  "poster_url": "https://pics.filmaffinity.com/toy_story_5-460063087-msmall.jpg",
+  "data_movie_id": "356200",
+  "tmdb_id": 1084244,
+  "imdb_id": "tt29355505",
+  "tmdb_name": "Toy Story 5",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 66,
+  "titulo": "Wicker",
+  "anio": "2026",
+  "pais": "Reino Unido",
+  "pais_iso": "GB",
+  "directores": [
+   {
+    "nombre": "Alex Huston Fischer",
+    "name_id": "292558658"
+   },
+   {
+    "nombre": "Eleanor Wilson",
+    "name_id": "325529457"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Olivia Colman",
+    "name_id": "125843833"
+   },
+   {
+    "nombre": "Alexander Skarsgård",
+    "name_id": "202348273"
+   },
+   {
+    "nombre": "Elizabeth Debicki",
+    "name_id": "376943908"
+   }
+  ],
+  "nota_media": 6.7,
+  "num_votos": 753,
+  "enlace": "https://www.filmaffinity.com/es/film180963.html",
+  "fa_id": 180963,
+  "poster_url": "https://pics.filmaffinity.com/wicker-743002925-msmall.jpg",
+  "data_movie_id": "180963",
+  "tmdb_id": 1195803,
+  "imdb_id": "tt29611136",
+  "tmdb_name": "Wicker",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 67,
+  "titulo": "Kill Me",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Peter Warren",
+    "name_id": "145328343"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Charlie Day",
+    "name_id": "893203969"
+   },
+   {
+    "nombre": "Allison Williams",
+    "name_id": "235443820"
+   },
+   {
+    "nombre": "Giancarlo Esposito",
+    "name_id": "433820124"
+   }
+  ],
+  "nota_media": 6.6,
+  "num_votos": 151,
+  "enlace": "https://www.filmaffinity.com/es/film954666.html",
+  "fa_id": 954666,
+  "poster_url": "https://pics.filmaffinity.com/kill_me-631664011-msmall.jpg",
+  "data_movie_id": "954666",
+  "tmdb_id": 1211598,
+  "imdb_id": "tt30227670",
+  "tmdb_name": "Kill Me",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 68,
+  "titulo": "La captura",
+  "anio": "2026",
+  "pais": "México",
+  "pais_iso": "MX",
+  "directores": [
+   {
+    "nombre": "Chava Cartas",
+    "name_id": "340275452"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Alfonso Herrera",
+    "name_id": "335486251"
+   },
+   {
+    "nombre": "Noé Hernández",
+    "name_id": "408131429"
+   },
+   {
+    "nombre": "Héctor Kotsifakis",
+    "name_id": "165492626"
+   }
+  ],
+  "nota_media": 6.6,
+  "num_votos": 3159,
+  "enlace": "https://www.filmaffinity.com/es/film112959.html",
+  "fa_id": 112959,
+  "poster_url": "https://pics.filmaffinity.com/la_captura-406199504-msmall.jpg",
+  "data_movie_id": "112959",
+  "tmdb_id": 1621552,
+  "imdb_id": "tt39390497",
+  "tmdb_name": "La captura",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 69,
+  "titulo": "Hoppers",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Daniel Chong",
+    "name_id": "812393701"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Piper Curda",
+    "name_id": "427961559"
+   },
+   {
+    "nombre": "Bobby Moynihan",
+    "name_id": "311437809"
+   }
+  ],
+  "nota_media": 6.6,
+  "num_votos": 7490,
+  "enlace": "https://www.filmaffinity.com/es/film150426.html",
+  "fa_id": 150426,
+  "poster_url": "https://pics.filmaffinity.com/hoppers-343289386-msmall.jpg",
+  "data_movie_id": "150426",
+  "tmdb_id": 1327819,
+  "imdb_id": "tt26443616",
+  "tmdb_name": "Hoppers",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 70,
+  "titulo": "Ramayana: El nacimiento de una leyenda",
+  "anio": "2026",
+  "pais": "India",
+  "pais_iso": "IN",
+  "directores": [
+   {
+    "nombre": "Nitesh Tiwari",
+    "name_id": "507220968"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Ranbir Kapoor",
+    "name_id": "753791512"
+   },
+   {
+    "nombre": "Ravii Dubey",
+    "name_id": "365677111"
+   },
+   {
+    "nombre": "Sai Pallavi",
+    "name_id": "887205975"
+   }
+  ],
+  "nota_media": 6.6,
+  "num_votos": 199,
+  "enlace": "https://www.filmaffinity.com/es/film361599.html",
+  "fa_id": 361599,
+  "poster_url": "https://pics.filmaffinity.com/ramayana-718005306-msmall.jpg",
+  "data_movie_id": "361599",
+  "tmdb_id": 656908,
+  "imdb_id": "tt27988879",
+  "tmdb_name": "Ramayana: El Nacimiento de una Leyenda",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 71,
+  "titulo": "La violinista",
+  "anio": "2026",
+  "pais": "Singapur",
+  "pais_iso": "SG",
+  "directores": [
+   {
+    "nombre": "Ervin Han",
+    "name_id": "440617361"
+   },
+   {
+    "nombre": "Raúl García",
+    "name_id": "457155208"
+   }
+  ],
+  "reparto": [],
+  "nota_media": 6.6,
+  "num_votos": 164,
+  "enlace": "https://www.filmaffinity.com/es/film906872.html",
+  "fa_id": 906872,
+  "poster_url": "https://pics.filmaffinity.com/the_violinist-602690253-msmall.jpg",
+  "data_movie_id": "906872",
+  "tmdb_id": 748681,
+  "imdb_id": "tt30388264",
+  "tmdb_name": "El violinista",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 72,
+  "titulo": "Sentido y sensibilidad",
+  "anio": "2026",
+  "pais": "Reino Unido",
+  "pais_iso": "GB",
+  "directores": [
+   {
+    "nombre": "Georgia Oakley",
+    "name_id": "442231221"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Daisy Edgar-Jones",
+    "name_id": "161911629"
+   },
+   {
+    "nombre": "Esme Creed-Miles",
+    "name_id": "402677452"
+   },
+   {
+    "nombre": "George MacKay",
+    "name_id": "290732774"
+   }
+  ],
+  "nota_media": 6.6,
+  "num_votos": 1337,
+  "enlace": "https://www.filmaffinity.com/es/film892018.html",
+  "fa_id": 892018,
+  "poster_url": "https://pics.filmaffinity.com/sense_and_sensibility-803718727-msmall.jpg",
+  "data_movie_id": "892018",
+  "tmdb_id": 1503762,
+  "imdb_id": "tt13609648",
+  "tmdb_name": "Sentido y sensibilidad",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 73,
+  "titulo": "Todo el mundo quiere a Bill Evans",
+  "anio": "2026",
+  "pais": "Irlanda",
+  "pais_iso": "IE",
+  "directores": [
+   {
+    "nombre": "Grant Gee",
+    "name_id": "732346476"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Anders Danielsen Lie",
+    "name_id": "280099875"
+   },
+   {
+    "nombre": "Bill Pullman",
+    "name_id": "719755891"
+   },
+   {
+    "nombre": "Laurie Metcalf",
+    "name_id": "962188608"
+   }
+  ],
+  "nota_media": 6.6,
+  "num_votos": 117,
+  "enlace": "https://www.filmaffinity.com/es/film381682.html",
+  "fa_id": 381682,
+  "poster_url": "https://pics.filmaffinity.com/everybody_digs_bill_evans-615981345-msmall.jpg",
+  "data_movie_id": "381682",
+  "tmdb_id": 1378791,
+  "imdb_id": "tt34347792",
+  "tmdb_name": "Todo el mundo quiere a Bill Evans",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 74,
+  "titulo": "Clayface",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "James Watkins",
+    "name_id": "509760940"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Tom Rhys Harries",
+    "name_id": "102444210"
+   },
+   {
+    "nombre": "Naomi Ackie",
+    "name_id": "493672764"
+   },
+   {
+    "nombre": "David Dencik",
+    "name_id": "722005688"
+   }
+  ],
+  "nota_media": 6.6,
+  "num_votos": 3712,
+  "enlace": "https://www.filmaffinity.com/es/film514364.html",
+  "fa_id": 514364,
+  "poster_url": "https://pics.filmaffinity.com/clayface-535843038-msmall.jpg",
+  "data_movie_id": "514364",
+  "tmdb_id": 1400940,
+  "imdb_id": "tt34890576",
+  "tmdb_name": "Clayface",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 75,
+  "titulo": "Digger",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Alejandro González Iñárritu",
+    "name_id": "378897077"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Tom Cruise",
+    "name_id": "301098486"
+   },
+   {
+    "nombre": "Riz Ahmed",
+    "name_id": "177724340"
+   },
+   {
+    "nombre": "John Goodman",
+    "name_id": "692679032"
+   }
+  ],
+  "nota_media": 6.6,
+  "num_votos": 2620,
+  "enlace": "https://www.filmaffinity.com/es/film440322.html",
+  "fa_id": 440322,
+  "poster_url": "https://pics.filmaffinity.com/digger-399332058-msmall.jpg",
+  "data_movie_id": "440322",
+  "tmdb_id": 1248832,
+  "imdb_id": "tt31450459",
+  "tmdb_name": "Digger",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 76,
+  "titulo": "Pioneras. Solo querían jugar",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "Marta Díaz de Lope Díaz",
+    "name_id": "483540836"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Sofía de Iznájar",
+    "name_id": "831089992"
+   },
+   {
+    "nombre": "Daniel Ibañez",
+    "name_id": "824075991"
+   },
+   {
+    "nombre": "Aixa Villagrán",
+    "name_id": "422384645"
+   }
+  ],
+  "nota_media": 6.6,
+  "num_votos": 1655,
+  "enlace": "https://www.filmaffinity.com/es/film358387.html",
+  "fa_id": 358387,
+  "poster_url": "https://pics.filmaffinity.com/pioneras_solo_querian_jugar-628036963-msmall.jpg",
+  "data_movie_id": "358387",
+  "tmdb_id": 1444595,
+  "imdb_id": "tt36048393",
+  "tmdb_name": "Pioneras: solo querían jugar",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 77,
+  "titulo": "Coyote vs. Acme",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Dave Green",
+    "name_id": "841354396"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Will Forte",
+    "name_id": "342095501"
+   },
+   {
+    "nombre": "Lana Condor",
+    "name_id": "800810390"
+   }
+  ],
+  "nota_media": 6.6,
+  "num_votos": 3834,
+  "enlace": "https://www.filmaffinity.com/es/film523116.html",
+  "fa_id": 523116,
+  "poster_url": "https://pics.filmaffinity.com/coyote_vs_acme-111030623-msmall.jpg",
+  "data_movie_id": "523116",
+  "tmdb_id": 1204680,
+  "imdb_id": "tt1756855",
+  "tmdb_name": "Coyote vs. Acme",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 78,
+  "titulo": "Ink. El escándalo es noticia",
+  "anio": "2026",
+  "pais": "Reino Unido",
+  "pais_iso": "GB",
+  "directores": [
+   {
+    "nombre": "Danny Boyle",
+    "name_id": "977881745"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Jack O'Connell",
+    "name_id": "817487261"
+   },
+   {
+    "nombre": "Guy Pearce",
+    "name_id": "980176866"
+   },
+   {
+    "nombre": "Claire Foy",
+    "name_id": "842916595"
+   }
+  ],
+  "nota_media": 6.6,
+  "num_votos": 112,
+  "enlace": "https://www.filmaffinity.com/es/film527623.html",
+  "fa_id": 527623,
+  "poster_url": "https://pics.filmaffinity.com/ink-285808289-msmall.jpg",
+  "data_movie_id": "527623",
+  "tmdb_id": 1532610,
+  "imdb_id": "tt37967547",
+  "tmdb_name": "Ink. El escándalo es noticia",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 79,
+  "titulo": "El sueño americano",
+  "anio": "2026",
+  "pais": "Francia",
+  "pais_iso": "FR",
+  "directores": [
+   {
+    "nombre": "Anthony Marciano",
+    "name_id": "745139049"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Jean-Pascal Zadi",
+    "name_id": "308393463"
+   },
+   {
+    "nombre": "Raphaël Quenard",
+    "name_id": "293710680"
+   },
+   {
+    "nombre": "Olga Mouak",
+    "name_id": "954582585"
+   }
+  ],
+  "nota_media": 6.6,
+  "num_votos": 781,
+  "enlace": "https://www.filmaffinity.com/es/film956467.html",
+  "fa_id": 956467,
+  "poster_url": "https://pics.filmaffinity.com/le_reve_americain-753110891-msmall.jpg",
+  "data_movie_id": "956467",
+  "tmdb_id": 1365378,
+  "imdb_id": "tt36313062",
+  "tmdb_name": "El sueño americano",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 80,
+  "titulo": "Criaturas luminosas",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Olivia Newman",
+    "name_id": "612475986"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Sally Field",
+    "name_id": "650604928"
+   },
+   {
+    "nombre": "Lewis Pullman",
+    "name_id": "859444027"
+   },
+   {
+    "nombre": "Colm Meaney",
+    "name_id": "692883259"
+   }
+  ],
+  "nota_media": 6.6,
+  "num_votos": 2957,
+  "enlace": "https://www.filmaffinity.com/es/film825309.html",
+  "fa_id": 825309,
+  "poster_url": "https://pics.filmaffinity.com/remarkably_bright_creatures-999610979-msmall.jpg",
+  "data_movie_id": "825309",
+  "tmdb_id": 1330021,
+  "imdb_id": "tt33100314",
+  "tmdb_name": "Criaturas luminosas",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 81,
+  "titulo": "Dos días",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "Gonzaga Manso",
+    "name_id": "648032549"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Saturnino García",
+    "name_id": "258342603"
+   },
+   {
+    "nombre": "Jesús Outes",
+    "name_id": "897461373"
+   },
+   {
+    "nombre": "Aurora Maestre",
+    "name_id": "416352344"
+   }
+  ],
+  "nota_media": 6.6,
+  "num_votos": 488,
+  "enlace": "https://www.filmaffinity.com/es/film502671.html",
+  "fa_id": 502671,
+  "poster_url": "https://pics.filmaffinity.com/dos_dias-765645589-msmall.jpg",
+  "data_movie_id": "502671",
+  "tmdb_id": 1650814,
+  "imdb_id": "tt39008764",
+  "tmdb_name": "Dos días",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 82,
+  "titulo": "El drama",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Kristoffer Borgli",
+    "name_id": "135566998"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Zendaya",
+    "name_id": "400982003"
+   },
+   {
+    "nombre": "Robert Pattinson",
+    "name_id": "419252781"
+   },
+   {
+    "nombre": "Alana Haim",
+    "name_id": "459584670"
+   }
+  ],
+  "nota_media": 6.6,
+  "num_votos": 14178,
+  "enlace": "https://www.filmaffinity.com/es/film879542.html",
+  "fa_id": 879542,
+  "poster_url": "https://pics.filmaffinity.com/the_drama-702125741-msmall.jpg",
+  "data_movie_id": "879542",
+  "tmdb_id": 1325734,
+  "imdb_id": "tt33071426",
+  "tmdb_name": "El drama",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 83,
+  "titulo": "Iván & Hadoum",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "Ian de la Rosa",
+    "name_id": "600955019"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Silver Chicón",
+    "name_id": "617245521"
+   },
+   {
+    "nombre": "Herminia Loh",
+    "name_id": "661039989"
+   },
+   {
+    "nombre": "Úrsula Díaz Manzano",
+    "name_id": "895252852"
+   }
+  ],
+  "nota_media": 6.5,
+  "num_votos": 941,
+  "enlace": "https://www.filmaffinity.com/es/film496314.html",
+  "fa_id": 496314,
+  "poster_url": "https://pics.filmaffinity.com/ivan_hadoum-477629684-msmall.jpg",
+  "data_movie_id": "496314",
+  "tmdb_id": 1514847,
+  "imdb_id": "tt27219371",
+  "tmdb_name": "Iván & Hadoum",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 84,
+  "titulo": "Drag",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Ricky Ullman",
+    "name_id": "811680204"
+   },
+   {
+    "nombre": "Greg Yagolnitzer",
+    "name_id": "938638761"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Lizzy Caplan",
+    "name_id": "610841953"
+   },
+   {
+    "nombre": "Lucy DeVito",
+    "name_id": "293588847"
+   },
+   {
+    "nombre": "Christine Ko",
+    "name_id": "857657806"
+   },
+   {
+    "nombre": "John Stamos",
+    "name_id": "647677652"
+   }
+  ],
+  "nota_media": 6.5,
+  "num_votos": 173,
+  "enlace": "https://www.filmaffinity.com/es/film698663.html",
+  "fa_id": 698663,
+  "poster_url": "https://pics.filmaffinity.com/drag-615380526-msmall.jpg",
+  "data_movie_id": "698663",
+  "tmdb_id": 1451238,
+  "imdb_id": "tt35893068",
+  "tmdb_name": "Drag",
+  "tmdb_year": "2027",
+  "tmdb_estado": "aproximado"
+ },
+ {
+  "posicion": 85,
+  "titulo": "Las ovejas detectives",
+  "anio": "2026",
+  "pais": "Reino Unido",
+  "pais_iso": "GB",
+  "directores": [
+   {
+    "nombre": "Kyle Balda",
+    "name_id": "674923828"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Hugh Jackman",
+    "name_id": "641521921"
+   },
+   {
+    "nombre": "Emma Thompson",
+    "name_id": "332884666"
+   },
+   {
+    "nombre": "Nicholas Braun",
+    "name_id": "717729684"
+   }
+  ],
+  "nota_media": 6.4,
+  "num_votos": 8733,
+  "enlace": "https://www.filmaffinity.com/es/film251675.html",
+  "fa_id": 251675,
+  "poster_url": "https://pics.filmaffinity.com/the_sheep_detectives-323379910-msmall.jpg",
+  "data_movie_id": "251675",
+  "tmdb_id": 1301421,
+  "imdb_id": "tt32565993",
+  "tmdb_name": "Las ovejas detectives",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 86,
+  "titulo": "Tell Everyone",
+  "anio": "2026",
+  "pais": "Finlandia",
+  "pais_iso": "FI",
+  "directores": [
+   {
+    "nombre": "Alli Haapasalo",
+    "name_id": "441197563"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Marketta Tikkanen",
+    "name_id": "884178000"
+   },
+   {
+    "nombre": "Krista Kosonen",
+    "name_id": "207741012"
+   },
+   {
+    "nombre": "Aamu Milonoff",
+    "name_id": "241723329"
+   }
+  ],
+  "nota_media": 6.4,
+  "num_votos": 118,
+  "enlace": "https://www.filmaffinity.com/es/film128910.html",
+  "fa_id": 128910,
+  "poster_url": "https://pics.filmaffinity.com/kerro_kaikille-150626287-msmall.jpg",
+  "data_movie_id": "128910",
+  "tmdb_id": 1304530,
+  "imdb_id": "tt37355471",
+  "tmdb_name": "Tell everyone",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 87,
+  "titulo": "Las ciegas hormigas",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "Igor Legarreta",
+    "name_id": "699487412"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Urko Olazabal",
+    "name_id": "810956730"
+   },
+   {
+    "nombre": "Itziar Ituño",
+    "name_id": "775295812"
+   },
+   {
+    "nombre": "Josean Bengoetxea",
+    "name_id": "472114536"
+   }
+  ],
+  "nota_media": 6.4,
+  "num_votos": 188,
+  "enlace": "https://www.filmaffinity.com/es/film369667.html",
+  "fa_id": 369667,
+  "poster_url": "https://pics.filmaffinity.com/inurri_itsuak-598230121-msmall.jpg",
+  "data_movie_id": "369667",
+  "tmdb_id": 1454616,
+  "imdb_id": "tt36351791",
+  "tmdb_name": "Las ciegas hormigas",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 88,
+  "titulo": "Buscando a Emily",
+  "anio": "2026",
+  "pais": "Reino Unido",
+  "pais_iso": "GB",
+  "directores": [
+   {
+    "nombre": "Alicia MacDonald",
+    "name_id": "373013800"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Angourie Rice",
+    "name_id": "339283529"
+   },
+   {
+    "nombre": "Spike Fearn",
+    "name_id": "798971615"
+   },
+   {
+    "nombre": "Minnie Driver",
+    "name_id": "526332255"
+   }
+  ],
+  "nota_media": 6.4,
+  "num_votos": 228,
+  "enlace": "https://www.filmaffinity.com/es/film112971.html",
+  "fa_id": 112971,
+  "poster_url": "https://pics.filmaffinity.com/finding_emily-440844305-msmall.jpg",
+  "data_movie_id": "112971",
+  "tmdb_id": null,
+  "imdb_id": "",
+  "tmdb_estado": "sin_resultado"
+ },
+ {
+  "posicion": 89,
+  "titulo": "Everytime",
+  "anio": "2026",
+  "pais": "Alemania",
+  "pais_iso": "DE",
+  "directores": [
+   {
+    "nombre": "Sandra Wollner",
+    "name_id": "556421337"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Birgit Minichmayr",
+    "name_id": "406110722"
+   },
+   {
+    "nombre": "Lotte Shirin Keiling",
+    "name_id": "722642806"
+   },
+   {
+    "nombre": "Tristan López",
+    "name_id": "778305513"
+   }
+  ],
+  "nota_media": 6.4,
+  "num_votos": 124,
+  "enlace": "https://www.filmaffinity.com/es/film450135.html",
+  "fa_id": 450135,
+  "poster_url": "https://pics.filmaffinity.com/everytime-567832974-msmall.jpg",
+  "data_movie_id": "450135",
+  "tmdb_id": 1655419,
+  "imdb_id": "tt41592057",
+  "tmdb_name": "Everytime",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 90,
+  "titulo": "Los juegos del hambre: Amanecer en la cosecha",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Francis Lawrence",
+    "name_id": "992594246"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Joseph Zada",
+    "name_id": "300624011"
+   },
+   {
+    "nombre": "Mckenna Grace",
+    "name_id": "222508136"
+   },
+   {
+    "nombre": "Ralph Fiennes",
+    "name_id": "157702971"
+   }
+  ],
+  "nota_media": 6.4,
+  "num_votos": 2712,
+  "enlace": "https://www.filmaffinity.com/es/film161937.html",
+  "fa_id": 161937,
+  "poster_url": "https://pics.filmaffinity.com/the_hunger_games_sunrise_on_the_reaping-494580326-msmall.jpg",
+  "data_movie_id": "161937",
+  "tmdb_id": 1300968,
+  "imdb_id": "tt32558705",
+  "tmdb_name": "Los juegos del hambre: Amanecer en la cosecha",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 91,
+  "titulo": "El deshielo",
+  "anio": "2026",
+  "pais": "Chile",
+  "pais_iso": "CL",
+  "directores": [
+   {
+    "nombre": "Manuela Martelli",
+    "name_id": "985515859"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Maya O'Rourke",
+    "name_id": "691981089"
+   },
+   {
+    "nombre": "Maia Rae Domagala",
+    "name_id": "242267052"
+   },
+   {
+    "nombre": "Saskia Rosendahl",
+    "name_id": "393125505"
+   }
+  ],
+  "nota_media": 6.4,
+  "num_votos": 211,
+  "enlace": "https://www.filmaffinity.com/es/film797481.html",
+  "fa_id": 797481,
+  "poster_url": "https://pics.filmaffinity.com/el_deshielo-366758988-msmall.jpg",
+  "data_movie_id": "797481",
+  "tmdb_id": 1210268,
+  "imdb_id": "tt39571626",
+  "tmdb_name": "El deshielo",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 92,
+  "titulo": "Balandrau, viento salvaje",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "Fernando Trullols",
+    "name_id": "240514449"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Álvaro Cervantes",
+    "name_id": "413416766"
+   },
+   {
+    "nombre": "Bruna Cusí",
+    "name_id": "607155113"
+   },
+   {
+    "nombre": "Marc Martínez",
+    "name_id": "136699192"
+   }
+  ],
+  "nota_media": 6.4,
+  "num_votos": 3351,
+  "enlace": "https://www.filmaffinity.com/es/film134886.html",
+  "fa_id": 134886,
+  "poster_url": "https://pics.filmaffinity.com/balandrau_vent_salvatge-616105518-msmall.jpg",
+  "data_movie_id": "134886",
+  "tmdb_id": 1442211,
+  "imdb_id": "tt35933404",
+  "tmdb_name": "Balandrau, viento salvaje",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 93,
+  "titulo": "El precio de la red",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Aaron Sorkin",
+    "name_id": "184364395"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Mikey Madison",
+    "name_id": "570064165"
+   },
+   {
+    "nombre": "Jeremy Allen White",
+    "name_id": "524080290"
+   },
+   {
+    "nombre": "Jeremy Strong",
+    "name_id": "941667564"
+   }
+  ],
+  "nota_media": 6.4,
+  "num_votos": 2685,
+  "enlace": "https://www.filmaffinity.com/es/film279550.html",
+  "fa_id": 279550,
+  "poster_url": "https://pics.filmaffinity.com/the_social_reckoning-728059636-msmall.jpg",
+  "data_movie_id": "279550",
+  "tmdb_id": 1281331,
+  "imdb_id": "tt37510326",
+  "tmdb_name": "El precio de la red",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 94,
+  "titulo": "Las espadas de los guardianes",
+  "anio": "2026",
+  "pais": "China",
+  "pais_iso": "CN",
+  "directores": [
+   {
+    "nombre": "Yuen Woo-Ping",
+    "name_id": "778599887"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Wu Jing",
+    "name_id": "717393839"
+   },
+   {
+    "nombre": "Nicholas Tse",
+    "name_id": "996961484"
+   },
+   {
+    "nombre": "Jet Li",
+    "name_id": "419140873"
+   }
+  ],
+  "nota_media": 6.3,
+  "num_votos": 236,
+  "enlace": "https://www.filmaffinity.com/es/film677532.html",
+  "fa_id": 677532,
+  "poster_url": "https://pics.filmaffinity.com/biao_ren_blades_of_the_guardians_wind_rises_in_the_desert-226608172-msmall.jpg",
+  "data_movie_id": "677532",
+  "tmdb_id": 1305781,
+  "imdb_id": "tt32649961",
+  "tmdb_name": "Blades of the Guardians: Wind Rises in the Desert",
+  "tmdb_year": "2026",
+  "tmdb_estado": "aproximado"
+ },
+ {
+  "posicion": 95,
+  "titulo": "The Man I Love",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Ira Sachs",
+    "name_id": "524884061"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Rami Malek",
+    "name_id": "977206793"
+   },
+   {
+    "nombre": "Tom Sturridge",
+    "name_id": "725460588"
+   },
+   {
+    "nombre": "Rebecca Hall",
+    "name_id": "997524190"
+   }
+  ],
+  "nota_media": 6.3,
+  "num_votos": 168,
+  "enlace": "https://www.filmaffinity.com/es/film512979.html",
+  "fa_id": 512979,
+  "poster_url": "https://pics.filmaffinity.com/the_man_i_love-586914514-msmall.jpg",
+  "data_movie_id": "512979",
+  "tmdb_id": 1458914,
+  "imdb_id": "tt37522972",
+  "tmdb_name": "The Man I Love",
+  "tmdb_year": "2027",
+  "tmdb_estado": "aproximado"
+ },
+ {
+  "posicion": 96,
+  "titulo": "Una carta a mi juventud",
+  "anio": "2026",
+  "pais": "Indonesia",
+  "pais_iso": "ID",
+  "directores": [
+   {
+    "nombre": "Sim F.",
+    "name_id": "341415194"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Theo Camillo Taslim",
+    "name_id": "275102881"
+   },
+   {
+    "nombre": "Fendy Chow",
+    "name_id": "453421800"
+   },
+   {
+    "nombre": "Agus Wibowo",
+    "name_id": "905009152"
+   }
+  ],
+  "nota_media": 6.3,
+  "num_votos": 170,
+  "enlace": "https://www.filmaffinity.com/es/film348736.html",
+  "fa_id": 348736,
+  "poster_url": "https://pics.filmaffinity.com/surat_untuk_masa_mudaku_a_letter_to_my_youth-707766443-msmall.jpg",
+  "data_movie_id": "348736",
+  "tmdb_id": 1602705,
+  "imdb_id": "tt39240255",
+  "tmdb_name": "Una carta a mi juventud",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 97,
+  "titulo": "Truly Naked",
+  "anio": "2026",
+  "pais": "Países Bajos (Holanda)",
+  "pais_iso": "NL",
+  "directores": [
+   {
+    "nombre": "Muriel d'Ansembourg",
+    "name_id": "747752322"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Caolán O'Gorman",
+    "name_id": "920893109"
+   },
+   {
+    "nombre": "Andrew Howard",
+    "name_id": "870755868"
+   },
+   {
+    "nombre": "Safiya Benaddi",
+    "name_id": "125401039"
+   }
+  ],
+  "nota_media": 6.3,
+  "num_votos": 553,
+  "enlace": "https://www.filmaffinity.com/es/film703437.html",
+  "fa_id": 703437,
+  "poster_url": "https://pics.filmaffinity.com/truly_naked-906884098-msmall.jpg",
+  "data_movie_id": "703437",
+  "tmdb_id": 1281195,
+  "imdb_id": "tt8760666",
+  "tmdb_name": "Truly naked",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 98,
+  "titulo": "Sacamantecas",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "David P. Sañudo",
+    "name_id": "273796155"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Antonio de la Torre",
+    "name_id": "476583205"
+   },
+   {
+    "nombre": "Patricia López Arnaiz",
+    "name_id": "322690752"
+   },
+   {
+    "nombre": "Josean Bengoetxea",
+    "name_id": "472114536"
+   }
+  ],
+  "nota_media": 6.3,
+  "num_votos": 1128,
+  "enlace": "https://www.filmaffinity.com/es/film676227.html",
+  "fa_id": 676227,
+  "poster_url": "https://pics.filmaffinity.com/sacamantecas-687718772-msmall.jpg",
+  "data_movie_id": "676227",
+  "tmdb_id": 1371661,
+  "imdb_id": "tt33296229",
+  "tmdb_name": "Sacamantecas",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 99,
+  "titulo": "Hechizo: Bienvenidos a Hexe",
+  "anio": "2026",
+  "pais": "Estados Unidos",
+  "pais_iso": "US",
+  "directores": [
+   {
+    "nombre": "Fawn Veerasunthorn",
+    "name_id": "175274323"
+   },
+   {
+    "nombre": "Jason Hand",
+    "name_id": "351128137"
+   },
+   {
+    "nombre": "Josie Trinidad",
+    "name_id": "430435713"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Hailee Steinfeld",
+    "name_id": "841540838"
+   },
+   {
+    "nombre": "Rashida Jones",
+    "name_id": "210176903"
+   }
+  ],
+  "nota_media": 6.3,
+  "num_votos": 613,
+  "enlace": "https://www.filmaffinity.com/es/film992434.html",
+  "fa_id": 992434,
+  "poster_url": "https://pics.filmaffinity.com/hexed-407995099-msmall.jpg",
+  "data_movie_id": "992434",
+  "tmdb_id": 1538497,
+  "imdb_id": "tt38077943",
+  "tmdb_name": "Hechizo: Bienvenidos a Hexe",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ },
+ {
+  "posicion": 100,
+  "titulo": "Mi querida señorita",
+  "anio": "2026",
+  "pais": "España",
+  "pais_iso": "ES",
+  "directores": [
+   {
+    "nombre": "Fernando González Molina",
+    "name_id": "328778437"
+   }
+  ],
+  "reparto": [
+   {
+    "nombre": "Elisabeth Martínez",
+    "name_id": "378555369"
+   },
+   {
+    "nombre": "Anna Castillo",
+    "name_id": "882341575"
+   },
+   {
+    "nombre": "Paco León",
+    "name_id": "603446085"
+   }
+  ],
+  "nota_media": 6.3,
+  "num_votos": 2316,
+  "enlace": "https://www.filmaffinity.com/es/film478153.html",
+  "fa_id": 478153,
+  "poster_url": "https://pics.filmaffinity.com/mi_querida_senorita-342053836-msmall.jpg",
+  "data_movie_id": "478153",
+  "tmdb_id": 1239198,
+  "imdb_id": "tt31116965",
+  "tmdb_name": "Mi querida señorita",
+  "tmdb_year": "2026",
+  "tmdb_estado": "exacto"
+ }
+]
