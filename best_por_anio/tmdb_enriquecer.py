@@ -23,8 +23,8 @@ Guarda progreso tras cada película: interrumpible y reanudable. Las sin
 resultado se listan en tmdb_revisar.csv.
 
 Uso:
-    .venv/bin/python -u tmdb_enriquecer.py            # solo las que faltan
-    .venv/bin/python -u tmdb_enriquecer.py --repasar  # repite todas
+    .venv/bin/python -u best_por_anio/tmdb_enriquecer.py            # solo las que faltan
+    .venv/bin/python -u best_por_anio/tmdb_enriquecer.py --repasar  # repite todas
 """
 import argparse
 import csv

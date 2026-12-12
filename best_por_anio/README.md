@@ -37,8 +37,7 @@ ajustar `clasificar_seccion()` para incluirlas).
 la actualización de cada año:
 
 ```bash
-cd best_por_anio
-.venv/bin/python pipeline.py
+.venv/bin/python -u best_por_anio/pipeline.py    # desde la raíz del repo
 ```
 
 Ejecuta las tres fases en orden, se detiene ante el primer error y propaga su
@@ -46,10 +45,10 @@ código de salida. Para depurar, las fases también se pueden ejecutar por
 separado:
 
 ```bash
-.venv/bin/python -u extraer_best.py            # descarga (6 s/página) + parseo + agregado
-.venv/bin/python -u extraer_best.py --solo-parseo   # reparsea sin descargar
-.venv/bin/python -u tmdb_enriquecer.py         # 1 búsqueda por fa_id único, ~1 req/s
-.venv/bin/python -u tmdb_imdb.py               # imdb_id vía /movie/{id}/external_ids
+.venv/bin/python -u best_por_anio/extraer_best.py            # descarga (6 s/página) + parseo + agregado
+.venv/bin/python -u best_por_anio/extraer_best.py --solo-parseo   # reparsea sin descargar
+.venv/bin/python -u best_por_anio/tmdb_enriquecer.py         # 1 búsqueda por fa_id único, ~1 req/s
+.venv/bin/python -u best_por_anio/tmdb_imdb.py               # imdb_id vía /movie/{id}/external_ids
 ```
 
 - **Años**: `range(2010, año actual)` — nunca se toca la página del año en
@@ -61,7 +60,7 @@ rango fijo en el código.
 película en **cada una de las tres categorías**; las incompletas (andamios de
 páginas nuevas) **no se cachean** y se reintentan solas en cuanto FilmAffinity
 las termine.
-- `.env` es un **enlace simbólico** a `top1000/.env` (mismo `TMDB_READ_TOKEN`).
+- `.env` es el **único de la raíz del repo** (mismo `TMDB_READ_TOKEN`).
 - `paginas/best_YYYY.html`: HTML brutos cacheados (gitignorados; re-descargables).
   Una página ya descargada y válida no se vuelve a pedir: reanudar es gratis.
 - **Ejecutar siempre es seguro**: el parseo conserva la asignación TMDb previa

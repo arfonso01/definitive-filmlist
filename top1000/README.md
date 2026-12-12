@@ -14,7 +14,7 @@ El informe de la fase de exploración está en [`informe.md`](informe.md).
 
 | Fichero | Qué es |
 |---|---|
-| `pipeline.py` | **El mandamiento único**: `.venv/bin/python pipeline.py` ejecuta las tres fases en orden, desatendido. Punto de entrada para cualquier actualización. |
+| `pipeline.py` | **El mandamiento único**: `.venv/bin/python top1000/pipeline.py` (desde la raíz del repo) ejecuta las tres fases en orden, desatendido. Punto de entrada para cualquier actualización. |
 | `extraer.py` | Parser del HTML de la lista (HTML local → `muestra.json`/`muestra.csv`). **Validado, no se modifica.** |
 | `comunes.py` | Escritor compartido `escribir_salida()`: los tres scripts de pipeline escriben SIEMPRE el mismo JSON y el mismo CSV de 17 columnas. |
 | `descargar_todo.py` | Descarga las 1000 películas de FA (1 GET + 33 POST) y **funde por `fa_id`** con `ranking_completo.json/csv`, conservando el enriquecimiento TMDb |
@@ -25,8 +25,7 @@ El informe de la fase de exploración está en [`informe.md`](informe.md).
 | `ranking_completo.csv` | Misma información en CSV (1001 líneas con cabecera). |
 | `tmdb_revisar.csv` | Películas que TMDb no emparejó. **Se regenera siempre desde el dataset final** en cada pasada de `tmdb_enriquecer.py`: solo las `sin_resultado` actuales, conservando los candidatos previos por `fa_id`. Nunca arrastra filas de películas ya resueltas. |
 | `informe.md` | Informe de la fase de exploración: robots.txt, selectores, paginación, rarezas. |
-| `.env` | `TMDB_READ_TOKEN=eyJ…` (**no versionar**; hay `.env.example`). |
-| `.venv` | Entorno virtual: `httpx`, `beautifulsoup4`, `lxml`, `python-dotenv`. |
+| `../.env` | **El `.env` único vive en la raíz del repo**: `TMDB_READ_TOKEN=eyJ…` (**no versionar**; está en el `.gitignore`; la plantilla `.env.example` también está en la raíz). |
 | `ranking.html`, `respuesta_post.html`, `peticiones.json`, `muestra.*` | Restos de la fase de prueba/exploración. |
 | `rankings.js` | JS de FA copiado durante la exploración (muestra cómo funciona el "show more"). |
 
@@ -38,7 +37,7 @@ Para actualizar el dataset — hoy, el mes que viene, cuando sea — **siempre e
 comando**:
 
 ```bash
-cd top1000 && .venv/bin/python pipeline.py
+.venv/bin/python top1000/pipeline.py    # desde la raíz del repo
 ```
 
 Ejecuta las tres fases en orden (`descargar_todo.py --forzar` →
@@ -61,15 +60,15 @@ las asignaciones TMDb ya obtenidas (fusión por `fa_id`).
 
 ## Pipeline reejecutable: cómo se ejecuta (en cualquier orden y cuantas veces quieras)
 
-Los tres scripts que `pipeline.py` encadena se lanzan con `.venv/bin/python`
-desde este directorio. Cada uno es **reejecutable sin perder trabajo**: los dos de
+Los tres scripts que `pipeline.py` encadena se lanzan con el venv único de la
+raíz del repo (y sus rutas van prefijadas con `top1000/`). Cada uno es **reejecutable sin perder trabajo**: los dos de
 TMDb solo tocan las películas que les faltan, y el de FilmAffinity funde por `fa_id`
 conservando los IDs ya obtenidos.
 
 ```
-.venv/bin/python descargar_todo.py     # refresca FA, conserva IDs TMDb/IMDb (~4 min, 34 peticiones)
-.venv/bin/python tmdb_enriquecer.py    # solo busca en TMDb las nuevas/sin id
-.venv/bin/python tmdb_imdb.py          # solo rellena imdb_id donde falta
+.venv/bin/python top1000/descargar_todo.py     # refresca FA, conserva IDs TMDb/IMDb (~4 min, 34 peticiones)
+.venv/bin/python top1000/tmdb_enriquecer.py    # solo busca en TMDb las nuevas/sin id
+.venv/bin/python top1000/tmdb_imdb.py          # solo rellena imdb_id donde falta
 ```
 
 Cualquiera puede lanzarse en cualquier momento; si no hay nada que hacer, termina
@@ -103,7 +102,7 @@ al instante sin peticiones.
 ### 2. `tmdb_enriquecer.py` — búsqueda en TMDb (solo las que faltan)
 
 - Credencial: `TMDB_READ_TOKEN` (read access token JWT, cabecera
-  `Authorization: Bearer …`), se lee de `top1000/.env` o del `.env` de la raíz
+  `Authorization: Bearer …`), se lee del `.env` de la raíz del repo
   (ver `.env.example`).
 - Por cada película **sin `tmdb_id` y sin `tmdb_estado: sin_resultado`**: 1
   `GET /search/movie` con `query` = título
@@ -216,7 +215,7 @@ Para revalidar tras cualquier cambio:
 ```bash
 .venv/bin/python - <<'EOF'
 import json, re
-d = json.load(open('ranking_completo.json'))
+d = json.load(open('top1000/ranking_completo.json'))
 assert len(d) == 1000
 assert [p["posicion"] for p in d] == list(range(1, 1001))
 assert len({p["fa_id"] for p in d}) == 1000

@@ -28,8 +28,8 @@ Fases:
    best_trabajo.json + listas_<categoría>.json/csv (vía comunes.py).
 
 Uso:
-    .venv/bin/python -u extraer_best.py                 # descarga + parseo
-    .venv/bin/python -u extraer_best.py --solo-parseo   # sin descargar
+    .venv/bin/python -u best_por_anio/extraer_best.py                 # descarga + parseo
+    .venv/bin/python -u best_por_anio/extraer_best.py --solo-parseo   # sin descargar
 """
 import json
 import re

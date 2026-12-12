@@ -29,9 +29,9 @@ Comportamiento (idéntico al de top1000, fuente VIVA):
 - Si detecta Cloudflare, PARA (código 2) sin perder lo guardado.
 
 Uso:
-    .venv/bin/python descargar_todo.py             # top 100 completo
-    .venv/bin/python descargar_todo.py --forzar    # recarga sin confirmación
-    .venv/bin/python descargar_todo.py --desde 30  # parcial (manual)
+    .venv/bin/python top100_current/descargar_todo.py             # top 100 completo
+    .venv/bin/python top100_current/descargar_todo.py --forzar    # recarga sin confirmación
+    .venv/bin/python top100_current/descargar_todo.py --desde 30  # parcial (manual)
 """
 import argparse
 import json

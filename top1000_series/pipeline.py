@@ -1,9 +1,9 @@
 """
 Pipeline completo: descargar -> enriquecer TMDb -> tvdb_id, en un solo paso.
 
-    cd top1000_series && .venv/bin/python pipeline.py
+    .venv/bin/python top1000_series/pipeline.py     # desde la raíz del repo
 
-Ejecuta los tres pasos en orden, con el venv del dataset:
+Ejecuta los tres pasos en orden, con el venv único de la raíz:
 
   1. descargar_todo.py --forzar    recarga completa del ranking (GET + 33 POST
                                    de 30 en 30, con pausa de cortesía; ~4 min).

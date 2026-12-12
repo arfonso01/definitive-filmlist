@@ -33,8 +33,8 @@ top1000_series/.env o del .env de la raíz del proyecto:
     TMDB_READ_TOKEN=eyJ...(jwt)
 
 Uso:
-    .venv/bin/python tmdb_enriquecer.py            # enriquece las que faltan (reanudable)
-    .venv/bin/python tmdb_enriquecer.py --repasar  # repite TODAS aunque ya tengan ID
+    .venv/bin/python top1000_series/tmdb_enriquecer.py            # enriquece las que faltan (reanudable)
+    .venv/bin/python top1000_series/tmdb_enriquecer.py --repasar  # repite TODAS aunque ya tengan ID
 """
 import argparse
 import csv

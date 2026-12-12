@@ -5,10 +5,10 @@ Script aparte: NO modifica extraer.py, que importa para reutilizar el
 parseador ya validado. Omite nota media y num_votos.
 
 Uso:
-    .venv/bin/python descargar_todo.py                 # ranking completo (34 peticiones)
-    .venv/bin/python descargar_todo.py --desde 120    # parcial, desde la posición 121
-    .venv/bin/python descargar_todo.py --hasta 200    # solo hasta la posición 200
-    .venv/bin/python descargar_todo.py --forzar       # recarga completa sin pregunta
+    .venv/bin/python top1000/descargar_todo.py                 # ranking completo (34 peticiones)
+    .venv/bin/python top1000/descargar_todo.py --desde 120    # parcial, desde la posición 121
+    .venv/bin/python top1000/descargar_todo.py --hasta 200    # solo hasta la posición 200
+    .venv/bin/python top1000/descargar_todo.py --forzar       # recarga completa sin pregunta
 
 Comportamiento:
 - 1 GET inicial (para establecer cookies) + POSTs a ranking.php de 30 en 30,

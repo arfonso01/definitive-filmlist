@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Pipeline de actualización del top 100 del período (topgen, solo cine).
 
-    .venv/bin/python pipeline.py
+    .venv/bin/python top100_current/pipeline.py     # desde la raíz del repo
 
-Ejecuta las tres fases en orden, con el intérprete de este venv:
+Ejecuta las tres fases en orden, con el venv único de la raíz:
 
   1. descargar_todo.py --forzar  Recarga COMPLETA del top (GET + 3 POST de
      30 en 30, 6 s de pausa; se descargan 120 y se recorta a 100). La fusión

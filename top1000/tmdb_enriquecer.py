@@ -10,8 +10,8 @@ top1000/.env o del .env de la raíz del proyecto:
  requiere tener cuenta y aceptar las condiciones de uso de la API)
 
 Uso:
-    .venv/bin/python tmdb_enriquecer.py            # enriquece las que faltan (reanudable)
-    .venv/bin/python tmdb_enriquecer.py --repasar  # repite TODAS aunque ya tengan ID
+    .venv/bin/python top1000/tmdb_enriquecer.py            # enriquece las que faltan (reanudable)
+    .venv/bin/python top1000/tmdb_enriquecer.py --repasar  # repite TODAS aunque ya tengan ID
 
 Comportamiento:
 - 1 búsqueda GET /search/movie por película (título en español + año), ~1 req/s.

@@ -14,10 +14,10 @@ filas (las descartadas se excluyen: es el dataset público); 908 con `tmdb_id`,
 ## Pipeline: el mandamiento único
 
 ```bash
-cd top1000_series && .venv/bin/python pipeline.py
+.venv/bin/python top1000_series/pipeline.py    # desde la raíz del repo
 ```
 
-Ejecuta en orden, con el venv del dataset:
+Ejecuta las tres fases en orden, con el venv único de la raíz del repo:
 
 1. `descargar_todo.py --forzar` — recarga completa del ranking (GET + 33 POST
    de 30 en 30, 6 s de pausa; ~4 min). La fusión por `fa_id` es no destructiva:
@@ -70,7 +70,7 @@ Caso único conocido: pos 428 *ZeroZeroZero* → tmdb 103377 (*Zoids Wild Zero*,
 muy aislado (1 en 908); el rescate por título exacto (±2) solo se activa sin
 filtro de año.
 
-- `.env` es un **enlace simbólico** a `top1000/.env` (mismo `TMDB_READ_TOKEN`).
+- `.env` es el **único de la raíz del repo** (mismo `TMDB_READ_TOKEN`).
 - Salidas: `ranking_series.json` y `ranking_series.csv` (17 columnas;
   `tvdb_id` en vez de `imdb_id`), escritas siempre por `comunes.escribir_salida`.
 

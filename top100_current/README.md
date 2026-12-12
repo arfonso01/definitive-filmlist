@@ -21,10 +21,10 @@ posiciones 1–100 consecutivas, todas de **2026**, `fa_id` únicos. **99 con
 ## Pipeline: el mandamiento único
 
 ```bash
-cd top100_current && .venv/bin/python pipeline.py
+.venv/bin/python top100_current/pipeline.py    # desde la raíz del repo
 ```
 
-Ejecuta en orden, con el venv del dataset:
+Ejecuta las fases en orden, con el venv único de la raíz del repo:
 
 1. `descargar_todo.py --forzar` — recarga completa del top (1 GET + 3 POST de 30
    en 30, 6 s de pausa; se descargan 120 y se recorta a 100). La fusión por `fa_id`
@@ -111,7 +111,7 @@ Para revalidar tras cualquier cambio:
 ```bash
 .venv/bin/python - <<'EOF'
 import json, re
-d = json.load(open('ranking_completo.json'))
+d = json.load(open('top100_current/ranking_completo.json'))
 assert len(d) == 100, len(d)
 assert [p["posicion"] for p in d] == list(range(1, 101))
 assert len({p["fa_id"] for p in d}) == 100
@@ -132,9 +132,9 @@ EOF
 - **TMDb**: 1 req/s en ambos scripts; backoff exponencial ante 429. El token es
   de **lectura** (JWT) — no es una API key — y nunca se escribe en el chat ni en
   el repositorio.
-- `.env` es un **enlace simbólico** a `top1000/.env` (mismo `TMDB_READ_TOKEN`);
-  está en el `.gitignore`, así que en un clon nuevo hay que recrearlo
-  (`ln -s ../top1000/.env .env` o un `.env` propio con `TMDB_READ_TOKEN=eyJ…`).
+- `.env` es el **único de la raíz del repo** (mismo `TMDB_READ_TOKEN`);
+  está en el `.gitignore`, así que en un clon nuevo hay que recrearlo en la raíz
+  con `TMDB_READ_TOKEN=eyJ…`.
 
 ## Limitaciones conocidas
 

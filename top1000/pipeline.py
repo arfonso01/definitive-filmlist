@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Pipeline de actualización del top 1000: el único mandamiento.
 
-    .venv/bin/python pipeline.py
+    .venv/bin/python top1000/pipeline.py     # desde la raíz del repo
 
-Ejecuta las tres fases en orden, con el intérprete de este venv:
+Ejecuta las tres fases en orden, con el venv único de la raíz:
 
   1. descargar_todo.py --forzar  Recarga COMPLETA del ranking (GET + 33 POST de
      30 en 30, 6 s de pausa). La fusión por fa_id es no destructiva: el

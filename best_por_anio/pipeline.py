@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Punto de entrada único de best_por_anio: ejecuta las tres fases en orden.
 
-    .venv/bin/python -u pipeline.py
+    .venv/bin/python -u best_por_anio/pipeline.py     # desde la raíz del repo
 
 Fases:
 1) extraer_best.py     descarga las páginas nuevas y reconstruye las listas

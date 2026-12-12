@@ -5,7 +5,7 @@ para las filas que lo tienen en tmdb_id pero no en imdb_id.
 Una petición por tmdb_id único (las películas repetidas entre listas heredan
 el resultado). Reanudable: salta las que ya tienen imdb_id. Guarda tras cada 25.
 
-Uso: .venv/bin/python -u tmdb_imdb.py
+Uso: .venv/bin/python -u best_por_anio/tmdb_imdb.py
 """
 import argparse
 import json

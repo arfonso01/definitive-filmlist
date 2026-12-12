@@ -6,10 +6,10 @@ cookies + POSTs de 30 en 30 con rankingId=ranking_fa_series), pero sobre el
 ranking de series y con tvdb_id en vez de imdb_id.
 
 Uso:
-    .venv/bin/python descargar_todo.py                 # ranking completo (34 peticiones)
-    .venv/bin/python descargar_todo.py --desde 120    # parcial, desde la posición 121
-    .venv/bin/python descargar_todo.py --hasta 200    # solo hasta la posición 200
-    .venv/bin/python descargar_todo.py --forzar       # recarga completa sin pregunta
+    .venv/bin/python top1000_series/descargar_todo.py                 # ranking completo (34 peticiones)
+    .venv/bin/python top1000_series/descargar_todo.py --desde 120    # parcial, desde la posición 121
+    .venv/bin/python top1000_series/descargar_todo.py --hasta 200    # solo hasta la posición 200
+    .venv/bin/python top1000_series/descargar_todo.py --forzar       # recarga completa sin pregunta
 
 Comportamiento:
 - Fusión por fa_id (clave estable; la posición puede cambiar): las series que

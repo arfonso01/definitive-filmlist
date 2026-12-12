@@ -5,7 +5,7 @@
 La búsqueda de TMDb no incluye tvdb_id, así que se pide serie a serie.
 Reanudable: salta las que ya tienen tvdb_id. Lee TMDB_READ_TOKEN de .env.
 
-Uso: .venv/bin/python tmdb_tvdb.py
+Uso: .venv/bin/python top1000_series/tmdb_tvdb.py
 """
 import argparse
 import json

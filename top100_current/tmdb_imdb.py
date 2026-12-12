@@ -4,7 +4,7 @@
 La búsqueda de TMDb no incluye imdb_id, así que se pide película a película.
 Reanudable: salta las que ya tienen imdb_id. Lee TMDB_READ_TOKEN de .env.
 
-Uso: .venv/bin/python tmdb_imdb.py
+Uso: .venv/bin/python top100_current/tmdb_imdb.py
 """
 import argparse
 import csv
