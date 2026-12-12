@@ -1,0 +1,21 @@
+# Todo lo que NO debe entrar en la imagen del backend.
+# Entorno local y secretos (el token de TMDb se inyecta por env/secreto en runtime).
+.env
+**/.env
+.venv/
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Tests y desarrollo: no hacen falta en runtime.
+conftest.py
+test_feed.py
+requirements-dev.txt
+PLAN*.md
+
+# Ficheros de trabajo de los datasets (se regeneran; no son los datos ni el código).
+**/paginas/
+**/*.csv
+**/*.log
+**/*.BACK

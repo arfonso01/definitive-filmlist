@@ -1,0 +1,7 @@
+# Dependencias solo de desarrollo (tests del backend). Se instalan encima
+# de requirements.txt:
+#   .venv/bin/python -m pip install -r requirements.txt -r requirements-dev.txt
+# Ejecutar los tests:
+#   .venv/bin/python -m pytest
+
+pytest==9.2.0

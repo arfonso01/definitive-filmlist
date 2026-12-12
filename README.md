@@ -33,3 +33,53 @@ Desde la **raíz del repo**, con el entorno montado:
 ```
 
 Cada `pipeline.py` hace en orden: descargar de FilmAffinity → enriquecer con TMDb → completar ids. Es reanudable y se detiene con elegancia si FilmAffinity pide un captcha (no se pierde nada).
+
+## Backend RSS
+
+En la raíz del repo, `app.py` (FastAPI) sirve los cuatro datasets como feeds RSS y `scraping.py` (worker en 2.º plano) los actualiza solos lanzando el `pipeline.py` de cada dataset. Todo se configura por variables de entorno (ver `.env.example`).
+
+### Ejecutar en local
+
+```bash
+.venv/bin/python -m uvicorn app:app --host 0.0.0.0 --port 8738
+```
+
+### Feeds
+
+| Feed | Dataset |
+|---|---|
+| `/feed/top-1000` | Top 1000 películas |
+| `/feed/top-1000-series` | Top 1000 series |
+| `/feed/top-current` | Top 100 del período actual |
+| `/feed/since-2010/box-office` | Mejor película de cada año · taquilla |
+| `/feed/since-2010/award-winners` | Mejor película de cada año · premios |
+| `/feed/since-2010/critics-picks` | Mejor película de cada año · crítica |
+
+Además `/` (índice) y `/health` (estado del worker). Un feed desconocido devuelve 404.
+
+### Scraping automático
+
+Cada dataset tiene su propio horario `"<dias>@<HH:MM>"`; si se pierde un run, se repone al arrancar (catch-up). Si falta, está vacío o es inválido, ese dataset **no** se scrapea.
+
+```bash
+SCRAPE_ENABLED=true
+SCRAPE_TOP1000=7@03:00        # cada 7 días a las 03:00
+SCRAPE_TOP_CURRENT=1@05:00    # diario a las 05:00
+```
+
+El estado (último run, resultado, próxima ejecución) se consulta en `/health`.
+
+### Docker
+
+```bash
+docker build -t definitive-filmlist-backend .
+docker run -p 8738:8738 -e TMDB_READ_TOKEN=tu_token -v filmlist_data:/data definitive-filmlist-backend
+```
+
+En el primer arranque la imagen copia los datasets y la configuración al volumen editable `/data`; en los siguientes no los toca (conserva lo editado). El token de TMDb se inyecta por entorno o secreto y nunca queda horneado en la imagen. El puerto se ajusta con `PORT`.
+
+### Tests
+
+```bash
+.venv/bin/python -m pytest -q
+```

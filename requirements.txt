@@ -1,12 +1,17 @@
-# Dependencias compartidas de los cuatro datasets (top1000, top1000_series,
-# best_por_anio, top100_current). Un único entorno virtual en la raíz (.venv)
-# sirve a todos los scripts; no hace falta un venv por carpeta.
+# Dependencias de los cuatro datasets (top1000, top1000_series, best_por_anio,
+# top100_current) y del backend RSS (app.py). Un único entorno virtual en la
+# raíz (.venv) sirve a todos los scripts; no hace falta un venv por carpeta.
 #
 # Instalar:  python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
 # Uso:       desde la carpeta del dataset,  ../.venv/bin/python <script>.py
 #            (o activar el venv de la raíz y usar  python <script>.py)
+# Backend:   .venv/bin/python -m uvicorn app:app   (ver README)
 
 beautifulsoup4==4.15.0
 httpx==0.29.0
 lxml==6.2.1
 python-dotenv==1.2.4
+
+# Backend RSS (app.py / scraping.py)
+fastapi==0.168.0
+uvicorn==0.56.0
