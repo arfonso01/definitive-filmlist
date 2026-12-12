@@ -153,6 +153,33 @@ def test_index_lista_los_feeds(client):
     assert "text/html" in resp.headers["content-type"]
     for ruta in FEEDS_RUTA.values():
         assert ruta in resp.text
+    # El índice enlaza el favicon para que aparezca en la pestaña del navegador.
+    assert 'href="/favicon.ico"' in resp.text
+
+
+# --- atajos, 404 informativo y favicon --------------------------------------
+
+@pytest.mark.parametrize("ruta", ["/feed", "/feeds", "/feed/since-2010"])
+def test_atajos_redirigen_al_indice(client, ruta):
+    # Quien acierta a medias (/feed, /feeds, /feed/since-2010) cae en el índice.
+    resp = client.get(ruta, follow_redirects=False)
+    assert resp.status_code in (301, 302, 303, 307, 308)
+    assert resp.headers["location"] == "/"
+
+
+def test_feed_desconocido_lista_lo_disponible(client):
+    # El 404 no es mudo: enumera los feeds existentes para orientar a quien se equivoca.
+    detalle = client.get("/feed/no-existe").json()["detail"]
+    assert "/feed/top-1000" in detalle
+    assert "/feed/since-2010/critics-picks" in detalle
+
+
+def test_favicon_se_sirve(client):
+    resp = client.get("/favicon.ico")
+    assert resp.status_code == 200
+    assert resp.headers["content-type"].startswith("image/x-icon")
+    # Cabecera de un fichero ICO válido: reserved=0, type=1 (icono).
+    assert resp.content[:4] == b"\x00\x00\x01\x00"
 
 
 # --- caché -------------------------------------------------------------------

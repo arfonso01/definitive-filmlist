@@ -23,7 +23,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Response
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 
 import scraping
 
@@ -33,6 +33,7 @@ load_dotenv(DATA_DIR / ".env")
 
 ENLACE_CANAL = "https://www.filmaffinity.com"
 TTL_DEFECTO_MINUTOS = 20
+FAVICON = RAIZ / "favicon.ico"
 
 # Configuración data-driven de los feeds. `kind` decide qué campos del <item>
 # se emiten: movie/series llevan score+votes; best lleva year (sin cartelo).
@@ -253,8 +254,23 @@ app = FastAPI(title="definitive-filmlist RSS", lifespan=lifespan)
 
 def _feed(nombre: str) -> Response:
     if nombre not in FEEDS:
-        raise HTTPException(status_code=404, detail="Feed desconocido")
+        disponibles = ", ".join(conf["ruta"] for conf in FEEDS.values())
+        raise HTTPException(
+            status_code=404,
+            detail=f"Feed «{nombre}» desconocido. Feeds disponibles: {disponibles}.",
+        )
     return Response(content=build_feed(nombre), media_type="application/rss+xml")
+
+
+# Atajos amables: quien acierta a medias cae en el índice en vez de un 404.
+# Deben registrarse ANTES de /feed/{nombre}: Starlette resuelve el orden de las
+# rutas por inscripción, así que la estática /feed/since-2010 debe ganar a la
+# paramétrica /feed/{nombre} (que también casaría con «since-2010»).
+@app.get("/feed", include_in_schema=False)
+@app.get("/feeds", include_in_schema=False)
+@app.get("/feed/since-2010", include_in_schema=False)
+def _redirigir_a_indice() -> RedirectResponse:
+    return RedirectResponse(url="/")
 
 
 @app.get("/feed/{nombre}")
@@ -272,6 +288,15 @@ def health() -> dict:
     return {"status": "ok", "scraping": scraping.estado()}
 
 
+# Favicon (tira de película, basado en Bootstrap Icons, MIT). Se sirve desde la
+# raíz para que los navegadores lo encuentren en /favicon.ico sin configuración.
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon() -> Response:
+    if not FAVICON.exists():
+        raise HTTPException(status_code=404, detail="favicon.ico no encontrado")
+    return FileResponse(FAVICON, media_type="image/x-icon")
+
+
 @app.get("/", response_class=HTMLResponse)
 def index() -> str:
     filas = "\n".join(
@@ -283,6 +308,7 @@ def index() -> str:
 <html lang="es">
   <head>
     <meta charset="utf-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <title>definitive-filmlist — feeds RSS</title>
   </head>
   <body>

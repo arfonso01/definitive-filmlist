@@ -11,6 +11,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Backend (servicio + worker de scraping, por separado).
 COPY app.py scraping.py ./
 
+# Favicon servido en /favicon.ico.
+COPY favicon.ico ./
+
 # Originales de los datasets: se copiarán al volumen editable en el primer arranque.
 COPY top1000/         /origen/top1000/
 COPY top1000_series/  /origen/top1000_series/
