@@ -259,7 +259,9 @@ def _feed(nombre: str) -> Response:
             status_code=404,
             detail=f"Feed «{nombre}» desconocido. Feeds disponibles: {disponibles}.",
         )
-    return Response(content=build_feed(nombre), media_type="application/rss+xml")
+    # charset explícito: sin él, los clientes que se guían por la cabecera HTTP (y no por la
+    # declaración XML) decodifican el UTF-8 como Latin-1 y las tildes salen «Ã³» en vez de «ó».
+    return Response(content=build_feed(nombre), media_type="application/rss+xml; charset=utf-8")
 
 
 # Atajos amables: quien acierta a medias cae en el índice en vez de un 404.

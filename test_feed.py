@@ -36,6 +36,16 @@ def test_canal_raiz(client, nombre, ruta):
     assert canal.find("language").text == "es"
 
 
+def test_rss_content_type_incluye_charset(client):
+    """El Content-Type del RSS declara charset=utf-8. Sin él, los clientes que se guían
+    por la cabecera HTTP (y no por la declaración XML) decodifican el UTF-8 como Latin-1
+    y las tildes salen «Ã³» en vez de «ó»."""
+    resp = client.get("/feed/top-1000")
+    ctype = resp.headers["content-type"].lower()
+    assert "application/rss+xml" in ctype
+    assert "charset=utf-8" in ctype
+
+
 # --- película (movie) ------------------------------------------------------
 
 def test_item_pelicula(client):
