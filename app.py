@@ -29,7 +29,8 @@ import scraping
 
 RAIZ = Path(__file__).resolve().parent
 DATA_DIR = Path(os.environ.get("DATA_DIR") or (RAIZ / "data"))
-load_dotenv(DATA_DIR / ".env")
+# El .env vive en la raíz del repo (junto a app.py), no en data/.
+load_dotenv(RAIZ / ".env")
 
 ENLACE_CANAL = "https://www.filmaffinity.com"
 TTL_DEFECTO_MINUTOS = 20

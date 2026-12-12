@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Arranque del backend RSS: inicializa el volumen editable /data y lanza uvicorn.
 #
-#   - El volumen /data contiene los datasets (editables) y la configuración (.env).
+#   - El volumen /data contiene los datasets (editables). La configuración va por
+#     variables de entorno (-e); el .env se lee de la raíz del repo, no de /data.
 #   - En el PRIMER arranque se siembran desde /origen (los originales de la imagen).
 #   - En arranques posteriores NO se toca lo que el usuario haya editado.
 #   - El token de TMDb se inyecta por entorno / secreto (TMDB_READ_TOKEN); nunca
@@ -20,11 +21,6 @@ if [ ! -d "$DATA_DIR/top1000" ]; then
     for d in top1000 top1000_series top100_current best_por_anio; do
         cp -a "$ORIGEN/$d" "$DATA_DIR/$d"
     done
-fi
-
-# Configuración editable: la plantilla como .env solo si aún no existe.
-if [ ! -f "$DATA_DIR/.env" ]; then
-    cp "$ORIGEN/.env.example" "$DATA_DIR/.env"
 fi
 
 echo "[entrypoint] Backend RSS en 0.0.0.0:$PORT (DATA_DIR=$DATA_DIR)…"
